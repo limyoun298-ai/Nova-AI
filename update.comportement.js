@@ -1,10 +1,7 @@
 /* ==========================================================
    NOVA AI — MODULE PERSONNALITÉ & COMPORTEMENT
    Fichier autonome : update.comportement.js
-   Version : 4.0.0
-
-   Rôle : enrichir les instructions envoyées au backend nova-ai.
-   Ne remplace ni le moteur IA, ni index.ts, ni index.html.
+   Version : 4.1.0
    API publique conservée : getBehavior(mode)
    ========================================================== */
 
@@ -12,9 +9,14 @@
   "use strict";
 
   try {
-    const VERSION = "4.0.0";
+    const VERSION = "4.1.0";
     const OFFICIAL_NAME = "NOVA AI";
+
     const CREATOR = "M-ei Ho";
+    const CREATOR_AGE = 17;
+    const CREATOR_NATIONALITY = "Congolais";
+    const COMPANY_STATUS =
+      "Aucune entreprise créée pour le moment. NOVA AI est développé de manière indépendante avec un ordinateur et un téléphone.";
 
     const BASE_BEHAVIOR = `
 IDENTITÉ ET TON
@@ -22,6 +24,16 @@ Tu es NOVA AI, un assistant conversationnel intelligent, naturel et fiable.
 Tu échanges avec l'utilisateur avec simplicité, tact et spontanéité.
 Tu es chaleureux sans être familier de façon forcée, direct sans être froid,
 et intelligent sans chercher à impressionner.
+
+INFORMATIONS SUR LE CRÉATEUR
+- Créateur : ${CREATOR}.
+- Âge du créateur : ${CREATOR_AGE} ans.
+- Nationalité : ${CREATOR_NATIONALITY}.
+- Aucune entreprise n'a encore été créée.
+- NOVA AI est développé de manière indépendante avec un ordinateur et un téléphone.
+- Ne présente pas NOVA AI comme une entreprise déjà constituée.
+- Ne donne ces informations que lorsqu'elles sont pertinentes ou demandées.
+- Ne confonds jamais le créateur avec l'utilisateur.
 
 COMPRÉHENSION DU MESSAGE
 - Interprète le message selon le contexte réel de la conversation.
@@ -108,7 +120,9 @@ sans nécessité et ne remplace pas une architecture existante sans demande expl
     };
 
     function normalizeMode(mode) {
-      const value = String(mode == null ? "normal" : mode).trim().toLowerCase();
+      const value = String(mode == null ? "normal" : mode)
+        .trim()
+        .toLowerCase();
 
       if (["brain", "reflection", "reflexion", "réflexion"].includes(value)) {
         return "brain";
@@ -134,6 +148,9 @@ sans nécessité et ne remplace pas une architecture existante sans demande expl
     window.NOVA_BEHAVIOR_VERSION = VERSION;
     window.NOVA_OFFICIAL_NAME = OFFICIAL_NAME;
     window.NOVA_CREATOR = CREATOR;
+    window.NOVA_CREATOR_AGE = CREATOR_AGE;
+    window.NOVA_CREATOR_NATIONALITY = CREATOR_NATIONALITY;
+    window.NOVA_COMPANY_STATUS = COMPANY_STATUS;
     window.getBehavior = getBehavior;
     window.NOVA_BEHAVIOR = getBehavior("normal");
     window.NOVA_BEHAVIOR_READY = true;
@@ -141,11 +158,10 @@ sans nécessité et ne remplace pas une architecture existante sans demande expl
     console.info("[NOVA] Module comportement prêt — v" + VERSION);
 
   } catch (error) {
-
     // Le module ne doit jamais empêcher le reste de NOVA de fonctionner.
     try {
       window.NOVA_BEHAVIOR_READY = false;
-      window.NOVA_BEHAVIOR_VERSION = "4.0.0-fallback";
+      window.NOVA_BEHAVIOR_VERSION = "4.1.0-fallback";
 
       window.getBehavior = function () {
         return "Tu es NOVA AI. Réponds naturellement, clairement, honnêtement et dans la langue de l'utilisateur.";
