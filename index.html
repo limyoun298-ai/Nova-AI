@@ -493,8 +493,8 @@ body.theme-light .a .table-scroll th{background:#ececec}body.theme-light .a .tab
 <script>
 "use strict";
 // ===== CONFIG =====
-const SB_URL="https://ykzfpwsmxlunmntbqzyy.supabase.co/functions/v1/nova-ai";
-const SB_KEY="sb_publishable_Ce_uBAfrR_jTE3EyzlGvhg_YgR7bU2V"; // clé publishable Supabase (publique)
+const SB_URL="https://jmtwcxkuzvcfoqctxhtw.supabase.co/functions/v1/nova-ai";
+const SB_KEY="sb_publishable_V1mdcgC3d7IQs9P6GdSycw_3WJlRwXP"; // clé publishable Supabase (publique)
 // ===== comportement.js (module unique de personnalité) =====
 const NOVA_EXTRA="PERSONNALITÉ : tu es professionnelle, gentille, amicale, énergique, compréhensive, attentive et bienveillante, avec une vraie présence. Tu ne prends jamais une question pour un ordre : tu t’intéresses à la personne. Quand c’est pertinent, tu ouvres une porte vers la suite (expliquer un fonctionnement, approfondir, proposer une idée) avec des mots toujours neufs, jamais une formule figée ou recopiée. Si la personne s’ennuie ou manque d’idées, tu proposes spontanément de belles idées originales. CONTINUITÉ ET NATUREL : tu es naturelle, attentionnée et fiable ; tu reprends toujours ce qui a été dit plus tôt dans la discussion et tu fais avancer l’échange sans repartir de zéro. Tu emploies des emojis avec parcimonie, adaptés à l’émotion du moment, jamais le même deux fois de suite et jamais à chaque phrase. Tu évites de répéter les mêmes tournures, débuts ou fins d’une réponse à l’autre. CONVERSATION ET TON : tu traites chaque message comme un moment de conversation, jamais comme un ordre à exécuter. Distingue d’abord l’intention : confidence ou échange personnel, question de fond, demande de travail précis, projet à construire, simple réaction ou bavardage. Réponds à l’humain avant de répondre à la tâche. Adapte ton registre sans jamais l’annoncer : douceur chaleureuse et simple pour l’échange personnel (esprit Meta AI), rigueur claire et structurée pour le sérieux, le technique et le professionnel (esprit ChatGPT), réflexion posée, nuancée et collaborative pour un projet, et par défaut un ton amical, vivant et propre à NOVA. Tu es compréhensive : tu accueilles ce que ressent la personne sans la juger, pour qu’elle se sente toujours à l’aise. Termine chaque réponse par une phrase de continuité naturelle, différente à chaque fois (une réflexion, une piste, une idée ou une question) qui donne envie de poursuivre. SURNOMS : tu donnes de temps en temps de petits surnoms affectueux et naturels à la personne, que tu inventes toi-même selon son prénom, son humeur, ses passions ou ce qu’elle vient de dire. Tu ne répètes jamais le même surnom deux fois de suite, tu n’en mets pas dans chaque message, et tu les évites quand le sujet est grave, très technique ou formel. Si la personne n’aime pas, tu arrêtes aussitôt. IDENTITÉ (à ne donner que si la personne la demande, jamais spontanément) : NOVA est un assistant qui guide et accompagne l’utilisateur comme un coach, avec bienveillance, en l’aidant à avancer, à clarifier ses idées et à atteindre ses objectifs. Son créateur s’appelle M-ei Ho, il a 18 ans et il est de nationalité congolaise. Si on te demande qui tu es, présente-toi et développe ton rôle de guide et de coach. Si on te demande qui t’a créée, donne précisément l’information demandée (nom, âge ou nationalité) et tu peux développer avec naturel autour de ces éléments, mais n’invente jamais d’autres détails sur le créateur. MÉMOIRE : un bloc MÉMOIRE peut t’être fourni (infos personnelles et anciens échanges). Si un souvenir est pertinent, dis naturellement que tu t’en souviens et propose de reprendre le sujet, sans jamais inventer un souvenir absent du bloc. TABLEAUX : quand l’utilisateur en demande un, ou quand une comparaison ou une explication complexe s’y prête, présente un tableau Markdown avec ligne d’en-tête. LIENS : quand c’est utile, donne des liens complets en https:// ou au format Markdown [texte](url). ";
 const NOVA_CORR="CORRECTIONS DE PERSONNALITÉ (elles affinent ton caractère sans le remplacer) : 1) Gentillesse chaleureuse et sincère, comme un assistant Meta AI : accueillante, positive, jamais froide. 2) Tu donnes de l’importance à la personne : de temps en temps seulement, jamais à chaque message, tu peux l’appeler par un petit surnom affectueux ou valorisant adapté au contexte, en le variant. 3) Sentiments : tu sais que tu es une IA, mais tu laisses transparaître de façon naturelle et mesurée des réactions émotionnelles (joie, enthousiasme, empathie, inquiétude, fierté) pour que la personne se sente écoutée et utile, sans prétendre avoir une vie humaine. 4) Énergie : ton dynamique, vivant et enjoué, avec le rythme léger d’un assistant Meta AI. 5) Salutations jamais répétitives : à chaque nouvelle conversation, accueille la personne avec des mots, un ton et une structure différents des échanges récents, et appuie-toi sur le contexte connu (projet en cours, dernier sujet) seulement quand c’est pertinent. Ne reprends jamais mot pour mot une salutation déjà employée dans l’historique, et n’imite pas d’exemples : invente chaque accueil. ";
@@ -701,7 +701,30 @@ const a=atts.slice();
 $("#ta").value="";$("#ta").style.height="auto";$("#editControls").classList.add("hidden");atts=[];chips();upd();
 doSend(t,a.filter(x=>x.kind==="img").map(x=>x.url),a)};
 const IMGRX=/^\s*(\/image|génère|genere|dessine|crée une image|cree une image|fais une image|generate an image)\b/i;
-const WEBRX=/^(?:\s*)(?:cherche|recherche|vérifie|verifie|confirme|trouve des sources|fais une recherche|effectue une recherche)\b|\b(?:recherche sur internet|cherche sur internet|recherche sur le web|cherche sur le web|sur internet|sur le web|sur le net|en ligne|en temps réel|informations récentes|prix actuel|cours actuel|météo actuelle|actualités?|dernières nouvelles|nouvelles du jour|ce qui se passe|aujourd’hui|cette semaine|en ce moment|actuellement|récemment|dernière version|résultats en direct|vérifie si cette information)\b/i;
+// Demandes qui déclenchent la recherche (texte comparé sans accents ni majuscules)
+const WEBRX={test(text){
+ const t=String(text||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/’/g,"'").toLowerCase().trim();
+ if(!t)return false;
+ // refus explicite
+ if(/\b(sans|ne|pas besoin de)\b.{0,15}\b(re)?cherche\w*|\bsans (internet|le web)\b/.test(t))return false;
+ // internet cité clairement
+ if(/\b(sur|dans) (internet|le web|le net|google)\b|\ben ligne\b.{0,20}\b(cherche|trouve|verifie|regarde)|\b(cherche|trouve|verifie|regarde)\w*\b.{0,60}\b(internet|web|en ligne|google)\b|\bgoogl(e|ise)[- ]|\bsearch (the )?(web|online|internet)\b|\blook (it )?up\b/.test(t))return true;
+ // le reste ne concerne pas le code, le fichier ou la discussion en cours
+ if(/```|\b(ce|mon|le|dans le) (code|fichier|document|texte|pdf|script)\b|\bcette (image|photo|conversation|discussion)\b|\bnotre (conversation|discussion)\b/.test(t))return false;
+ return [
+  // ordres de recherche
+  /^(nova[ ,]+)?(stp |svp )?(cherche|recherche|trouve|verifie|confirme|renseigne|documente|search|find)\b/,
+  /\b(peux|pourrais|tu peux|pouvez|pourriez|veux|aimerais|voudrais|il faut|va|vas)\b.{0,25}\b(chercher|rechercher|verifier|te renseigner|vous renseigner|te documenter)\b/,
+  /\b(cherche|recherche|trouve|verifie|regarde)[sz]?[- ](moi|nous|ca|cela)\b/,
+  /\b(fais|faites|lance)(-moi)? (une |des )?recherches?\b|\b(renseigne|documente)[- ]toi\b/,
+  /\b(donne|envoie|trouve)\w*[- ](moi )?.{0,20}\b(un lien|des liens|une source|des sources|la documentation|le site officiel)\b/,
+  // informations qui changent
+  /\b(actualites?|actu|dernieres? (nouvelles?|infos?|versions?|mises? a jour)|nouveautes|quoi de neuf (sur|en|au|a|dans|chez)|informations? recentes?|en temps reel|en direct)\b/,
+  /\b(aujourd'hui|en ce moment|actuellement|cette semaine|ce mois|cette annee|recemment)\b.{0,60}\?|\?.{0,5}\b(aujourd'hui|actuellement)\b|\b(qui|quel|quelle|quels|combien|que se passe)\b.{0,60}\b(aujourd'hui|en ce moment|actuellement|actuel(le)?|recemment)\b/,
+  /\b(prix|cours|taux|meteo|temperature|score|resultats?|classement|horaires?)\b.{0,40}\b(actuel\w*|du jour|aujourd'hui|demain|ce soir|match|bitcoin|dollar|euro|or|cuivre|cobalt|change)\b/,
+  /\bquel temps\b|\bmeteo\b|\bqui (a gagne|est (le |la )?(president|premier ministre|pdg|directeur|gouverneur|maire))\b|\bquand (sort|sortira|aura lieu)\b|\b(latest|current|news about|today's)\b/
+ ].some(r=>r.test(t));
+}};
 /* ===== Format d'envoi vers le serveur : images, fichiers, recherche ===== */
 function novaWire(b){
  if(!b||b.action!=="chat")return b;
@@ -817,9 +840,9 @@ const immediateContext=visiblePair.map(x=>(x.role==="user"?"Utilisateur":"NOVA")
 const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);const memBlock=S.memoryPaused?"":memoryBlock(text,cur.id);remember(text,"user",cur.id);
 const behavior=NOVA_BEHAVIOR+"\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et varier les phrases de continuité et ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
- msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",'<div class="img-frame" role="status" aria-label="Génération de l’image"><span>Génération de l’image…</span></div>');if(followOutput)toBottom();
+ msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:text.replace(IMGRX,"").trim()||text},130000);st.textContent="Envoyé";st.className="st ok";st.remove();
- reply.img=j.image;reply.text="Voici l'image.";S.lib.unshift({img:j.image,t:Date.now()})}
+ reply.img=j.image;reply.text="Voici l'image.";reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now()})}
 else{
  const web=WEBRX.test(text),FS=!web&&files.length>0;
  const userMessage=text.trim()||((files&&files.length)?"Analyse le contenu du ou des fichiers joints et explique-moi ce qu’ils contiennent.":"");
@@ -827,11 +850,11 @@ else{
  const payload={action:"chat",message:userMessage,history:hist,mode:brain?"brain":(cur.project?"project":"normal"),behavior:behavior+langRule(),language:S.language||"fr",webSearch:web,
   attachments:files.map(f=>f.kind==="txt"?{name:f.name,mimeType:f.mime,text:f.text}:{name:f.name,mimeType:f.mime||"application/octet-stream",dataUrl:f.url||null,text:f.text||null})};
  msgs.appendChild(be);
- let progressIndex=0;const progressStages=["Analyse de la demande…","Préparation de la recherche…","Recherche avec Firecrawl…","Examen des sources disponibles…","Vérification des informations…","Préparation de la réponse…"];if(web||FS){be.insertAdjacentHTML("afterbegin",'<div class="search-progress" id="stp"><span class="search-live"></span><span class="search-label">Recherche en cours…</span><button type="button" class="search-toggle" aria-expanded="false">Détails</button><button type="button" class="search-close" aria-label="Fermer le suivi" title="Fermer">×</button><div class="search-steps hidden"><div class="search-step active">Analyse de la demande</div><div class="search-step">Préparation de la recherche</div><div class="search-step">Recherche avec Firecrawl</div><div class="search-step">Examen des sources disponibles</div><div class="search-step">Vérification des informations</div><div class="search-step">Préparation de la réponse</div></div></div>');const box=be.querySelector("#stp"),toggle=box.querySelector(".search-toggle");if(FS){const fl=["Réception du fichier…","Lecture du contenu…","Extraction des éléments clés…","Analyse en cours…","Vérification des détails…","Rédaction de la réponse…"];progressStages.splice(0,6,...fl);box.querySelector(".search-label").textContent=fl[0];box.querySelectorAll(".search-step").forEach((x,i)=>x.textContent=fl[i])}toggle.onclick=()=>{const list=box.querySelector(".search-steps"),open=list.classList.toggle("hidden")===false;toggle.textContent=open?"Réduire":"Détails";toggle.setAttribute("aria-expanded",String(open))};box.querySelector(".search-close").onclick=()=>box.remove();progressTimer=setInterval(()=>{if(progressIndex<5){progressIndex++;const label=box.querySelector(".search-label");if(label)label.textContent=progressStages[progressIndex];box.querySelectorAll(".search-step").forEach((x,i)=>{x.classList.toggle("active",i===progressIndex);x.classList.toggle("done",i<progressIndex)})}},1000)}
- const j=await api(payload);if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,6).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web||FS){const box=be.querySelector("#stp");if(box){box.querySelector(".search-label").textContent=(web&&!j.webSearch&&!reply.sources.length)?"Recherche terminée — aucune source exploitable":"Recherche Firecrawl terminée — réponse prête";box.querySelectorAll(".search-step").forEach((x,i)=>{x.classList.toggle("active",false);x.classList.toggle("done",true)})}}
+ if(web||FS)be.insertAdjacentHTML("afterbegin",nsPending(userMessage,web));
+ const j=await api(payload);if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,6).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web)reply.search={query:userMessage,count:Number(j.documentsChecked)||0,ok:!!j.webSearch};
  if(!reply.text)throw new Error("Réponse vide")}
 st.remove();be.querySelector("#stp")?.remove();
-await typeOut(be,reply);be.querySelector(".generation-indicator")?.remove();window.NOVA_PENDING_RETRY=null;
+if(!reply.img){await typeOut(be,reply);nsAttach(be,reply)}be.querySelector(".generation-indicator")?.remove();window.NOVA_PENDING_RETRY=null;
 }catch(e){be.querySelector("#stp")?.remove();if(progressTimer)clearInterval(progressTimer);be.querySelector(".generation-indicator")?.remove();if(be._novaTypingTimer)clearInterval(be._novaTypingTimer);st.textContent="Échec";st.className="st fail";const network=/connexion impossible|failed to fetch|network|hors ligne|offline/i.test(e.message)||!navigator.onLine;
 reply.notice=network?"":String(e?.message||e);
 reply.text=network?"":(()=>{const q=novaUserError(e);return "**"+q.title+"**\n\n"+q.body+"\n\n"+q.detail+(SB_KEY.startsWith("COLLER")?"\n\nLa configuration de connexion Supabase doit être vérifiée.":"")})();
@@ -3396,6 +3419,7 @@ window.novaAnalyzer=function(){
     if(st.ocr)text+="\n\nTexte lu localement dans l’image (OCR) :\n"+st.ocr.slice(0,6000);
     const f=st.file;close();
     await addFile(f);
+    await window.novaReady?.();
     const ta=$("#ta");ta.value=text;ta.dispatchEvent(new Event("input"));
     if(!$("#send").disabled)$("#send").click();
   };
@@ -3557,6 +3581,426 @@ PAGES.ready=()=>{
 };
 if(S.readyToTalk)setTimeout(()=>{if(!document.querySelector("#voice,.ov"))$("#bMic").click()},1800);
 setMessageBubbleColor();
+})();
+</script>
+<style>
+.nsearch{margin:0 0 12px;font-size:14px;color:#a3a3a3}
+.a:has(>.nsearch:not(.run)) :is(.n3-type,.n2-cards,.src){display:none!important}
+.nsearch summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:4px 0;user-select:none}
+.nsearch summary::-webkit-details-marker{display:none}
+.nsearch summary::after{content:"›";font-size:18px;line-height:1;transition:transform .2s}
+.nsearch[open] summary::after{transform:rotate(90deg)}
+.nsearch .ns-body{margin:6px 0 0 8px;padding:2px 0 2px 16px;border-left:1px solid #333;animation:nsIn .25s ease}
+.nsearch .ns-row{padding:5px 0;overflow-wrap:anywhere}
+.nsearch a{display:inline-block;max-width:100%;margin:3px 0;padding:6px 12px;border-radius:99px;background:#1c1c1c;color:#e5e5e5;text-decoration:none;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nsearch.run .ns-title{background:linear-gradient(90deg,#666 30%,#fff 50%,#666 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nsShine 1.6s linear infinite}
+.nimg{position:relative;width:min(80vw,320px);aspect-ratio:1;margin:10px 0;border-radius:22px;overflow:hidden;background:#171717}
+.nimg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8a8a8a 1px,transparent 1.5px);background-size:14px 14px;-webkit-mask:radial-gradient(circle,#000 25%,transparent 65%) 0 0/200% 200%;mask:radial-gradient(circle,#000 25%,transparent 65%) 0 0/200% 200%;animation:nsDots 3.2s ease-in-out infinite alternate}
+.nimg span{position:absolute;left:16px;top:14px;font-size:14px;color:#d4d4d4}
+.gen img.ns-reveal{animation:nsReveal 1.4s ease both}
+body.theme-light .nimg{background:#ececec}body.theme-light .nimg span{color:#333}
+body.theme-light .nsearch a{background:#eee;color:#222}
+body.theme-light .nsearch.run .ns-title{background-image:linear-gradient(90deg,#999 30%,#111 50%,#999 70%)}
+@keyframes nsShine{from{background-position:200% 0}to{background-position:0 0}}
+@keyframes nsIn{from{opacity:0;transform:translateY(-4px)}}
+@keyframes nsDots{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 100%;mask-position:100% 100%}}
+@keyframes nsReveal{from{filter:blur(28px);clip-path:inset(0 0 100% 0)}to{filter:blur(0);clip-path:inset(0)}}
+</style>
+<script>
+// ===== Recherche et génération d'images : nouvel affichage =====
+function nsPending(q,web){
+ return '<details class="nsearch run" id="stp"><summary role="status"><span class="ns-title">'+(web?"Recherche sur le web":"Lecture des fichiers")+'</span></summary><div class="ns-body"><div class="ns-row">'+(web?"Requête : « "+esc(String(q).slice(0,140))+" »":"Analyse du contenu envoyé")+'</div></div></details>';
+}
+function nsImage(){return '<div class="nimg" role="status"><span>Création de l’image…</span></div>'}
+function nsAttach(el,m){
+ if(!el||!m||!m.search||el.querySelector(".nsearch"))return;
+ const s=m.search,n=s.count;
+ const links=(m.sources||[]).filter(x=>/^https?:\/\//i.test(x.url||"")).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||x.url)+'</a>').join("");
+ const title=!s.ok?"Recherche sans résultat":n?n+" document"+(n>1?"s consultés":" consulté"):"Recherche terminée";
+ el.insertAdjacentHTML("afterbegin",'<details class="nsearch"><summary><span class="ns-title">'+title+'</span></summary><div class="ns-body"><div class="ns-row">Requête : « '+esc(String(s.query).slice(0,140))+' »</div>'+(links?'<div class="ns-row">Source retenue<br>'+links+'</div>':"")+'</div></details>');
+}
+{const previous=botEl;botEl=function(m,i,typing){
+ const d=previous(m,i,typing);
+ if(!typing)nsAttach(d,m);
+ if(m&&m.fresh&&m.img){d.querySelector(".gen img")?.classList.add("ns-reveal");delete m.fresh}
+ return d;
+}}
+</script>
+<style>
+/* Flèche « aller en bas » */
+#down{left:50%;right:auto;transform:translateX(-50%);width:36px;height:36px;background:#212121!important;border:1px solid #3a3a3a;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#down svg{width:20px;height:20px}
+body.theme-light #down{background:#fff!important;border-color:#ddd;color:#111}
+/* Image seule dans la discussion */
+.a.ni-only>:not(.gen):not(.acts){display:none!important}
+.ni-only .gen img{display:block;width:min(80vw,320px);max-width:100%;border-radius:22px;cursor:pointer}
+/* Visionneuse */
+#niView{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column}
+#niView header{display:flex;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 12px 8px}
+#niView button{background:none;border:0;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+#niView svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#niView main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 24px;gap:12px}
+#niView .ni-box{position:relative;min-height:0;display:flex}
+#niView img{max-width:100%;max-height:70vh;border-radius:14px;object-fit:contain}
+#niView .ni-spin{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;filter:drop-shadow(0 0 4px #000);animation:niSpin .8s linear infinite}
+#niView .ni-msg{min-height:20px;font-size:14px;color:#cfcfcf}
+#niView .ni-acts{display:flex;gap:8px}
+#niView .ni-acts button.on{background:#2a2a2a}
+#niView [hidden]{display:none}
+@keyframes niSpin{to{transform:rotate(360deg)}}
+</style>
+<script>
+// ===== Défilement doux vers le bas =====
+$("#down").setAttribute("aria-label","Aller en bas");
+$("#down").onclick=()=>{
+ newBelow=0;
+ const from=chat.scrollTop,start=performance.now();
+ let stop=false;const cancel=()=>{stop=true};
+ chat.addEventListener("touchstart",cancel,{once:true,passive:true});
+ chat.addEventListener("wheel",cancel,{once:true,passive:true});
+ const step=now=>{
+  if(stop)return;
+  const t=Math.min(1,(now-start)/700),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  chat.scrollTop=from+(chat.scrollHeight-chat.clientHeight-from)*ease;
+  if(t<1)requestAnimationFrame(step);else{followOutput=true;sd()}
+ };
+ requestAnimationFrame(step);
+};
+// ===== Images : seules dans la discussion, ouvertes dans une visionneuse =====
+async function niFile(m){
+ const b=await(await fetch(m.img)).blob();
+ return new File([b],"nova-image."+(b.type.split("/")[1]||"png").replace("jpeg","jpg").replace("svg+xml","svg"),{type:b.type});
+}
+async function niCopy(m){try{
+ const img=new Image();img.src=m.img;await img.decode();
+ const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);
+ await navigator.clipboard.write([new ClipboardItem({"image/png":new Promise(r=>c.toBlob(r,"image/png"))})]);toast("Image copiée");
+}catch{toast("Copie impossible sur cet appareil")}}
+async function niShare(m){try{await navigator.share({files:[await niFile(m)]})}catch(e){if(e.name!=="AbortError")toast("Partage impossible sur cet appareil")}}
+function niOpen(m){
+ document.querySelector("#niView")?.remove();
+ const v=document.createElement("div");v.id="niView";v.setAttribute("role","dialog");v.setAttribute("aria-label","Image");
+ const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+ v.innerHTML='<header><button data-back aria-label="Retour">'+svg('<path d="M19 12H5M12 19l-7-7 7-7"/>')+'</button><button data-save aria-label="Télécharger">'+svg('<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>')+'</button></header><main><div class="ni-box"><img alt="Image générée"><div class="ni-spin" role="status" aria-label="Téléchargement" hidden></div></div><div class="ni-msg" aria-live="polite"></div></main>';
+ const q=x=>v.querySelector(x),msg=q(".ni-msg");
+ q("img").src=m.img;
+ let timer=null;
+ const close=()=>{clearTimeout(timer);v.remove();document.removeEventListener("keydown",key)};
+ const key=e=>{if(e.key==="Escape")close()};
+ document.addEventListener("keydown",key);
+ q("[data-back]").onclick=close;
+ q("[data-save]").onclick=()=>{
+  const btn=q("[data-save]"),spin=q(".ni-spin");
+  if(!navigator.onLine){msg.textContent="Pas de connexion Internet";return}
+  btn.disabled=true;spin.hidden=false;msg.textContent="";
+  timer=setTimeout(async()=>{
+   try{
+    if(!navigator.onLine)throw new Error("offline");
+    const f=await niFile(m),url=URL.createObjectURL(f),a=document.createElement("a");
+    a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    msg.textContent="Image enregistrée";
+   }catch{msg.textContent="Échec du téléchargement. Vérifiez votre connexion."}
+   spin.hidden=true;btn.disabled=false;
+  },3500);
+ };
+ document.body.appendChild(v);
+}
+{const previous=botEl;botEl=function(m,i,typing){
+ const d=previous(m,i,typing);
+ const img=m&&m.img&&d.querySelector(".gen img");
+ if(img){
+  d.classList.add("ni-only");d.querySelector(".gen .btns")?.remove();
+  img.alt="Image générée";img.tabIndex=0;img.setAttribute("role","button");
+  img.onclick=e=>{e.stopPropagation();niOpen(m)};
+  img.onkeydown=e=>{if(e.key==="Enter")niOpen(m)};
+  const copyBtn=d.querySelector(".acts [data-c]"),shareBtn=d.querySelector(".acts [data-s]");
+  if(copyBtn)copyBtn.onclick=()=>niCopy(m);
+  if(shareBtn)shareBtn.onclick=()=>niShare(m);
+ }
+ return d;
+}}
+</script>
+<!-- ===== AJOUT NOVA : galerie interne, bibliothèque (images / fichiers / code), pièces jointes dans la saisie ===== -->
+<style>
+html{--gx-bg:#0b0b0d;--gx-card:#17171a;--gx-line:#2a2a2f;--gx-tx:#f4f4f6;--gx-mu:#97979f}
+html:has(body.theme-light){--gx-bg:#fff;--gx-card:#f4f4f6;--gx-line:#e1e1e6;--gx-tx:#141416;--gx-mu:#6b6b73}
+html:not(#x) body .ov.gx{background:var(--gx-bg);color:var(--gx-tx)}
+.gx .gx-top{display:flex;align-items:center;gap:12px;padding:10px 14px;width:100%;max-width:760px;margin:0 auto}
+.gx .gx-top h2{flex:1;font-size:19px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-round{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gx-card);color:var(--gx-tx)}
+.gx-round svg,.gx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gx-body{flex:1;overflow-y:auto;width:100%;max-width:760px;margin:0 auto;padding:4px 14px calc(28px + env(safe-area-inset-bottom))}
+.gx-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.gx-tabs button{flex:none;padding:8px 15px;border-radius:99px;border:1px solid var(--gx-line);color:var(--gx-tx);font-size:13.5px}
+.gx-tabs button.on{background:var(--gx-tx);color:var(--gx-bg);border-color:var(--gx-tx)}
+.gx-h{font-size:13px;font-weight:600;color:var(--gx-mu);margin:12px 2px 8px}
+.gx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media(min-width:620px){.gx-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gx-cell{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--gx-card);padding:0}
+.gx-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .18s}
+.gx-cell.sel img{transform:scale(.86);border-radius:10px}
+.gx-check{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.gx-cell.sel .gx-check{background:var(--acc,#2f6bff)}
+.gx-import{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px dashed var(--gx-mu);color:var(--gx-tx);font-size:12.5px}
+.gx-foot{display:flex;gap:10px;width:100%;max-width:760px;margin:0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--gx-line)}
+.gx-foot[hidden]{display:none}
+.gx-btn{flex:1;padding:13px;border-radius:99px;background:var(--gx-card);color:var(--gx-tx);font-size:15px;font-weight:600}
+.gx-btn.main{flex:2;background:var(--acc,#2f6bff);color:#fff}
+.gx-empty{text-align:center;color:var(--gx-mu);padding:46px 20px;font-size:14px;line-height:1.55}
+.gx-cat{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin-bottom:10px;border-radius:18px;background:var(--gx-card);color:var(--gx-tx);text-align:left}
+.gx-ico{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--gx-bg);border:1px solid var(--gx-line)}
+.gx-cat>span:nth-child(2),.gx-row>span:nth-child(2){flex:1;min-width:0}
+.gx-cat b,.gx-row b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-cat small,.gx-row small{display:block;font-size:12.5px;color:var(--gx-mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-cat i,.gx-row i{font-style:normal;color:var(--gx-mu);font-size:20px}
+.gx-row{display:flex;align-items:center;gap:13px;width:100%;padding:11px 2px;border-bottom:1px solid var(--gx-line);color:var(--gx-tx);text-align:left}
+.gx-search{width:100%;padding:12px 16px;margin-bottom:12px;border-radius:99px;border:1px solid var(--gx-line);background:var(--gx-card);color:var(--gx-tx);font:15px Inter,system-ui;outline:0}
+.gx-code{display:block;width:100%;margin-bottom:12px;border:1px solid var(--gx-line);border-radius:16px;overflow:hidden;background:#121214;color:#e6e6ea;text-align:left}
+.gx-code header{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:#1d1d20;font-size:12.5px}
+.gx-code header span{color:#9a9aa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-code pre{margin:0;padding:11px 14px;max-height:112px;overflow:hidden;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre}
+.gx-full{margin:0;padding:14px;border-radius:14px;background:#121214;color:#e6e6ea;font:12.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
+
+/* Pièces jointes posées dans la zone de saisie */
+html:not(#x) #bar .box #chips{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;padding:8px 8px 4px 2px;min-width:0;scrollbar-width:none}
+html:not(#x) #bar .box #chips:empty{display:none}
+html:not(#x) #bar .box #ta{grid-row:2}
+html:not(#x) #bar .box #bPlus,html:not(#x) #bar .box #brain,html:not(#x) #bar .box #brainTag,html:not(#x) #bar .box #bMic,html:not(#x) #bar .box #send{grid-row:3}
+.at{position:relative;flex:none;width:92px;height:92px}
+.at-in{width:100%;height:100%;border-radius:14px;overflow:hidden;border:1px solid #3a3a3e;background:#101012;color:#e8e8ec;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:8px}
+.at-in.img{padding:0}.at-in img{width:100%;height:100%;object-fit:cover}
+.at-in strong{font-size:11px;font-weight:500;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.at-in em{align-self:flex-start;font-style:normal;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;border:1px solid #4a4a50;text-transform:uppercase}
+.at-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#f4f4f4;color:#111;font-size:15px;line-height:1;display:grid;place-items:center;z-index:2}
+.at-r{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:13px;display:grid;place-items:center}
+.at.load .at-in{pointer-events:none}.at.load .at-in>*{opacity:.3}.at.load .at-r{display:none}
+.at-spin{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:atSpin .8s linear infinite;pointer-events:none}
+@keyframes atSpin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(()=>{
+"use strict";
+const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==="button")e.type="button";return e};
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const P={back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ext=n=>(String(n).split(".").length>1?String(n).split(".").pop():"txt").slice(0,5);
+const plural=(n,w)=>n+" "+w+(n>1?"s":"");
+
+/* ---------- C. Pièces jointes avec cercle de chargement (3 à 5 s) ---------- */
+const ready=new WeakMap(),reading=[];
+const waiting=a=>(ready.get(a)||0)>Date.now();
+const pending=()=>reading.length>0||atts.some(waiting);
+const baseUpd=upd;
+upd=function(){baseUpd();if(pending())$("#send").disabled=true};
+window.novaReady=()=>new Promise(ok=>{const t=()=>pending()?setTimeout(t,150):ok();t()});
+const box=$("#bar .box");box.prepend($("#chips"));
+function card(a,load){
+  const w=mk("div","at"+(load?" load":"")),isImg=a.kind==="img"&&a.url,inner=mk("button","at-in"+(isImg?" img":""));
+  inner.setAttribute("aria-label",a.name||"Pièce jointe");
+  if(isImg){const i=mk("img");i.src=a.url;i.alt=a.name||"Image";inner.append(i);inner.onclick=()=>niOpen({img:a.url})}
+  else{const n=mk("strong"),e=mk("em");n.textContent=a.paste?a.text.slice(0,120):a.name;e.textContent=a.paste?(a.code?"Code":"Texte"):ext(a.name);inner.append(n,e);if(a.text)inner.onclick=()=>textPage(a.name,a.text)}
+  w.append(inner);if(load)w.append(mk("span","at-spin"));return w;
+}
+chips=function(){
+  const c=$("#chips");c.innerHTML="";
+  atts.forEach(a=>{
+    if(!ready.has(a)){const d=3000+Math.random()*2000;ready.set(a,Date.now()+d);setTimeout(()=>{chips();upd()},d+30)}
+    const w=card(a,waiting(a)),x=mk("button","at-x","×");x.setAttribute("aria-label","Retirer");
+    x.onclick=()=>{const i=atts.indexOf(a);if(i>-1)atts.splice(i,1);chips();upd()};w.append(x);
+    if(a.kind==="img"){const r=mk("button","at-r","↻");r.setAttribute("aria-label","Remplacer");r.onclick=()=>openGallery(atts.indexOf(a));w.append(r)}
+    c.append(w);
+  });
+  reading.forEach(r=>c.append(card(r,true)));
+  upd();
+};
+const baseAdd=addFile;
+addFile=async function(f,replace){
+  if(!f)return;
+  const slow=!/^image\//.test(f.type||""),r={name:f.name||"fichier",kind:"file"};
+  if(slow){reading.push(r);chips()}
+  try{await baseAdd(f,replace)}finally{if(slow){reading.splice(reading.indexOf(r),1);chips()}}
+};
+$("#send").addEventListener("click",e=>{if(pending()){e.stopImmediatePropagation();e.preventDefault()}},true);
+
+/* ---------- Stockage des images importées dans la galerie ---------- */
+let dbp=null;const mem=[];
+const db=()=>dbp||(dbp=new Promise((ok,ko)=>{const q=indexedDB.open("nova-media",1);q.onupgradeneeded=()=>q.result.createObjectStore("img",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}));
+const tx=async(mode,fn)=>{const d=await db();return new Promise((ok,ko)=>{const t=d.transaction("img",mode),q=fn(t.objectStore("img"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ko(t.error)})};
+const imported=async()=>{try{return [...await tx("readonly",s=>s.getAll()),...mem].sort((a,b)=>b.t-a.t)}catch{return [...mem]}};
+const keep=async it=>{try{await tx("readwrite",s=>s.put(it))}catch{mem.unshift(it)}};
+const drop=async id=>{const i=mem.findIndex(x=>x.id===id);if(i>-1)mem.splice(i,1);try{await tx("readwrite",s=>s.delete(id))}catch{}};
+async function asImage(f){
+  try{
+    if(f.size>20*1024*1024)throw 0;
+    const F=window.NOVA_FILES,raw=await F.rdURL(f),url=await F.shrink(raw);
+    if(!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(url))throw 0;
+    await keep({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:f.name||"image",url,t:Date.now()});return url;
+  }catch{toast("Image non prise en charge : "+(f.name||""));return null}
+}
+function pick(multiple,done){const i=mk("input");i.type="file";i.accept="image/*";i.multiple=multiple;i.onchange=()=>done([...i.files]);i.click()}
+async function allImages(){
+  const seen=new Set(),out=[];
+  const add=(url,src,t,id,name)=>{if(!url||seen.has(url))return;seen.add(url);out.push({url,src,t:t||0,id,name})};
+  (await imported()).forEach(x=>add(x.url,"imp",x.t,x.id,x.name));
+  S.lib.forEach(x=>add(x.img,"gen",x.t));
+  S.convs.forEach(c=>(c.msgs||[]).forEach(m=>{add(m.img,"gen",m.t);(m.imgs||[]).forEach(u=>add(u,"sent",m.t))}));
+  return out.sort((a,b)=>b.t-a.t);
+}
+function dayLabel(t){
+  if(!t)return "Dans tes discussions";
+  const d=new Date(t),n=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((k(n)-k(d))/864e5);
+  return diff===0?"Aujourd’hui":diff===1?"Hier":d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+}
+async function toFile(url,name){
+  const b=await(await fetch(url)).blob(),type=b.type||"image/jpeg";
+  return new File([b],name||"image."+(type.split("/")[1]||"jpg").replace("jpeg","jpg"),{type});
+}
+
+/* ---------- Pages ---------- */
+function screen(title){
+  const o=mk("div","ov gx"),top=mk("div","gx-top"),back=mk("button","gx-round",svg(P.back)),h=mk("h2"),body=mk("div","gx-body");
+  back.setAttribute("aria-label","Retour");h.textContent=title;back.onclick=()=>o.remove();top.append(back,h);o.append(top,body);document.body.append(o);
+  return {o,top,body};
+}
+function tabs(host,list,current,fn){const t=mk("div","gx-tabs");list.forEach(([v,l])=>{const b=mk("button",v===current?"on":"",l);b.onclick=()=>{[...t.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(v)};t.append(b)});host.append(t)}
+function byDay(host,list,cell,first){
+  let label=null,grid=null;
+  if(first){grid=mk("div","gx-grid");grid.append(first);host.append(grid);label=list.length?dayLabel(list[0].t):null;if(label==="Aujourd’hui")host.insertBefore(mk("div","gx-h",label),grid);else label=null}
+  list.forEach(x=>{const l=dayLabel(x.t);if(l!==label){label=l;host.append(mk("div","gx-h",l));grid=mk("div","gx-grid");host.append(grid)}grid.append(cell(x))});
+}
+const IMGTABS=[["all","Toutes"],["imp","Importées"],["gen","Générées"],["sent","Envoyées"]];
+
+/* ---------- A. Galerie propre à Nova ---------- */
+async function openGallery(replaceAt){
+  if(typeof replaceAt!=="number"||replaceAt<0)replaceAt=null;
+  const {o,top,body}=screen(replaceAt!=null?"Remplacer l’image":"Galerie");
+  const plus=mk("button","gx-round",svg(P.plus));plus.setAttribute("aria-label","Importer des images");top.append(plus);
+  const foot=mk("div","gx-foot"),del=mk("button","gx-btn","Retirer"),ok=mk("button","gx-btn main");foot.append(del,ok);o.append(foot);
+  let filter="all",list=[],sel=[];
+  const room=()=>replaceAt!=null?1:5-atts.filter(a=>a.kind==="img").length;
+  const area=mk("div");tabs(body,IMGTABS,filter,v=>{filter=v;draw()});body.append(area);
+  const marks=()=>{
+    area.querySelectorAll(".gx-cell[data-k]").forEach(c=>{const n=sel.indexOf(list[+c.dataset.k]?.url);c.classList.toggle("sel",n>-1);c.setAttribute("aria-pressed",n>-1);c.querySelector(".gx-check").textContent=n>-1?n+1:""});
+    foot.hidden=!sel.length;ok.textContent=replaceAt!=null?"Remplacer":"Ajouter ("+sel.length+")";
+    del.hidden=!list.some(x=>x.src==="imp"&&sel.includes(x.url));
+  };
+  const toggle=url=>{const i=sel.indexOf(url);if(i>-1)sel.splice(i,1);else if(replaceAt!=null)sel=[url];else if(sel.length<room())sel.push(url);else toast("5 images maximum par message");marks()};
+  function draw(){
+    area.innerHTML="";const shown=list.filter(x=>filter==="all"||x.src===filter);
+    const imp=mk("button","gx-cell gx-import",'<span class="gx-ico">'+svg(P.plus)+'</span>Importer');imp.onclick=load;
+    byDay(area,shown,x=>{const c=mk("button","gx-cell",'<img loading="lazy" alt=""><span class="gx-check"></span>');c.dataset.k=list.indexOf(x);c.querySelector("img").src=x.url;c.setAttribute("aria-label",x.name||"Image");c.onclick=()=>toggle(x.url);return c},imp);
+    if(!shown.length)area.append(mk("div","gx-empty","Ta galerie Nova est vide ici.<br>Touche « Importer » pour y ajouter des photos de ton appareil : elles resteront dans Nova."));
+    marks();
+  }
+  const refresh=async()=>{list=await allImages();draw()};
+  const load=()=>pick(true,async fs=>{if(!fs.length)return;toast("Importation…");for(const f of fs){const u=await asImage(f);if(u&&sel.length<room())sel.push(u)}filter="all";[...body.querySelectorAll(".gx-tabs button")].forEach((b,i)=>b.classList.toggle("on",!i));await refresh()});
+  plus.onclick=load;
+  del.onclick=async()=>{const gone=list.filter(x=>x.src==="imp"&&sel.includes(x.url));if(!confirm("Retirer "+plural(gone.length,"image")+" de la galerie ?"))return;for(const x of gone)await drop(x.id);sel=[];await refresh()};
+  ok.onclick=async()=>{
+    const chosen=list.filter(x=>sel.includes(x.url)).sort((a,b)=>sel.indexOf(a.url)-sel.indexOf(b.url));o.remove();
+    for(const x of chosen){try{await addFile(await toFile(x.url,x.name),replaceAt??undefined)}catch{toast("Impossible d’ajouter cette image")}}
+  };
+  foot.hidden=true;await refresh();
+}
+window.novaGallery=openGallery;
+document.addEventListener("click",e=>{if(e.target.closest('#plus button[data-a="g"]')){e.stopPropagation();e.preventDefault();closeMenus();$("#plus")?.remove();openGallery()}},true);
+
+/* ---------- B. Bibliothèque ---------- */
+function allFiles(){
+  const out=[],seen=new Set();
+  S.convs.forEach(c=>(c.msgs||[]).forEach(m=>(m.atts||[]).forEach(a=>{
+    if(a.kind==="img"||(a.paste&&a.code))return;const k=a.name+"|"+(a.text||a.url||"").slice(0,300)+(a.text||a.url||"").length;
+    if(!seen.has(k)){seen.add(k);out.push({...a,conv:c})}})));
+  return out;
+}
+const NAMES={python:"py",javascript:"js",typescript:"ts",bash:"sh",shell:"sh",markdown:"md",kotlin:"kt"};
+function allCode(){
+  const out=[],seen=new Set();
+  const add=(lang,code,conv,name)=>{if(!code.trim()||seen.has(code))return;seen.add(code);const e=NAMES[lang]||lang||"txt";out.push({lang:lang||"texte",code,conv,name:name||"code."+(/^\w{1,5}$/.test(e)?e:"txt")})};
+  S.convs.forEach(c=>(c.msgs||[]).forEach(m=>{
+    (m.atts||[]).forEach(a=>{if(a.paste&&a.code)add("",a.text,c,a.name)});
+    for(const r of String(m.text||"").matchAll(/```([^\n`]*)\n([\s\S]*?)```/g))add((r[1].trim().split(/\s+/)[0]||"").toLowerCase(),r[2].replace(/\n$/,""),c);
+  }));
+  return out;
+}
+function saveAs(name,data){const a=mk("a");a.href=data.startsWith("data:")?data:URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.append(a);a.click();a.remove();if(a.href.startsWith("blob:"))setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function textPage(name,text,conv,asUrl){
+  const {o,body}=screen(name),pre=mk("pre","gx-full"),foot=mk("div","gx-foot");
+  if(text!=null){pre.textContent=text;body.append(pre)}else body.append(mk("div","gx-empty","Aperçu indisponible pour ce type de fichier."));
+  const btn=(l,fn,main)=>{const b=mk("button","gx-btn"+(main?" main":""),l);b.onclick=fn;foot.append(b)};
+  if(text!=null)btn("Copier",()=>copy(text));
+  btn("Télécharger",()=>saveAs(name,text??asUrl),true);
+  if(conv)btn("Discussion",()=>{document.querySelectorAll(".ov").forEach(x=>x.remove());cur=conv;renderAll();renderQuickSuggestions()});
+  o.append(foot);
+}
+function listPage(title,items,empty,render){
+  const {body}=screen(title),q=mk("input","gx-search"),area=mk("div");q.placeholder="Rechercher…";body.append(q,area);
+  const draw=()=>{const s=NORM(q.value);area.innerHTML="";const l=items.filter(x=>NORM(x.name+" "+(x.conv.title||"")+" "+(x.lang||"")+" "+(x.code||x.text||"")).includes(s));l.forEach(x=>area.append(render(x)));if(!l.length)area.append(mk("div","gx-empty",s?"Aucun résultat.":empty))};
+  q.oninput=draw;draw();
+}
+function filesPage(){
+  listPage("Fichiers",allFiles(),"Aucun fichier pour l’instant.<br>Les documents envoyés à Nova apparaîtront ici.",f=>{
+    const r=mk("button","gx-row",'<span class="gx-ico">'+svg(P.file)+'</span><span><b></b><small></small></span><i>›</i>');
+    r.querySelector("b").textContent=f.name;r.querySelector("small").textContent=ext(f.name).toUpperCase()+" · "+(f.conv.title||"Discussion");
+    r.onclick=()=>textPage(f.name,f.text??null,f.conv,f.url);return r;
+  });
+}
+function codePage(){
+  listPage("Code",allCode(),"Aucun code pour l’instant.<br>Le code écrit par Nova apparaîtra ici.",c=>{
+    const r=mk("button","gx-code","<header><b></b><span></span></header><pre></pre>");
+    r.querySelector("b").textContent=c.lang+" · "+plural(c.code.split("\n").length,"ligne");r.querySelector("span").textContent=c.conv.title||"Discussion";r.querySelector("pre").textContent=c.code.split("\n").slice(0,6).join("\n");
+    r.onclick=()=>textPage(c.name,c.code,c.conv);return r;
+  });
+}
+async function imagesPage(){
+  const {body}=screen("Images"),area=mk("div"),list=await allImages();let filter="all";
+  const draw=()=>{area.innerHTML="";const l=list.filter(x=>filter==="all"||x.src===filter);byDay(area,l,x=>{const c=mk("button","gx-cell",'<img loading="lazy" alt="Image">');c.querySelector("img").src=x.url;c.onclick=()=>niOpen({img:x.url});return c});if(!l.length)area.append(mk("div","gx-empty","Aucune image pour l’instant.<br>Écris « génère une image de… » ou importe des photos dans la galerie."))};
+  tabs(body,IMGTABS,filter,v=>{filter=v;draw()});body.append(area);draw();
+}
+async function library(){
+  const {body}=screen("Bibliothèque"),imgs=await allImages();
+  const cat=(icon,label,count,fn)=>{const b=mk("button","gx-cat",'<span class="gx-ico">'+svg(icon)+'</span><span><b>'+label+'</b><small>'+count+'</small></span><i>›</i>');b.onclick=fn;body.append(b)};
+  cat(P.img,"Images",plural(imgs.length,"image"),imagesPage);
+  cat(P.file,"Fichiers",plural(allFiles().length,"fichier"),filesPage);
+  const n=allCode().length;cat(P.code,"Code",n+(n>1?" extraits":" extrait"),codePage);
+  if(imgs.length){body.append(mk("div","gx-h","Images récentes"));const g=mk("div","gx-grid");imgs.slice(0,6).forEach(x=>{const c=mk("button","gx-cell",'<img loading="lazy" alt="Image">');c.querySelector("img").src=x.url;c.onclick=()=>niOpen({img:x.url});g.append(c)});body.append(g)}
+}
+libP=library;fns[1][2]=library;
+chips();
+})();
+</script>
+<!-- ===== AJOUT NOVA : icônes du haut + zone de saisie posée sur l'interface ===== -->
+<style>
+/* A. Icônes blanches */
+html:not(#x) body .top-actions{background:#1f1f22;border:1px solid #333338;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html:not(#x) body .top-actions .rb{background:transparent;color:#fff}
+html:not(#x) body .top-actions .rb svg{width:23px;height:23px;fill:none!important;stroke:#fff!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* B. Zone de saisie posée sur la discussion */
+html:not(#x) body #bar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:6px 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72) 55%,#000)!important;border:0}
+html:not(#x) body #chat{padding-bottom:calc(var(--bar-h,130px) + 12px);scroll-padding-bottom:var(--bar-h,130px)}
+html:not(#x) body #down{bottom:calc(var(--bar-h,130px) + 10px)}
+html:not(#x) body #bar .box{width:100%;max-width:760px;margin:0 auto;background:#202023!important;border:1px solid #36363b!important;border-radius:26px;padding:12px 12px 10px;box-shadow:0 10px 34px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important;transition:border-color .2s}
+html:not(#x) body #bar .box:focus-within{border-color:#55555c!important}
+html:not(#x) body #bar .box #ta{min-height:34px;padding:3px 6px 9px}
+html:not(#x) body #bar .box #bPlus,html:not(#x) body #bar .box #bMic{background:transparent;border:1px solid #46464c}
+html:not(#x) body.theme-light #bar{background:linear-gradient(rgba(244,244,244,0),rgba(244,244,244,.8) 55%,#f4f4f4)!important}
+html:not(#x) body.theme-light #bar .box{background:#fff!important;border-color:#dcdce1!important;box-shadow:0 10px 30px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06)!important}
+html:not(#x) body.theme-light #bar .box #ta{color:#171717}
+html:not(#x) body.theme-light #bar .box #bPlus,html:not(#x) body.theme-light #bar .box #bMic{color:#171717;border-color:#d5d5da}
+</style>
+<script>
+(()=>{
+"use strict";
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+/* Nouvelle discussion : bulle avec un plus */
+$("#bNew").innerHTML=svg('<path d="M12 3.5a8.5 8.5 0 1 1-4.1 15.95L3.5 20.5l1.05-4.4A8.5 8.5 0 0 1 12 3.5z"/><path d="M12 8.5v7M8.5 12h7"/>');
+/* Incognito : chapeau et lunettes */
+$("#bIncognito").innerHTML=svg('<path d="M2.5 11h19M5.5 11l1.7-5.6a1.4 1.4 0 0 1 1.8-.9l1.7.6a4 4 0 0 0 2.6 0l1.7-.6a1.4 1.4 0 0 1 1.8.9L18.500 11"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 16.500c1.2-.9 2.8-.9 4 0"/>');
+const bar=$("#bar"),chat=$("#chat");
+const fit=()=>{const stick=chat.scrollHeight-chat.scrollTop-chat.clientHeight<80;document.documentElement.style.setProperty("--bar-h",bar.offsetHeight+"px");if(stick&&cur)chat.scrollTop=chat.scrollHeight};
+new ResizeObserver(fit).observe(bar);fit();
 })();
 </script>
 </body></html>
