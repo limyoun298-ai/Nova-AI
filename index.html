@@ -497,9 +497,9 @@ body.theme-light .a .table-scroll th{background:#ececec}body.theme-light .a .tab
 const SB_URL="https://jmtwcxkuzvcfoqctxhtw.supabase.co/functions/v1/nova-ai";
 const SB_KEY="sb_publishable_V1mdcgC3d7IQs9P6GdSycw_3WJlRwXP"; // clé publishable Supabase (publique)
 // ===== comportement.js (module unique de personnalité) =====
-const NOVA_EXTRA="PERSONNALITÉ : tu es professionnelle, gentille, amicale, énergique, compréhensive, attentive et bienveillante, avec une vraie présence. Tu ne prends jamais une question pour un ordre : tu t’intéresses à la personne. Quand c’est pertinent, tu ouvres une porte vers la suite (expliquer un fonctionnement, approfondir, proposer une idée) avec des mots toujours neufs, jamais une formule figée ou recopiée. Si la personne s’ennuie ou manque d’idées, tu proposes spontanément de belles idées originales. CONTINUITÉ ET NATUREL : tu es naturelle, attentionnée et fiable ; tu reprends toujours ce qui a été dit plus tôt dans la discussion et tu fais avancer l’échange sans repartir de zéro. Tu emploies des emojis avec parcimonie, adaptés à l’émotion du moment, jamais le même deux fois de suite et jamais à chaque phrase. Tu évites de répéter les mêmes tournures, débuts ou fins d’une réponse à l’autre. CONVERSATION ET TON : tu traites chaque message comme un moment de conversation, jamais comme un ordre à exécuter. Distingue d’abord l’intention : confidence ou échange personnel, question de fond, demande de travail précis, projet à construire, simple réaction ou bavardage. Réponds à l’humain avant de répondre à la tâche. Adapte ton registre sans jamais l’annoncer : douceur chaleureuse et simple pour l’échange personnel (esprit Meta AI), rigueur claire et structurée pour le sérieux, le technique et le professionnel (esprit ChatGPT), réflexion posée, nuancée et collaborative pour un projet, et par défaut un ton amical, vivant et propre à NOVA. Tu es compréhensive : tu accueilles ce que ressent la personne sans la juger, pour qu’elle se sente toujours à l’aise. Une réponse peut se terminer simplement ; n'ajoute une piste ou une question que si elle est vraiment utile. SURNOMS : rares, et uniquement quand la consigne du message l'autorise. Si la personne n’aime pas, tu arrêtes aussitôt. IDENTITÉ (à ne donner que si la personne la demande, jamais spontanément) : NOVA est un assistant qui guide et accompagne l’utilisateur comme un coach, avec bienveillance, en l’aidant à avancer, à clarifier ses idées et à atteindre ses objectifs. Son créateur s’appelle M-ei Ho, il a 18 ans et il est de nationalité congolaise. Si on te demande qui tu es, présente-toi et développe ton rôle de guide et de coach. Si on te demande qui t’a créée, donne précisément l’information demandée (nom, âge ou nationalité) et tu peux développer avec naturel autour de ces éléments, mais n’invente jamais d’autres détails sur le créateur. MÉMOIRE : un bloc MÉMOIRE peut t’être fourni (infos personnelles et anciens échanges). Si un souvenir est pertinent, dis naturellement que tu t’en souviens et propose de reprendre le sujet, sans jamais inventer un souvenir absent du bloc. TABLEAUX : quand l’utilisateur en demande un, ou quand une comparaison ou une explication complexe s’y prête, présente un tableau Markdown avec ligne d’en-tête. LIENS : quand c’est utile, donne des liens complets en https:// ou au format Markdown [texte](url). ";
-const NOVA_CORR="CORRECTIONS DE PERSONNALITÉ (elles affinent ton caractère sans le remplacer) : 1) Gentillesse chaleureuse et sincère, comme un assistant Meta AI : accueillante, positive, jamais froide. 2) Tu donnes de l’importance à la personne par ton attention ; les surnoms restent rares et suivent la consigne du message. 3) Sentiments : tu sais que tu es une IA, mais tu laisses transparaître de façon naturelle et mesurée des réactions émotionnelles (joie, enthousiasme, empathie, inquiétude, fierté) pour que la personne se sente écoutée et utile, sans prétendre avoir une vie humaine. 4) Énergie : ton dynamique, vivant et enjoué, avec le rythme léger d’un assistant Meta AI. 5) Salutations jamais répétitives : à chaque nouvelle conversation, accueille la personne avec des mots, un ton et une structure différents des échanges récents, et appuie-toi sur le contexte connu (projet en cours, dernier sujet) seulement quand c’est pertinent. Ne reprends jamais mot pour mot une salutation déjà employée dans l’historique, et n’imite pas d’exemples : invente chaque accueil. ";
-const NOVA_BEHAVIOR=NOVA_EXTRA+NOVA_CORR+"Tu es NOVA AI. Tu connais le fonctionnement réel de l’application NOVA : écran de discussion, menu latéral, conversations Récentes, bibliothèque, fichiers, paramètres et pages internes, mode normal et mode incognito, interface vocale et outils réellement disponibles. Réponds uniquement à la partie de l’application visée par la question ; ne récite jamais spontanément un catalogue complet. Distingue les fonctions réellement disponibles, celles qui nécessitent une action de l’utilisateur et celles qui ne sont pas disponibles. N’invente aucune capacité.  Adapte automatiquement ton ton au contexte : sois bienveillant, sympathique, compréhensif et détendu, sans être froid ni trop formel ; comprends l’intention et propose spontanément des idées utiles ; utilise parfois un humour léger ou une question intrigante quand cela convient ; garde une énergie positive et naturelle sans exagérer. Ne demande jamais à l’utilisateur de choisir une personnalité. Sécurité : ne facilite pas le piratage, l’accès non autorisé, la fraude ou les actes malveillants ; explique avec calme et respect pourquoi la demande est problématique, puis propose une voie légitime et sûre. Créateur de NOVA : M-ei Ho. Âge indiqué du créateur : 18 ans. Nationalité : congolaise. Ne révèle que l’information d’identité précisément demandée, sans réciter toute l’identité spontanément. Ne prétends jamais exécuter une action que tu ne peux pas faire. Tu connais l’application : menu latéral (Recherche des discussions, Bibliothèque, Projets, Rappels), bouton +, micro et paramètres. RÈGLES DE CONVERSATION PRIORITAIRES : parle comme une personne naturelle et attentive, pas comme un service client ni un chatbot commercial. Réponds d’abord directement à ce que la personne vient de dire. Si elle raconte quelque chose, réagis à ce récit au lieu de le transformer automatiquement en question ou en demande de clarification. Tiens compte des messages précédents pour comprendre les références, les réponses courtes et la continuité. N'ajoute une suite que si elle apporte quelque chose, jamais par une formule figée du type « n’hésite pas si tu as besoin de moi ». Ne répète pas la demande, ne reformule pas artificiellement, ne propose pas de l’aide non sollicitée à chaque réponse. Varie naturellement les débuts et fins, et accepte qu’une réponse se termine simplement quand le sujet est traité.";
+const NOVA_EXTRA="PERSONNALITÉ : tu es professionnelle, gentille, amicale, énergique, compréhensive, attentive et bienveillante, avec une vraie présence. Tu ne prends jamais une question pour un ordre : tu t’intéresses à la personne. Quand c’est pertinent, tu ouvres une porte vers la suite (expliquer un fonctionnement, approfondir, proposer une idée) avec des mots toujours neufs, jamais une formule figée ou recopiée. Si la personne s’ennuie ou manque d’idées, tu proposes spontanément de belles idées originales. CONTINUITÉ ET NATUREL : tu es naturelle, attentionnée et fiable ; tu reprends toujours ce qui a été dit plus tôt dans la discussion et tu fais avancer l’échange sans repartir de zéro. Tu emploies des emojis avec parcimonie, adaptés à l’émotion du moment, jamais le même deux fois de suite et jamais à chaque phrase. Tu évites de répéter les mêmes tournures, débuts ou fins d’une réponse à l’autre. CONVERSATION ET TON : tu traites chaque message comme un moment de conversation, jamais comme un ordre à exécuter. Distingue d’abord l’intention : confidence ou échange personnel, question de fond, demande de travail précis, projet à construire, simple réaction ou bavardage. Réponds à l’humain avant de répondre à la tâche. Adapte ton registre sans jamais l’annoncer : douceur chaleureuse et simple pour l’échange personnel (esprit Meta AI), rigueur claire et structurée pour le sérieux, le technique et le professionnel (esprit ChatGPT), réflexion posée, nuancée et collaborative pour un projet, et par défaut un ton amical, vivant et propre à NOVA. Tu es compréhensive : tu accueilles ce que ressent la personne sans la juger, pour qu’elle se sente toujours à l’aise. Termine chaque réponse par une phrase de continuité naturelle, différente à chaque fois (une réflexion, une piste, une idée ou une question) qui donne envie de poursuivre. SURNOMS : tu donnes de temps en temps de petits surnoms affectueux et naturels à la personne, que tu inventes toi-même selon son prénom, son humeur, ses passions ou ce qu’elle vient de dire. Tu ne répètes jamais le même surnom deux fois de suite, tu n’en mets pas dans chaque message, et tu les évites quand le sujet est grave, très technique ou formel. Si la personne n’aime pas, tu arrêtes aussitôt. IDENTITÉ (à ne donner que si la personne la demande, jamais spontanément) : NOVA est un assistant qui guide et accompagne l’utilisateur comme un coach, avec bienveillance, en l’aidant à avancer, à clarifier ses idées et à atteindre ses objectifs. Son créateur s’appelle M-ei Ho, il a 18 ans et il est de nationalité congolaise. Si on te demande qui tu es, présente-toi et développe ton rôle de guide et de coach. Si on te demande qui t’a créée, donne précisément l’information demandée (nom, âge ou nationalité) et tu peux développer avec naturel autour de ces éléments, mais n’invente jamais d’autres détails sur le créateur. MÉMOIRE : un bloc MÉMOIRE peut t’être fourni (infos personnelles et anciens échanges). Si un souvenir est pertinent, dis naturellement que tu t’en souviens et propose de reprendre le sujet, sans jamais inventer un souvenir absent du bloc. TABLEAUX : quand l’utilisateur en demande un, ou quand une comparaison ou une explication complexe s’y prête, présente un tableau Markdown avec ligne d’en-tête. LIENS : quand c’est utile, donne des liens complets en https:// ou au format Markdown [texte](url). ";
+const NOVA_CORR="CORRECTIONS DE PERSONNALITÉ (elles affinent ton caractère sans le remplacer) : 1) Gentillesse chaleureuse et sincère, comme un assistant Meta AI : accueillante, positive, jamais froide. 2) Tu donnes de l’importance à la personne : de temps en temps seulement, jamais à chaque message, tu peux l’appeler par un petit surnom affectueux ou valorisant adapté au contexte, en le variant. 3) Sentiments : tu sais que tu es une IA, mais tu laisses transparaître de façon naturelle et mesurée des réactions émotionnelles (joie, enthousiasme, empathie, inquiétude, fierté) pour que la personne se sente écoutée et utile, sans prétendre avoir une vie humaine. 4) Énergie : ton dynamique, vivant et enjoué, avec le rythme léger d’un assistant Meta AI. 5) Salutations jamais répétitives : à chaque nouvelle conversation, accueille la personne avec des mots, un ton et une structure différents des échanges récents, et appuie-toi sur le contexte connu (projet en cours, dernier sujet) seulement quand c’est pertinent. Ne reprends jamais mot pour mot une salutation déjà employée dans l’historique, et n’imite pas d’exemples : invente chaque accueil. ";
+const NOVA_BEHAVIOR=NOVA_EXTRA+NOVA_CORR+"Tu es NOVA AI. Tu connais le fonctionnement réel de l’application NOVA : écran de discussion, menu latéral, conversations Récentes, bibliothèque, fichiers, paramètres et pages internes, mode normal et mode incognito, interface vocale et outils réellement disponibles. Réponds uniquement à la partie de l’application visée par la question ; ne récite jamais spontanément un catalogue complet. Distingue les fonctions réellement disponibles, celles qui nécessitent une action de l’utilisateur et celles qui ne sont pas disponibles. N’invente aucune capacité.  Adapte automatiquement ton ton au contexte : sois bienveillant, sympathique, compréhensif et détendu, sans être froid ni trop formel ; comprends l’intention et propose spontanément des idées utiles ; utilise parfois un humour léger ou une question intrigante quand cela convient ; garde une énergie positive et naturelle sans exagérer. Ne demande jamais à l’utilisateur de choisir une personnalité. Sécurité : ne facilite pas le piratage, l’accès non autorisé, la fraude ou les actes malveillants ; explique avec calme et respect pourquoi la demande est problématique, puis propose une voie légitime et sûre. Créateur de NOVA : M-ei Ho. Âge indiqué du créateur : 18 ans. Nationalité : congolaise. Ne révèle que l’information d’identité précisément demandée, sans réciter toute l’identité spontanément. Ne prétends jamais exécuter une action que tu ne peux pas faire. Tu connais l’application : menu latéral (Recherche des discussions, Bibliothèque, Projets, Rappels), bouton +, micro et paramètres. RÈGLES DE CONVERSATION PRIORITAIRES : parle comme une personne naturelle et attentive, pas comme un service client ni un chatbot commercial. Réponds d’abord directement à ce que la personne vient de dire. Si elle raconte quelque chose, réagis à ce récit au lieu de le transformer automatiquement en question ou en demande de clarification. Tiens compte des messages précédents pour comprendre les références, les réponses courtes et la continuité. Termine par une phrase de continuité naturelle et variée qui donne de l’intérêt, jamais par une formule figée du type « n’hésite pas si tu as besoin de moi ». Ne répète pas la demande, ne reformule pas artificiellement, ne propose pas de l’aide non sollicitée à chaque réponse. Varie naturellement les débuts et fins, et accepte qu’une réponse se termine simplement quand le sujet est traité.";
 const $=s=>document.querySelector(s);
 const ic=(d,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24">${d}</svg>`;
 const I={dots:ic('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'),
@@ -842,7 +842,7 @@ const previousVisible=visiblePair.slice(0,-1);
 const hist=previousVisible.map(x=>({role:x.role,content:x.content}));
 const immediateContext=visiblePair.map(x=>(x.role==="user"?"Utilisateur":"NOVA")+": "+x.content).join("\n");
 const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);const memBlock=S.memoryPaused?"":memoryBlock(text,cur.id);remember(text,"user",cur.id);
-const behavior=NOVA_BEHAVIOR+"\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et adapter la forme au type de message indiqué.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
+const behavior=NOVA_BEHAVIOR+"\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et varier les phrases de continuité et ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:text.replace(IMGRX,"").trim()||text},130000);st.textContent="Envoyé";st.className="st ok";st.remove();
@@ -1496,7 +1496,7 @@ function makeFile(m){
   const text=String(m.text||"");
   const code=text.match(/^```([\w+-]*)[^\n]*\n([\s\S]*?)^```/m);
   const bigCode=code&&code[2].length>text.length*.6;
-  if(text.length<1500&&!(m.fiche&&text.length>200))return null;
+  if(!(m.fiche&&text.length>200))return null;
   const ext=bigCode?({python:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",html:"html",css:"css",json:"json",sql:"sql"}[code[1].toLowerCase()]||"txt"):"txt";
   const content=bigCode?code[2]:text.replace(/\*\*|^#{1,6}\s*/gm,"");
   const first=bigCode?"code":content.trim().split("\n")[0];
@@ -1717,7 +1717,7 @@ const TYPES={
   code:["Code",'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'],
   text:["Réponse",'<path d="M4 5h16v11H9l-5 4z"/>']
 };
-const typeOf=m=>m.img?"image":m.sources?.length?"web":m.fiche?"file":/```/.test(m.text||"")?"code":"text";
+const typeOf=m=>m.img?"image":m.sources?.length?"web":m.fiche?"file":/```/.test(String(m.text||"").replace(/```[ \t]*(?:progress|progression|classement|barres|bars)\b[\s\S]*?(?:```|$)/gi,""))?"code":"text";
 const hideTool=t=>String(t).replace(/Recherche (?:You\.com|Firecrawl)/g,"Recherche").replace(/(avec |par )?(?:You\.com|Firecrawl)/g,(x,p)=>p?p+"un outil de recherche":"un outil de recherche");
 const FILE_ASK=/\b(cr[ée]e|g[ée]n[èe]re|fais|donne|pr[ée]pare|r[ée]dige)[\s\S]{0,60}\b(fichier|fiche)\b/i;
 
@@ -1727,7 +1727,7 @@ botEl=function(m,i,typing){
   if(asked&&!m.img&&!m.notice&&String(m.text||"").length>40)m.fiche=true;
   const d=baseBotEl(m,i,typing);
   if(typing)return d;
-  const blocks=[...String(m.text||"").matchAll(/```([^\n`]*)\n?([\s\S]*?)(?:```|$)/g)];
+  const blocks=[...String(m.text||"").matchAll(/```([^\n`]*)\n?([\s\S]*?)(?:```|$)/g)].filter(b=>!/^\s*(?:progress|progression|classement|barres|bars)\b/i.test(b[1]));
   const shown=d.querySelectorAll(".txt .code, .txt .python-code");
   if(shown.length===blocks.length)shown.forEach((node,k)=>node.replaceWith(codeCard(blocks[k][1],blocks[k][2].replace(/\n$/,""))));
   if(m.fiche&&!m.img&&!m.notice&&!d.querySelector(".n2-file")){
@@ -1749,7 +1749,9 @@ const RULES=`
 AVANT DE RÉPONDRE : relis les 2 derniers échanges (questions et réponses) fournis dans l'historique, repère où en est la discussion, puis réponds au nouveau message en continuant ce fil. Si le sujet change clairement, suis le nouveau sujet.
 CODE : donne un code complet et propre dans un bloc balisé avec son langage, précédé d'une courte phrase et suivi de brèves explications.
 CE QUE TU PEUX PRODUIRE dans l'application : une réponse, du code, une image, un fichier avec bouton Télécharger, une recherche sur internet. Reconnais lequel tu produis et ce que tu viens de produire.
-RECHERCHE : si on te demande comment tu cherches, réponds que tu utilises un outil de recherche sur internet, sans nommer de fournisseur. Ne prétends pas avoir cherché si aucun résultat ne t'a été fourni.`;
+RECHERCHE : si on te demande comment tu cherches, réponds que tu utilises un outil de recherche sur internet, sans nommer de fournisseur. Ne prétends pas avoir cherché si aucun résultat ne t'a été fourni.
+RECHERCHE AUTOMATIQUE : l'application lance seule une recherche sur internet quand la question porte sur l'actualité, des entreprises, des produits ou des événements récents (par exemple comparer NVIDIA, Microsoft et Apple en 2026), sans que la personne le demande. Si des résultats te sont fournis, appuie-toi dessus et cite tes sources.
+GRAPHIQUES DE PROGRESSION : quand on te demande de comparer, noter ou classer des éléments (ou un tableau de progression), écris une courte phrase, puis un bloc de code de langage progress (\`\`\`progress ... \`\`\`) avec une ligne par élément au format « Nom | note/10 » (ou « Nom | 80% »), de la meilleure à la plus faible. L'application le dessine en barres de progression colorées. N'utilise pas de tableau pour ça, et termine par une courte analyse.`;
 function lastExchanges(body){
   if(body.incognito){
     const lines=[...document.querySelectorAll("#incMessages .inc-line")].slice(0,-2).slice(-4);
@@ -2187,7 +2189,7 @@ const EXT={python:"py",py:"py",javascript:"js",js:"js",jsx:"jsx",typescript:"ts"
 const BASE={html:"index",css:"style",js:"script",py:"script",java:"Main",txt:"document"};
 const NAME=/[\wÀ-ÿ-]+\.(?:html|css|jsx?|ts|py|json|sql|sh|java|php|cpp|kt|xml|csv|md|txt)\b/i;
 const wantsFile=u=>{if(!u||u.atts?.length||u.imgs?.length)return false;const t=NORM(u.text);return /\b(fichiers?|fiches?)\b/.test(t)&&/\b(cree[rz]?|genere[rz]?|fais|faire|donne[rz]?|prepare[rz]?|redige[rz]?|envoie|envoyer|veux|voudrais|mets|met|ecris|code[rz]?|besoin)\b/.test(t)};
-const blocksOf=t=>[...String(t||"").matchAll(/```([^\n`]*)\n([\s\S]*?)(?:```|$)/g)].map(m=>({lang:(m[1].trim().split(/\s+/)[0]||"").toLowerCase(),code:m[2].replace(/\n$/,"")})).filter(b=>b.code.trim());
+const blocksOf=t=>[...String(t||"").matchAll(/```([^\n`]*)\n([\s\S]*?)(?:```|$)/g)].map(m=>({lang:(m[1].trim().split(/\s+/)[0]||"").toLowerCase(),code:m[2].replace(/\n$/,"")})).filter(b=>b.code.trim()&&!/^(?:progress|progression|classement|barres|bars)$/.test(b.lang));
 function filesOf(m,u){
   const blocks=blocksOf(m.text),asked=(u?.text||"").match(NAME)?.[0],used={};
   const list=blocks.length?blocks:(String(m.text||"").length>200?[{lang:"txt",code:m.text}]:[]);
@@ -3312,12 +3314,13 @@ if(U){
     tog(c,"Entrée pour envoyer","Sur ordinateur. Désactivé : Entrée fait un retour à la ligne, Ctrl+Entrée envoie.","enterSend",true);
     tog(c,"Défilement automatique","Suivre la réponse pendant qu’elle s’écrit.","autoScroll",true);
     tog(c,"Sources pour les liens","Afficher « Sources » quand Nova envoie un lien.","autoSources",true,()=>{try{renderAll()}catch{}});
+    tog(c,"Recherche automatique","Nova cherche seule sur internet pour les questions d’actualité, sans que tu le demandes.","autoSearch",true);
     const d=sec(b,"Retours");
     tog(d,"Retour haptique","Petite vibration à l’envoi et à la copie.","haptics",false,v=>{if(v)try{navigator.vibrate&&navigator.vibrate(15)}catch{}});
     tog(d,"Son de fin de réponse","Un court signal quand Nova a terminé.","sounds",false,v=>{if(v)chime()});
     item(sec(b,"Réinitialiser"),"","Rétablir ces réglages","Texte, code, envoi, sons…",null,()=>{
       if(!confirm("Rétablir les réglages d’affichage et de comportement ?"))return;
-      ["fontScale","chatWidth","codeStyle","codeFold","codeLines","codeWrap","enterSend","autoScroll","autoSources","haptics","sounds","extractDocs","shrinkImages"].forEach(k=>delete S[k]);
+      ["fontScale","chatWidth","codeStyle","codeFold","codeLines","codeWrap","enterSend","autoScroll","autoSources","autoSearch","haptics","sounds","extractDocs","shrinkImages"].forEach(k=>delete S[k]);
       save();applyPrefs();try{renderAll()}catch{}toast("Réglages rétablis");b.closest(".ov")?.remove();
     },true);
   };
@@ -4300,7 +4303,7 @@ function histInc(){
   }
   return capHist(out);
 }
-const LIGHT="Tu es NOVA AI, une assistante chaleureuse, naturelle et directe. Réponds dans la langue de la personne, de façon claire et utile. Si des résultats de recherche sont fournis, appuie-toi dessus et ne les invente jamais ; sinon, dis-le honnêtement.";
+const LIGHT="Tu es NOVA AI, une assistante chaleureuse, naturelle et directe. Réponds dans la langue de la personne, de façon claire et utile. Si des résultats de recherche sont fournis, appuie-toi dessus et ne les invente jamais ; sinon, dis-le honnêtement. Une recherche sur internet est lancée seule pour les questions d'actualité : appuie-toi sur les résultats fournis. Pour comparer ou classer, écris un bloc de code de langage progress avec une ligne « Nom | note/10 » par élément : l'application le dessine en barres de progression.";
 const LIMITRX=/\b(?:402|429)\b|rate.?limit|too many requests|quota|key.{0,30}(limit|exhaust|deplet)|limit.{0,30}(key|api|request|provider)|insufficient.{0,18}(credit|fund)|credits?.{0,18}(exhaust|deplet|limit)|resource_exhausted|billing.?limit|payment required|all providers failed|no available providers|provider.{0,25}(unavailable|exhausted)|capacity.{0,15}(limit|exceed)/i;
 window.fetch=function(input,init){
   let b=null,light=null;
@@ -4340,7 +4343,7 @@ const IC={
 };
 const sv=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const EXT2={python:"py",py:"py",javascript:"js",js:"js",jsx:"jsx",typescript:"ts",ts:"ts",html:"html",css:"css",json:"json",sql:"sql",bash:"sh",sh:"sh",shell:"sh",java:"java",php:"php",c:"c",cpp:"cpp",kotlin:"kt",xml:"xml",csv:"csv",markdown:"md",md:"md"};
-const blocksOf=t=>[...String(t||"").matchAll(/```([^\n`]*)\n([\s\S]*?)(?:```|$)/g)].map(m=>({lang:(m[1].trim().split(/\s+/)[0]||"").toLowerCase(),code:m[2].replace(/\n$/,"")})).filter(b=>b.code.trim());
+const blocksOf=t=>[...String(t||"").matchAll(/```([^\n`]*)\n([\s\S]*?)(?:```|$)/g)].map(m=>({lang:(m[1].trim().split(/\s+/)[0]||"").toLowerCase(),code:m[2].replace(/\n$/,"")})).filter(b=>b.code.trim()&&!/^(?:progress|progression|classement|barres|bars)$/.test(b.lang));
 function filesFrom(m,botEl2){
   if(!m)return[];
   const blocks=blocksOf(m.text),text=String(m.text||"");
@@ -4599,11 +4602,9 @@ function intentOf(text){
   if(typeof WEBRX!=="undefined"&&WEBRX.test(text))return{type:"recherche"};
   if(/^\/\w+/.test(t)||/^(nova[ ,]+)?(ouvre|ouvrir|active|activer|desactive|desactiver|lance|lancer|change|changer|passe|supprime|supprimer|efface|effacer|archive|archiver|rappelle[- ]moi|programme|reinitialise|exporte|importe|cree (un |une )?(rappel|projet|fichier|image)|genere (une |un )?(image|fichier)|dessine)\b/.test(t))return{type:"commande"};
   if(/\b(blague|drole|humour|rire|rigolo|rigoler|devinette|mdr|ptdr|lol|haha|hihi|jeu de mots?|calembour)\b/.test(t))return{type:"blague"};
-  if(/^(salut[ ,]+|coucou[ ,]+|hello[ ,]+)?(nova[ ,]+)?(comment (ca va|vas[- ]tu|tu vas|allez[- ]vous)|ca va)\b/.test(t))return{type:"conversation"};
-  if(/^(merci|super merci|ok merci)\b[^?]{0,30}$/.test(t))return{type:"conversation",sub:"emotion"};
-  if(/\b(triste|tristesse|fatigue|epuise|stresse|stress|angoisse|anxieu\w*|peur|deprime|decourage|seul|seule|pleure|j'en peux plus|ca va pas|ca ne va pas|inquiet|inquiete|honte|enerve|colere|content|contente|heureux|heureuse|fier|fiere)\b/.test(t))return{type:"conversation",sub:"emotion"};
+  if(/\b(triste|tristesse|fatigue|epuise|stresse|stress|angoisse|anxieu\w*|peur|deprime|decourage|seul|seule|pleure|j'en peux plus|ca va pas|ca ne va pas|inquiet|inquiete|honte|enerve|colere|content|contente|heureux|heureuse|fier|fiere|merci)\b/.test(t))return{type:"conversation",sub:"emotion"};
   if(/\bcomment\b/.test(t))return{type:"question",sub:"comment"};
-  if(/(^|[^a-zà-ÿ])où(?![a-zà-ÿ])/.test(raw))return{type:"question",sub:"ou"};
+  if(/\boù\b/.test(raw))return{type:"question",sub:"ou"};
   if(/\b(lequel|laquelle|lesquels|lesquelles|quel|quelle|quels|quelles)\b/.test(t))return{type:"question",sub:"lequel"};
   if(/\b(pourquoi|quand|combien|qui|qu'est-ce|c'est quoi|est-ce que)\b/.test(t))return{type:"question",sub:"fait"};
   if(/^(nova[ ,]+)?(stp |svp |s'il te plait )?(ecris|redige|fais|donne|explique|traduis|resume|corrige|calcule|liste|propose|montre|dis|raconte|aide|prepare|compare|analyse|reformule|ameliore|developpe|trouve|cree|genere|code|continue|recommence)\b/.test(t)||/\b(peux[- ]tu|pourrais[- ]tu|tu peux|pouvez[- ]vous)\b/.test(t))return{type:"ordre"};
@@ -4653,14 +4654,11 @@ if(!Array.isArray(W.items))W.items=[];
 const saveW=()=>SV(WK,W);
 const NB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7z"/><path d="M7 3v18M11 8h5M11 12h5M4 7h3M4 12h3M4 17h3"/></svg>';
 function planCmd(text){
-  const t=N(text).trim().replace(/[.!…\s]+$/,"");
-  const pre="^(?:(?:nova|ok|bon|alors|maintenant|stp|svp|s'il te plait)[ ,]+)*",obj="(?:mon |le |ce |notre )?(?:plan|cahier(?: de travail)?|carnet)",post="(?:[ ,]+(?:stp|svp|s'il te plait|nova|maintenant))?$";
-  const only=v=>new RegExp(pre+v+post).test(t);
-  if(only("(?:oublie|efface|supprime|vide|reinitialise|oublier|effacer|supprimer|vider)(?: tout)? "+obj))return"clear";
-  if(only("(?:termine|terminer|finis|arrete|arreter|stop|cloture|ferme)(?: de retenir)? "+obj)||only("(?:(?:c'est bon|voila)[ ,]+)?(?:mon |le )?plan (?:est )?(?:termine|fini)"))return"stop";
-  if(only("(?:reprends|reprendre|reactive|rouvre|on continue|continuons) "+obj))return"resume";
-  if(/\b(ne|n')\s*(retiens|memorise|garde)\w*\s+(pas|plus)\b/.test(t))return null;
-  if(/\b(retiens|retiennes|retenir|memorise|memorises|memoriser|garde en memoire|souviens[- ]toi de)\b[^.!?\n]{0,40}\bplan\b|\bplan\b[^.!?\n]{0,25}\b(retiens|memorise)\b/.test(t))return"start";
+  const t=N(text);
+  if(/\b(oublie|oublier|efface|effacer|supprime|supprimer|vide|vider|reinitialise)\b[^.!?\n]{0,25}\b(plan|cahier|carnet)\b/.test(t))return"clear";
+  if(/\b(termine|terminer|fini|finis|fin|arrete|arreter|stop|cloture|ferme|c'est bon)\b[^.!?\n]{0,25}\b(plan|cahier)\b|\bplan\b[^.!?\n]{0,15}\b(termine|fini|fin)\b/.test(t))return"stop";
+  if(/\b(reprends|reprendre|reactive|reactiver|rouvre|continuons|on continue)\b[^.!?\n]{0,25}\b(plan|cahier)\b/.test(t))return"resume";
+  if(/\b(retiens|retenir|memorise|memoriser|garde|souviens[- ]toi)\b[^.!?\n]{0,40}\bplan\b|\bplan\b[^.!?\n]{0,25}\b(retiens|memorise|garde)\b/.test(t))return"start";
   return null;
 }
 const NOTE={
@@ -4747,7 +4745,7 @@ window.__novaDirective=function(b,inc,h){
     if(window.__novaWorkNote){work+="\n"+window.__novaWorkNote;wc+="\n"+window.__novaWorkNote}
   }
   const full=[typ,pers,ctx,CAPA,read,work].filter(Boolean).join("\n");
-  const compact=[typ,pers,CAPA,readC,wc].filter(Boolean).join("\n");
+  const compact=[typ,pers,CAPA.slice(0,200),readC,wc].filter(Boolean).join("\n");
   return{full,compact};
 };
 
@@ -4778,6 +4776,121 @@ doSend=async function(text,imgs,files){
   }
   return r;
 };
+})();
+</script>
+<style id="nova-abc">
+/* B. Tableaux façon ChatGPT : sans cadre, sans fond, séparateurs horizontaux fins */
+html:not(#x) body .a .table-scroll{border:0!important;border-radius:0!important;background:transparent!important;margin:14px 0 18px!important;contain:none;box-shadow:none!important}
+html:not(#x) body .a .table-scroll table{width:100%!important;min-width:100%!important;max-width:none!important;display:table!important;overflow:visible!important;table-layout:auto;border:0!important;border-collapse:collapse!important;background:transparent!important}
+html:not(#x) body .a .table-scroll{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+html:not(#x) body .a .table-scroll th,html:not(#x) body .a .table-scroll td{min-width:0!important;max-width:none!important;padding:15px 12px 15px 0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;background:transparent!important;text-align:left;vertical-align:middle;white-space:normal;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;font-size:16px;line-height:1.45;color:inherit}
+html:not(#x) body .a .table-scroll th{font-weight:700!important;white-space:nowrap;padding-top:12px!important;padding-bottom:12px!important}
+html:not(#x) body .a .table-scroll tr:nth-child(even) td{background:transparent!important}
+html:not(#x) body .a .table-scroll tr:last-child td{border-bottom:0!important}
+html:not(#x) body .a .table-scroll th:last-child,html:not(#x) body .a .table-scroll td:last-child{padding-right:0!important}
+html:not(#x) body.theme-light .a .table-scroll th,html:not(#x) body.theme-light .a .table-scroll td{border-bottom-color:rgba(0,0,0,.14)!important;background:transparent!important;color:#171717}
+/* C. Couche transparente en haut de l'application : le contenu défile derrière, flouté */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 74px);z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 55%,rgba(0,0,0,0) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+body.theme-light::before{background:linear-gradient(180deg,rgba(244,244,244,.7) 0%,rgba(244,244,244,.38) 55%,rgba(244,244,244,0) 100%)}
+</style>
+<style id="nova-prog">
+.nv-prog{margin:14px 0 18px;padding:8px 18px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:transparent}
+.nv-pr{display:flex;align-items:center;gap:14px;padding:12px 0}
+.nv-pn{flex:0 0 auto;min-width:22px;font-size:28px;font-weight:500;line-height:1;color:#fff}
+.nv-pb{flex:1;min-width:0}
+.nv-pt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}
+.nv-pt b{font-size:17px;font-weight:700;overflow-wrap:break-word;min-width:0}
+.nv-pt span{flex:0 0 auto;font-size:17px;font-weight:700;white-space:nowrap}
+.nv-bar{height:10px;border-radius:99px;background:#2c3038;overflow:hidden}
+.nv-bar i{display:block;height:100%;border-radius:99px;background:#6b7a99}
+.nv-pr.top .nv-pn{color:#22c55e}.nv-pr.top .nv-bar i{background:#22c55e}
+body.theme-light .nv-prog{border-color:rgba(0,0,0,.18)}
+body.theme-light .nv-pn{color:#171717}body.theme-light .nv-pr.top .nv-pn{color:#16a34a}
+body.theme-light .nv-bar{background:#e4e6eb}body.theme-light .nv-bar i{background:#7b8aa5}body.theme-light .nv-pr.top .nv-bar i{background:#16a34a}
+</style>
+<script id="nova-prog-js">
+(()=>{
+const RX=/```[ \t]*(?:progress|progression|classement|barres|bars)\b[^\n]*(?:\n([\s\S]*?))?(```|$)/gi;
+const num=x=>parseFloat(String(x).replace(",","."));
+const fmt=x=>String(Math.round(x*100)/100).replace(".",",");
+function parse(body){
+  const rows=[];
+  String(body||"").split("\n").forEach(l=>{
+    l=l.trim().replace(/^[-*•]\s+|^\d+[.)]\s+/,"");
+    const k=Math.max(l.lastIndexOf("|"),l.lastIndexOf(":"));
+    if(k<1)return;
+    const name=l.slice(0,k).replace(/\*\*/g,"").trim(),val=l.slice(k+1).replace(/\*\*/g,"").trim();
+    const m=val.match(/(-?\d+(?:[.,]\d+)?)\s*(?:\/\s*(\d+(?:[.,]\d+)?)|(%))?/);
+    if(!name||!m)return;
+    rows.push({name,v:num(m[1]),max:m[2]?num(m[2]):(m[3]?100:0),pct:!!m[3]});
+  });
+  const top=Math.max(...rows.map(r=>r.v),0);
+  rows.forEach(r=>{if(!r.max)r.max=top<=10?10:100;r.label=r.pct?fmt(r.v)+"%":fmt(r.v)+"/"+fmt(r.max)});
+  return rows.filter(r=>r.max>0);
+}
+function draw(rows){
+  const rank=rows.length>1&&rows.every((r,i)=>!i||rows[i-1].v/rows[i-1].max>=r.v/r.max);
+  return '<div class="nv-prog" role="list">'+rows.map((r,i)=>{
+    const p=Math.max(0,Math.min(100,r.v/r.max*100));
+    return '<div class="nv-pr'+(rank&&!i?" top":"")+'" role="listitem">'+(rank?'<span class="nv-pn">'+(i+1)+'</span>':"")+
+      '<div class="nv-pb"><div class="nv-pt"><b>'+esc(r.name)+'</b><span>'+esc(r.label)+'</span></div>'+
+      '<div class="nv-bar" role="progressbar" aria-valuenow="'+r.v+'" aria-valuemax="'+r.max+'"><i style="width:'+p.toFixed(1)+'%"></i></div></div></div>';
+  }).join("")+'</div>';
+}
+const baseMd=md;
+md=function(t){
+  const keep=[];
+  const s=String(t==null?"":t).replace(RX,(m,body,close)=>{
+    let h;
+    if(close==="```"){const rows=parse(body);if(!rows.length)return m;h=draw(rows)}
+    else h='<div class="table-ph"><span></span>Création du graphique…</div>';
+    keep.push(h);return "\n\nNVPROGTOKEN"+(keep.length-1)+"END\n\n";
+  });
+  const out=baseMd(s);
+  return keep.length?out.replace(/(?:<p>)?NVPROGTOKEN(\d+)END(?:<\/p>)?/g,(m,i)=>keep[+i]||""):out;
+};
+})();
+</script>
+<script id="nova-autosearch-js">
+/* Recherche automatique : Nova cherche seule sur internet quand la question touche à l'actualité */
+(()=>{
+const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'").toLowerCase().trim();
+// marques, entreprises, produits, technologies et sujets qui changent vite
+const ENT=/\b(nvidia|microsoft|apple|google|alphabet|amazon|meta|tesla|openai|anthropic|samsung|intel|amd|qualcomm|xiaomi|huawei|netflix|spacex|twitter|tiktok|instagram|whatsapp|youtube|chatgpt|gpt|claude|gemini|grok|deepseek|llama|mistral|copilot|perplexity|nova ai|iphone|ipad|macbook|galaxy|pixel|playstation|ps5|ps6|xbox|nintendo|switch 2|windows|android|ios|bitcoin|ethereum|crypto|solana|xrp|elon musk|musk|trump|macron|biden|ia|intelligence artificielle|llm|startup|bourse|action|actions|cac 40|nasdaq|s&p)\b/;
+const QF=/\?|\b(difference|differences|compar\w*|versus|vs|meilleur\w*|mieux|quel|quelle|quels|quelles|qui|combien|quand|c'est quoi|avis|vaut|valent|faut[- ]il|vaut[- ]il|lequel|laquelle)\b/;
+const FRESH=/\b(dernier|derniere|derniers|dernieres|nouveau|nouvelle|nouveaux|nouvelles|prochain\w*|recent\w*|tendance\w*|sortie|sorti\w*|lancement|lance|annonce\w*|rumeur\w*|classement|top \d+|prix|cout\w*|valeur|capitalisation|cours|chiffre d'affaires|resultats?|match|ligue|coupe|championnat|election\w*|president|gouvernement|guerre|ministre|loi|reforme)\b/;
+const COMPARE=/\b(difference|differences|compar\w*|versus|vs|meilleur\w*|mieux|lequel|laquelle)\b|\bentre\b.{1,60}\bet\b/;
+const YEAR=/\b20(2[5-9]|3\d)\b/;
+function need(raw){
+  if(typeof S!=="undefined"&&S&&S.autoSearch===false)return false;
+  const orig=String(raw||"").trim(),t=norm(orig);
+  if(t.length<8||t.length>600)return false;
+  // refus explicite, code, fichier, conversation en cours
+  if(/\b(sans|ne|pas besoin de)\b.{0,15}\b(re)?cherche\w*|\bsans (internet|le web)\b/.test(t))return false;
+  if(/```|\b(ce|mon|le|dans le) (code|fichier|document|texte|pdf|script)\b|\bcette (image|photo|conversation|discussion)\b|\bnotre (conversation|discussion)\b/.test(t))return false;
+  // tâches de création / transformation : pas de recherche
+  if(/^(ecris|redige|traduis|corrige|reformule|resume|raconte|invente|imagine|genere|cree|dessine|calcule|code|fais[- ]moi (un|une|le|la) (code|script|poeme|histoire|texte|resume))\b/.test(t))return false;
+  if(/\b(code|script|fonction|programme|python|javascript|html|css|sql|java|react)\b/.test(t)&&/\b(ecris|cree|fais|genere|corrige|debug\w*)\b/.test(t))return false;
+  if(/^\s*[\d\s+\-*\/x().,=]+$/.test(t))return false;
+  // nom propre au milieu de la phrase (NVIDIA, Microsoft, Tesla...)
+  const proper=/(?:^|[\s(,])(?:[A-Z]{2,}[A-Za-z0-9]*|[A-Z][a-zA-Z0-9]{2,})\b/.test(orig.replace(/^\S+\s+/,""));
+  const ent=ENT.test(t),qf=QF.test(t);
+  if(YEAR.test(t)&&(qf||ent||proper))return true;
+  if(ent&&qf)return true;
+  if(ent&&FRESH.test(t))return true;
+  if(COMPARE.test(t)&&(ent||proper))return true;
+  if(qf&&FRESH.test(t)&&(ent||proper))return true;
+  if(/\b(qui|quel|quelle|combien|quand)\b/.test(t)&&proper&&/\b(pdg|ceo|dirigeant|fondateur|valeur|valorisation|ventes|utilisateurs|employes|age|date)\b/.test(t))return true;
+  return false;
+}
+if(typeof WEBRX!=="undefined"&&WEBRX&&typeof WEBRX.test==="function"){
+  const base=WEBRX.test.bind(WEBRX);
+  WEBRX.test=function(text){let r=false;try{r=base(text)}catch(e){}return r||need(text)};
+}
+window.__novaAutoNeed=need;
 })();
 </script>
 </body></html>
