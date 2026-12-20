@@ -54,9 +54,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #bar{flex:none;padding:6px 12px max(10px,env(safe-area-inset-bottom));position:relative;background:#000}#editControls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px;padding:8px 12px;border:1px solid #333;border-radius:14px;background:#171717;color:#ddd;font-size:13px}#editControls .edit-actions{display:flex;gap:8px}#editControls button{padding:7px 12px;border-radius:10px;background:#292929}#editControls #editSave{background:var(--acc);color:#fff}
 #chips{display:flex;gap:8px;padding:0 4px 6px;flex-wrap:wrap} #quickSuggestions{display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-x:auto;padding:5px 5px 10px;scrollbar-width:none} #quickSuggestions::-webkit-scrollbar{display:none} .quick-suggestion{flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:9px 4px;color:rgba(255,255,255,.82);font-size:13px;line-height:1.35;text-align:left;white-space:normal;background:transparent;border:0;border-radius:0}.quick-suggestion svg{width:19px;height:19px;stroke:#fff;flex:none}
 /* Mode incognito */
-#incognitoView{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;background:#080808;color:#fff;overflow:hidden;padding-top:env(safe-area-inset-top)}
-#incognitoView::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 25% 15%,rgba(80,90,110,.12),transparent 52%),radial-gradient(ellipse at 80% 75%,rgba(65,75,95,.09),transparent 55%);background-size:150% 150%;animation:chatFlow 28s ease-in-out infinite alternate}
-.inc-top,.inc-content,.inc-composer{position:relative;z-index:1}.inc-top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px}.inc-top .right{display:flex;gap:8px}.inc-top button{width:38px;height:38px;border-radius:50%;background:#252525;display:flex;align-items:center;justify-content:center}.inc-top svg{width:20px;height:20px;stroke:#fff}.inc-content{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 28px 34px}.inc-ghost{width:92px;height:92px;color:#fff;margin-bottom:22px}.inc-ghost svg{width:100%;height:100%;stroke:#fff;stroke-width:1.6}.inc-welcome{max-width:340px;color:#c9c9c9;font-size:14px;line-height:1.65}.inc-messages{width:100%;max-width:720px;overflow-y:auto;margin-top:22px;text-align:left}.inc-line{padding:11px 15px;margin:12px 0;border-radius:18px;max-width:78%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.inc-line.user{margin-left:auto;background:var(--user-bubble,var(--acc));color:#fff;border-bottom-right-radius:6px}.inc-line.assistant{margin-right:auto;color:#f4f4f4;background:transparent;padding-left:2px;padding-right:12px;max-width:94%}.inc-composer{padding:8px 12px max(12px,env(safe-area-inset-bottom))}.inc-box{display:flex;align-items:center;gap:8px;background:#292929;border-radius:26px;padding:7px 8px 7px 17px;min-height:52px}.inc-box textarea{font:16px/1.4 Inter,system-ui,sans-serif;max-height:120px;padding:7px 0}.inc-box button{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;flex:none}.inc-box button svg{width:22px;height:22px;stroke:#111}.inc-menu-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 12px;border-radius:12px;background:#222;color:#fff;text-align:left}.inc-menu-row svg{width:19px;height:19px;stroke:#fff}
 .settings-page{background:#000!important}.settings-page .top{padding:14px 16px}.settings-page .top h2{font-size:20px;color:#fff}.settings-page .top small{display:none}.settings-page .body{padding:16px 16px max(30px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;min-height:0}.settings-page .row{background:#222;border:0;border-radius:14px;margin:0;padding:17px 14px;min-height:58px;flex:none}.settings-page .row-left svg{color:#fff}.settings-page .row .chev{color:#fff}.settings-page .lab{display:none}.settings-action{width:100%;padding:13px 16px;border-radius:13px;background:#292929;color:#fff;margin-top:12px}.settings-field{width:100%;min-height:110px;background:#1d1d1d;border:1px solid #333;border-radius:13px;color:#fff;padding:13px;font:15px/1.5 Inter,system-ui;resize:vertical}.settings-swatches{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0}.settings-swatches button{width:38px;height:38px;border-radius:50%;border:2px solid transparent}.settings-swatches button.selected{outline:2px solid #fff;outline-offset:3px}
 body.theme-light,body.theme-light #app{background:#f4f4f4;color:#171717}body.theme-light #chat{background:#f4f4f4}body.theme-light #bar{background:#f4f4f4}body.theme-light .box,body.theme-light .top-actions{background:#dedede}body.theme-light .rb,body.theme-light .ib{color:#222}body.theme-light textarea{color:#171717}body.theme-light .a{color:#171717}body.theme-light .a table{background:#fff;border-color:#ccc}body.theme-light .a th{background:#e7e7e7;color:#111}body.theme-light .a td,body.theme-light .a th{border-color:#ddd}body.theme-light .quick-suggestion{color:#222}body.theme-light .quick-suggestion svg{stroke:#222}body.theme-light .settings-page{background:#fff!important;color:#111}body.theme-light .settings-page .top h2{color:#111}body.theme-light .settings-page .row{background:#e7e7e7;color:#111}body.theme-light .settings-page .row-left span,body.theme-light .settings-page .row-left svg,body.theme-light .settings-page .row .chev{color:#111}
 .chip{position:relative;background:#222;border-radius:12px;padding:4px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
@@ -161,21 +158,6 @@ body.theme-light .a .table-scroll tr:nth-child(even) td{background:#f5f5f5}
 .a tr:last-child td{border-bottom:0}
 .a td:last-child,.a th:last-child{border-right:0}
 .a tr:nth-child(even) td{background:#151515}
-#incognitoView{background:#000!important;padding-top:env(safe-area-inset-top)}
-#incognitoView::before{display:none}
-.inc-top{height:62px;padding:8px 16px;border-bottom:1px solid #1e1e1e}
-.inc-top::after{content:"Mode incognito";position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:600;color:#f2f2f2;pointer-events:none}
-.inc-top button{width:40px;height:40px;background:#191919;border:1px solid #2a2a2a}
-.inc-content{justify-content:flex-start;padding:24px 18px 18px;overflow:hidden}
-.inc-ghost{width:58px;height:58px;margin:12px 0 14px;opacity:.82}
-.inc-welcome{max-width:360px;color:#a7a7a7;font-size:13px;line-height:1.55}
-.inc-messages{flex:1;min-height:0;width:100%;max-width:720px;margin-top:22px;padding:4px 2px 12px;overscroll-behavior:contain}
-.inc-line{font-size:15px;padding:11px 15px;margin:14px 0;border-radius:18px;max-width:min(82%,560px)}
-.inc-line.user{background:#242424;border:1px solid #303030;border-bottom-right-radius:6px}
-.inc-line.assistant{max-width:96%;padding:4px 8px 4px 2px;margin-right:auto;color:#f2f2f2}.inc-line.assistant .src{margin-top:14px}.search-unavailable{margin-top:10px;color:#aaa;font-size:13px}
-.inc-composer{background:#000;border-top:1px solid #1c1c1c;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
-.inc-box{background:#202020;border:1px solid #303030;border-radius:28px;min-height:54px}
-.inc-box textarea{color:#fff}
 .search-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 12px;border:1px solid #292929;border-radius:12px;background:#111;color:#c8c8c8;font-size:12px}
 .search-live{width:7px;height:7px;border-radius:50%;background:#ddd;box-shadow:0 0 8px #aaa;animation:searchPulse 1.2s ease-in-out infinite;flex:none}
 @keyframes searchPulse{50%{opacity:.25;transform:scale(.78)}}
@@ -257,8 +239,6 @@ body.reduce-motion .nova-core.generation-indicator,body.reduce-motion .nova-core
 .settings-page [data-f=customize] svg{background:#7c3aed}.settings-page [data-f=memory] svg{background:#0891b2}.settings-page [data-f=voice] svg{background:#e11d48}.settings-page [data-f=notif] svg{background:#ea580c}
 .settings-page [data-f=privacy] svg{background:#059669}.settings-page [data-f=theme] svg{background:#d4a017}.settings-page [data-f=accessibility] svg{background:#2f6bff}.settings-page [data-f=language] svg{background:#4285f4}
 .settings-page [data-f=storage] svg{background:#475569}.settings-page [data-f=export] svg{background:#34a853}.settings-page [data-f=saver] svg{background:#0e7490}.settings-page [data-f=connection] svg{background:#be185d}.settings-page [data-f=help] svg{background:#b45309}
-.inc-top button,.inc-top svg{color:#fff;stroke:#fff}.inc-welcomes{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;margin-top:4px}
-.inc-w{color:#bdbdbd;font-size:14px;opacity:0;animation:pop .5s ease-out forwards}.inc-w:first-child{color:#fff;font-size:18px;font-weight:600}
 .inc-pop{position:absolute;top:60px;right:12px;z-index:6;min-width:210px;background:#1c1c1c;border:1px solid #303030;border-radius:16px;padding:6px;box-shadow:0 10px 30px #000c;animation:pop .15s}
 .inc-pop-t{font-size:12px;color:#8a8a8a;padding:8px 12px 4px}.inc-pop button{display:flex;justify-content:space-between;width:100%;padding:11px 12px;border-radius:10px;text-align:left;color:#fff}.inc-pop button:active{background:#2a2a2a}.inc-pop i{font-style:normal}
 
@@ -270,9 +250,6 @@ body.reduce-motion .nova-core.generation-indicator,body.reduce-motion .nova-core
 .quick-suggestion{display:grid!important;grid-template-columns:24px 1fr;align-items:center;gap:14px!important;width:100%;min-height:52px!important;padding:12px 6px!important;background:transparent!important;border:0!important;border-bottom:1px solid #1f1f1f!important;border-radius:0!important;font-size:15px!important;color:#ececec!important}
 .quick-suggestion:last-child{border-bottom:0!important}.quick-suggestion svg{width:22px!important;height:22px!important;stroke:#b4b4b4!important;stroke-width:1.6}
 .quick-suggestion span{text-align:left}.quick-suggestion:active{background:#171717!important;transform:none!important}
-.inc-content{position:relative}.inc-hero{position:absolute;inset:0 0 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 32px;pointer-events:none;animation:pop .4s ease-out}
-.inc-hero .inc-ghost{width:64px;height:64px;margin:0 0 18px;opacity:.9}.inc-hero h2{font-size:22px;font-weight:650;margin-bottom:10px}
-.inc-hero p{max-width:330px;color:#a8a8a8;font-size:14px;line-height:1.6}.inc-hero .inc-sub{margin-top:12px;color:#7a7a7a;font-size:13px}
 .s-lab{font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em;margin:20px 6px 8px}
 .s-group{background:#171717;border:1px solid #242424;border-radius:18px;overflow:hidden}
 .settings-page .s-group .row{background:transparent;border:0;border-bottom:1px solid #232323;border-radius:0;padding:13px 14px}
@@ -301,25 +278,9 @@ body.reduce-motion .nova-core.generation-indicator,body.reduce-motion .nova-core
 #vStatus{font-size:18px;font-weight:600;color:#fff;min-height:26px}#vCaption{min-height:56px;max-width:320px;color:#9a9a9a;font-size:15px;line-height:1.5}
 .v-bar{display:flex;justify-content:center;gap:28px;padding:10px 0 max(34px,env(safe-area-inset-bottom))}
 .v-btn{width:66px;height:66px;border-radius:50%;background:#1f1f1f;display:flex;align-items:center;justify-content:center;color:#fff}.v-btn.off{background:#fff;color:#000}.v-btn.end{background:#fff;color:#000}.v-btn svg{stroke:currentColor}
-#incognitoView{background:linear-gradient(#0f0f11,#000 55%)!important}
-.inc-hero .inc-ring{width:96px;height:96px;margin:0 0 22px;border-radius:50%;padding:3px;background:conic-gradient(#0064e0,#8a3ffc,#ff4fa3,#0064e0);display:flex;align-items:center;justify-content:center;animation:ringSpin 7s linear infinite}
-.inc-hero .inc-ring .inc-ghost{width:100%;height:100%;margin:0;padding:24px;border-radius:50%;background:#0c0c0e;opacity:1;animation:ringSpin 7s linear infinite reverse}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
-.inc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;pointer-events:auto}.inc-chip{padding:9px 15px;border-radius:20px;background:#1a1a1c;border:1px solid #333335;color:#e5e8f5;font-size:13px}
-.inc-composer{border-top:0!important;background:transparent!important}.inc-box{background:#141416!important;border:1px solid #353537!important;border-radius:30px!important;padding:5px 5px 5px 16px}.inc-box:focus-within{border-color:#0064e0!important}
-.inc-box button{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0064e0,#8a3ffc)!important;color:#fff}
-.inc-line.user{background:#2d2d2f!important;border:0!important;border-radius:22px 22px 6px 22px!important}
 
 /* ===== v4 : incognito Meta AI sombre + paramètres Nova ===== */
-#incognitoView{background:#0a0a0c!important}
-#incognitoView .inc-top{border-bottom:0;background:transparent}.inc-top button{background:#19191b!important;border:1px solid #28282a!important}
-.inc-hero .inc-ring{width:88px;height:88px;padding:2px;background:conic-gradient(#0064e0,#7b5cff,#e44ea0,#0064e0);opacity:.95}
-.inc-hero .inc-ring .inc-ghost{background:#0a0a0c;padding:23px}
-.inc-hero h2{font-size:24px;letter-spacing:-.01em}.inc-hero p{color:#8e8e93}.inc-hero .inc-sub{color:#6b6b70}
-.inc-chip{background:#161618;border:1px solid #2a2a2c;color:#e8e8ea}.inc-chip:active{background:#1e1e20}
-.inc-box{background:#161618!important;border:1px solid #2a2a2c!important}.inc-box:focus-within{border-color:#555557!important}
-.inc-box button{background:#0064e0!important}
-.inc-line.user{background:#252527!important}.inc-line.assistant{color:#ececee}
 .inc-pop{background:#19191b;border-color:#2b2b2d}
 .settings-page{background:#0f0f11!important;color:#f8f9fd}
 .settings-page .top h2{font-family:Plus Jakarta Sans,Inter,system-ui,sans-serif;font-weight:500;font-size:22px;color:#f8f9fd}
@@ -1035,7 +996,7 @@ function settings(){
   about:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>')
  };
  const row=(label,key,icon)=>`<button class="row" data-f="${key}"><span class="row-left">${settingsIcons[key]||I[icon]||I.set}<span>${label}</span></span><span class="chev">›</span></button>`;
- const dm=Object.fromEntries(defs.map(d=>[d[1],d]));const groups=[["Général",["customize","theme","language","accessibility"]],["Assistant",["memory","voice","notif"]],["Données et sécurité",["privacy","storage","export","saver","connection"]],["Assistance",["help","bug","satisfaction","about"]]];
+ const dm=Object.fromEntries(defs.map(d=>[d[1],d]));const groups=[["Apparence",["customize","theme","accessibility"]],["Assistant",["memory","voice","language","notif"]],["Données et sécurité",["privacy","storage","export","saver","connection"]],["Assistance",["help","bug","satisfaction","about"]]];
  const html=groups.map(([t,k])=>'<div class="s-lab">'+t+'</div><div class="s-group">'+k.map(x=>row(dm[x][0],x,dm[x][2])).join("")+'</div>').join("")+'<div class="s-foot">NOVA AI · Version 2.123.56</div>';
  const o=panel("Paramètres","",html,b=>{b.onclick=e=>{const r=e.target.closest("[data-f]");if(!r)return;const f=r.dataset.f;if(["memory","voice","notif","privacy","language","storage","export","saver","connection","help"].includes(f))sub(f);else settingsSub(f)}});
  o.classList.add("settings-page");{const h=document.createElement("div");h.className="s-head";const nm=S.ltm?.nom||"NOVA AI";h.innerHTML='<div class="s-av">'+esc(nm[0].toUpperCase())+'</div><div><b>'+esc(nm)+'</b><small>Compte local · '+S.convs.length+' discussion(s)</small></div>';o.querySelector(".body").prepend(h)}
@@ -1172,7 +1133,7 @@ function incLogAdd(r,t){if(S.incKeep==="never"||!t)return;const d={day:864e5,wee
 function openIncognito(){
  if($("#incognitoView"))return;incognitoMessages=[];incFiles=[];
  const v=document.createElement("section");v.id="incognitoView";
- v.innerHTML=`<header class="inc-top"><button id="incBack" aria-label="Retour">${WBACK}</button><strong class="inc-title">Discussion incognito</strong><button id="incMore" aria-label="Paramètres"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.2-4A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></button></header><main class="inc-content"><div class="inc-hero"><div class="inc-chat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M39 23.5A15 15 0 0 1 24 38.5H14l-7 4 2.1-7A15 15 0 1 1 39 23.5Z"/><path d="M16 23.5h.1M24 23.5h.1M32 23.5h.1"/></svg></div><h2>Discussion incognito</h2><p>Une discussion séparée de tes conversations Récentes.</p><div class="inc-chips">${["Trouver une idée","M’aider à écrire","Expliquer un sujet","Résumer un texte"].map(t=>`<button type="button" class="inc-chip">${t}</button>`).join("")}</div></div><div class="inc-messages" id="incMessages"></div></main><footer class="inc-composer"><div class="inc-attach-preview" hidden></div><div class="inc-box"><button id="incAttach" class="inc-file-btn" aria-label="Joindre une image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button><textarea id="incText" rows="1" placeholder="Message à Nova"></textarea><button id="incSend" aria-label="Envoyer">${I.up}</button></div><input id="incFiles" type="file" accept="image/*" multiple hidden></footer>`;
+ v.innerHTML=`<header class="inc-top"><button id="incBack" aria-label="Retour">${WBACK}</button><div class="inc-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-dasharray="2.7 2.7" d="M12 3.4a8.4 7.9 0 1 1-4.1 14.8l-4.2 1.4 1.3-3.9A7.9 7.9 0 0 1 12 3.4z"/><path d="M12 8.6v4.8M9.6 11h4.8"/></svg><span>Incognito</span></div><button id="incMore" aria-label="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-dasharray="2.7 2.7" d="M12 3.4a8.4 7.9 0 1 1-4.1 14.8l-4.2 1.4 1.3-3.9A7.9 7.9 0 0 1 12 3.4z"/><path d="M12 8.6v4.8M9.6 11h4.8"/></svg></button></header><main class="inc-content"><div class="inc-hero"><div class="inc-ring"><div class="inc-ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-dasharray="2.7 2.7" d="M12 3.4a8.4 7.9 0 1 1-4.1 14.8l-4.2 1.4 1.3-3.9A7.9 7.9 0 0 1 12 3.4z"/><path d="M12 8.6v4.8M9.6 11h4.8"/></svg></div></div><h2>Tu es en mode incognito</h2><p>Cette discussion n’apparaît pas dans Récentes et n’enrichit pas la mémoire de Nova.</p><div class="inc-chips">${["Trouver une idée","M’aider à écrire","Expliquer un sujet","Résumer un texte"].map(t=>`<button type="button" class="inc-chip">${t}</button>`).join("")}</div></div><div class="inc-messages" id="incMessages"></div></main><footer class="inc-composer"><div class="inc-attach-preview" hidden></div><div class="inc-box"><button id="incAttach" class="inc-file-btn" aria-label="Joindre une image"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="incText" rows="1" placeholder="Message à Nova"></textarea><button id="incSend" aria-label="Envoyer">${I.up}</button></div><input id="incFiles" type="file" accept="image/*" multiple hidden></footer>`;
  document.body.appendChild(v);
  v.querySelector("#incBack").onclick=()=>v.remove();v.querySelector("#incMore").onclick=e=>{e.stopPropagation();const b=e.currentTarget;b.classList.remove("nova-icon-tap");void b.offsetWidth;b.classList.add("nova-icon-tap");setTimeout(()=>b.classList.remove("nova-icon-tap"),460);openIncognitoMenu()};
  const ta=v.querySelector("#incText"),picker=v.querySelector("#incFiles"),preview=v.querySelector(".inc-attach-preview");
@@ -1507,8 +1468,6 @@ body:not(.theme-light) .ov.nx-sub input[type=range]{accent-color:#fff}
 @keyframes n2in{from{opacity:0;transform:translateY(10px)}}
 
 /* Incognito */
-.inc-line.assistant .inc-thinking{display:none}
-.inc-line.assistant.n2-reveal>*{animation:n2in .4s ease both}
 
 /* D. Fiches */
 .n2-file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 14px;border:1px solid #2a2a2a;border-radius:16px;background:#101010;color:#eee}
@@ -1667,16 +1626,6 @@ body.theme-light .n3-stats div{background:#fff;border-color:#ddd}body.theme-ligh
 .n3-type svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* F. Incognito épuré */
-#incognitoView{background:#000!important}
-#incognitoView .inc-line.user{margin-left:auto;width:fit-content;background:linear-gradient(135deg,#0064e0,#7b3ff2)!important;color:#fff;border-radius:22px 22px 6px 22px!important}
-#incognitoView .inc-line.assistant{position:relative;max-width:100%;padding:34px 2px 4px!important;background:none!important;border:0!important;font-size:16px;line-height:1.65}
-#incognitoView .inc-line.assistant::before{content:"";position:absolute;top:4px;left:2px;width:20px;height:20px;border-radius:50%;background:conic-gradient(#0a7cff,#7b3ff2,#ff4fa3,#0a7cff);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
-#incognitoView .inc-line.assistant::after{content:"Nova";position:absolute;top:4px;left:30px;font-size:13px;font-weight:600;color:#fff}
-#incognitoView .inc-line.assistant:has(.inc-generation-indicator)::before{animation:n2spin .9s linear infinite}
-#incognitoView .inc-generation-indicator{display:none!important}
-#incognitoView .inc-line.assistant:has(.inc-generation-indicator){min-height:62px;background:linear-gradient(90deg,#141414,#2c2c2e,#141414) 0 40px/200% 14px no-repeat!important;animation:nxShine 1s linear infinite}
-#incognitoView .inc-box{background:#1d1d1f!important;border:0!important}
-#incognitoView .inc-box button{background:linear-gradient(135deg,#0a7cff,#7b3ff2)!important}
 </style>
 <script type="text/nova">
 (()=>{
@@ -2139,26 +2088,7 @@ body.theme-light #brainTag{color:#0757d6}
 body.theme-light .n5-paste{background:#fff;border-color:#dbe0ec;color:#49494b}
 
 /* C. Incognito Nova */
-html:not(#x) #incognitoView{background:#09090b!important;color:#f4f6fb}
-html:not(#x) #incognitoView .inc-top{display:flex;align-items:center;justify-content:space-between;border:0;background:transparent}
-html:not(#x) #incognitoView .inc-top::after{content:"Incognito";padding:6px 14px;border-radius:99px;border:1px dashed #4a5470;font-size:13px;font-weight:600;color:#f4f6fb}
-html:not(#x) #incognitoView .inc-top button{background:#161618!important;border:0!important;border-radius:50%}
-html:not(#x) #incognitoView .inc-hero{justify-content:center;padding:0 22px;animation:n2in .4s ease}
-html:not(#x) #incognitoView .inc-hero .inc-ring{width:78px;height:78px;margin:0 0 18px;padding:0;background:none;border:2px dashed #5a6684;animation:none}
-html:not(#x) #incognitoView .inc-hero .inc-ghost{background:transparent;padding:18px;animation:none;opacity:1}
-html:not(#x) #incognitoView .inc-hero h2{font:400 28px/1.25 Plus Jakarta Sans,Inter,system-ui,sans-serif;margin:0 0 10px;color:#f4f6fb}
-html:not(#x) #incognitoView .inc-hero p{max-width:340px;color:#a0a9bf;font-size:14px}
-html:not(#x) #incognitoView .inc-chips{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;margin-top:22px}
-html:not(#x) #incognitoView .inc-chip{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:#161618;border:1px solid #2b2b2d;color:#f4f6fb;font-size:14.5px;text-align:left}
-html:not(#x) #incognitoView .inc-chip::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;border:3px solid #0866ff;border-right-color:#9b4dff;border-bottom-color:#e44ea0}
-html:not(#x) #incognitoView .inc-composer{background:transparent!important;border:0!important;padding:8px 12px max(12px,env(safe-area-inset-bottom))}
-html:not(#x) #incognitoView .inc-box{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;max-width:720px;margin:0 auto;padding:12px!important;border-radius:24px!important;background:#161618!important;border:1px dashed #4a5470!important}
-html:not(#x) #incognitoView .inc-box textarea{width:100%;flex:none;padding:2px 4px;background:transparent;color:#f4f6fb}
 .n5-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-html:not(#x) #incognitoView .inc-box .n5-keep{width:auto;height:34px;padding:0 13px;border-radius:99px;background:transparent!important;border:1px solid #3f3f41;color:#c5cde0;font-size:12.5px}
-html:not(#x) #incognitoView .inc-box #incSend{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0866ff,#9b4dff)!important;color:#fff}
-html:not(#x) #incognitoView .inc-line.user{background:#262628!important;border-radius:20px 20px 6px 20px!important;color:#f4f6fb}
-html:not(#x) #incognitoView .inc-line.assistant{color:#f4f6fb;font-family:var(--nova-response-font,system-ui,sans-serif)}
 html:not(#x) #incognitoView .inc-pop{top:auto;right:auto;left:20px;bottom:calc(76px + env(safe-area-inset-bottom));background:#161618;border-color:#363638}
 
 /* D. Sous-pages : titres Nova, cartes façon Meta */
@@ -2307,19 +2237,6 @@ userEl=function(m,i){
   const d=baseUserEl({...m,atts:m.atts.filter(a=>!a.paste)},i),row=el("div","n5-pastes");pasted.forEach(a=>row.append(square(a)));d.append(row);return d;
 };
 
-/* ---------- C. Incognito ---------- */
-const baseInc=openIncognito;
-openIncognito=function(){
-  if($("#incognitoView"))return;baseInc();
-  const v=$("#incognitoView");
-  v.querySelector(".inc-hero h2").textContent="Tu es en mode incognito";
-  v.querySelector(".inc-hero p").textContent="Cette discussion n’apparaît pas dans Récentes et n’enrichit pas la mémoire de Nova.";
-  v.querySelector(".inc-sub")?.remove();
-  const box=v.querySelector(".inc-box"),row=el("div","n5-row"),keep=el("button","n5-keep");keep.type="button";
-  const label=()=>keep.textContent="Conserver : "+({day:"1 jour",week:"1 semaine",m5:"5 mois"}[S.incKeep]||"jamais")+" ▾";label();
-  keep.onclick=e=>{e.stopPropagation();openIncognitoMenu();v.querySelector(".inc-pop")?.addEventListener("click",()=>setTimeout(label))};
-  row.append(keep,v.querySelector("#incSend"));box.append(row);v.querySelector("#incMore").style.visibility="visible";
-};
 $("#bIncognito").onclick=()=>openIncognito();
 
 /* ---------- D. Sous-pages des paramètres ---------- */
@@ -3166,26 +3083,9 @@ html:not(#x) #bar .box #send:disabled,html:not(#x) #incognitoView .inc-box #incS
 html:not(#x) #bar .box #send svg,html:not(#x) #incognitoView .inc-box #incSend svg{width:20px;height:20px;stroke:#fff!important;fill:none!important;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* C. Mode incognito : noir fluide */
-html:not(#x) #incognitoView{background:#000!important;color:#f5f5f7}
-html:not(#x) #incognitoView::before{display:block!important;content:"";position:absolute;inset:-25%;pointer-events:none;
-  background:radial-gradient(42% 36% at 18% 24%,rgba(62,62,68,.30),transparent 70%),radial-gradient(40% 34% at 82% 72%,rgba(44,44,50,.28),transparent 70%),radial-gradient(32% 28% at 56% 46%,rgba(32,32,36,.28),transparent 70%);
-  filter:blur(34px);animation:incFlow 24s ease-in-out infinite alternate}
 @keyframes incFlow{0%{transform:translate3d(-3%,-2%,0) scale(1)}50%{transform:translate3d(2%,3%,0) scale(1.06)}100%{transform:translate3d(3%,-2%,0) scale(1.1)}}
-html:not(#x) #incognitoView .inc-top,html:not(#x) #incognitoView .inc-content,html:not(#x) #incognitoView .inc-composer{position:relative;z-index:1;background:transparent!important}
-html:not(#x) #incognitoView .inc-box{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.11)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
-html:not(#x) #incognitoView .inc-top button{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important}
-html:not(#x) #incognitoView .inc-line.user{background:rgba(255,255,255,.1)!important;border:0!important;color:#fff}
 /* réponses façon ChatGPT : texte simple, point qui pulse pendant la génération */
-html:not(#x) #incognitoView .inc-line.assistant{padding:4px 2px!important;background:none!important;animation:none}
-html:not(#x) #incognitoView .inc-line.assistant::before,html:not(#x) #incognitoView .inc-line.assistant::after{content:none!important;display:none!important}
-html:not(#x) #incognitoView .inc-line.assistant:has(.inc-generation-indicator){background:none!important;min-height:0;padding:8px 2px!important}
-html:not(#x) #incognitoView .inc-line.assistant.n2-reveal>*{animation:none!important}
-html:not(#x) #incognitoView .inc-generation-indicator{display:inline-block!important;width:13px;height:13px;border-radius:50%;background:#fff;vertical-align:middle;animation:incDot 1s ease-in-out infinite alternate}
-html:not(#x) #incognitoView .inc-generation-indicator>*,html:not(#x) #incognitoView .inc-generation-indicator::before,html:not(#x) #incognitoView .inc-generation-indicator::after{display:none!important;content:none!important}
-html:not(#x) #incognitoView .inc-generation-indicator{background:#fff!important;box-shadow:none!important;filter:none!important;border:0!important;padding:0!important;overflow:hidden}
-.inc-dot{display:inline-block;width:11px;height:11px;margin-left:5px;border-radius:50%;background:#fff;vertical-align:baseline;animation:incDot .9s ease-in-out infinite alternate}
 @keyframes incDot{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}
-body.reduce-motion #incognitoView::before,body.reduce-motion .inc-dot,body.reduce-motion .inc-generation-indicator{animation:none!important}
 
 /* B. Code : ligne « fichier » transparente + panneau */
 .nv-fline{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:8px 0;padding:6px 2px;background:none!important;border:0!important;color:#a9a9b4;font-size:14.5px;text-align:left}
@@ -5130,15 +5030,6 @@ html body.theme-light #bCat svg{fill:#111!important;stroke:#111!important;filter
 .ph .av{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-2px;background:#fff;box-shadow:0 0 8px #fff}
 .ph-in{margin:8px;padding:6px 6px 6px 12px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;background:#222;opacity:.85}.ph-in b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000}
 /* pubs */
-.ad{border-radius:26px;margin:0 0 18px;position:relative;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09)}.ad small{font-size:11px;opacity:.78;display:block;margin-bottom:9px;letter-spacing:.04em;text-transform:uppercase}.ad button{min-height:42px;padding:10px 18px;border-radius:14px;font-weight:650;box-shadow:0 5px 18px rgba(0,0,0,.18)}
-.ad-cta{background:#fff;color:#000!important;padding:11px 20px;border-radius:22px;font-weight:650;font-size:15px;margin-top:14px}
-.ad1{padding:24px;background:var(--gr)}.ad1 h2{font-size:30px;letter-spacing:-.02em}.ad1 p{opacity:.9;margin-top:4px}
-.ad2{height:370px;background:radial-gradient(circle at 50% 30%,#2a3a6a,#000 70%);border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:22px;text-align:center}
-.ad2 .bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px}.ad2 .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}.ad2 .bars i:first-child{background:linear-gradient(90deg,#fff 60%,rgba(255,255,255,.3) 60%)}
-.ad2 .orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#6a8cff 45%,#1a1f4a);box-shadow:0 0 70px rgba(90,130,255,.7);position:absolute;top:70px;left:50%;margin-left:-55px;animation:ncf 4s ease-in-out infinite alternate}
-@keyframes ncf{to{transform:translateY(8px) scale(1.04)}}.ad2 h2{font-size:26px;margin-bottom:4px}.ad2 p{opacity:.75;font-size:14px}
-.ad3{background:var(--sf);border:1px solid var(--ln)}.ad3 .im{height:140px;background:linear-gradient(135deg,#ffd60a,#ff9f0a 55%,#ff375f);display:grid;place-items:center}.ad3 .im svg{width:58px;height:58px;stroke:#fff;stroke-width:1.5}.ad3 .bd{padding:16px 18px 18px}.ad3 b{font-size:18px}.ad3 span{display:block;color:var(--mu);font-size:14px;margin-top:2px}
-.ad4{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sf);border:1px solid var(--ln)}.ad4 .ic{width:46px;height:46px;border-radius:13px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.5);flex:none}.ad4 div{flex:1}.ad4 b{display:block}.ad4 small{margin:0}.ad4 button{background:var(--gr);padding:8px 16px;border-radius:18px;font-weight:600}
 .nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nc-tile{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:128px}
 .nc-tile i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.nc-tile i svg{width:22px;height:22px;stroke:#fff}.nc-tile b{font-size:15.5px;font-weight:600}.nc-tile span{color:var(--mu);font-size:12.5px;line-height:1.35}
 .seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:3px;margin:0 0 16px}.seg button{flex:1;padding:8px;border-radius:11px;font-size:14px;font-weight:600;color:var(--mu);transition:.25s}.seg button.on{background:var(--sf2);color:#fff}
@@ -5203,7 +5094,7 @@ const R=[
 ["demo","Démo Nova","Exemple de discussion","phone",0,0],["news","Nouveautés","Dernières mises à jour","spark",1,0],["vid","Mini vidéo","Démonstration animée","play",2,0],["feat","Fonctions","Tout ce que Nova sait faire","grid",3,0],
 ["img","Images","Des visuels à partir d’une idée","image",1,1],["write","Écriture et mails","Des textes prêts à envoyer","pen",0,1],["code","Code","Écrire et corriger","code",2,1],["tr","Traduction","Parle toutes les langues","globe",5,1],
 ["voice","Assistant vocal","Parle, Nova répond","mic",4,2],["study","Mode étude","Cartes de révision","cap",0,2],["trip","Voyage","Un itinéraire en quelques secondes","plane",2,2],["food","Cuisine","Recettes et liste de courses","chef",3,2],["fit","Sport et bien-être","Un programme simple","heart",1,2],
-["plans","Version payante","Offres Plus et Pro","crown",4,3],["ads","Publicités","Bannière, story, carte","mega",3,3],["soon","Bientôt","Ce qui arrive","clock",5,3],
+["plans","Version payante","Offres Plus et Pro","crown",4,3],["ads","Publicités","Annonces de marque","mega",3,3],["soon","Bientôt","Ce qui arrive","clock",5,3],
 ["tips","Astuces","Mieux poser ses questions","bulb",2,4],["priv","Confidentialité","Incognito et transparence","shield",0,4],["rev","Avis","Ce que disent les utilisateurs","star",1,4],["faq","Questions fréquentes","Réponses rapides","help",5,4],["col","Couleurs","Accent de l’interface","palette",4,4]];
 /* ===== Bouton étoile dans la même bulle que le menu ===== */
 const wrap=document.createElement("div");wrap.className="top-left";
@@ -5256,14 +5147,20 @@ function go(k){
   push(r[1],()=>{const o=PAGES[k](r);return [hero(r)+`<h2 class="nc-h2">${r[1]}</h2><p class="nc-p">${r[2]}</p>`+o[0],o[1]]},false);
 }
 function home(){
-  push("",()=>[`<h1 class="nc-h1">Catalogue</h1><label class="nc-search">${ic("search")}<input type="search" placeholder="Rechercher dans le catalogue" autocomplete="off"></label><div class="nc-list"></div>`,p=>{
-    const L=p.querySelector(".nc-list"),inp=p.querySelector("input"),N=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-    const draw=q=>{q=N(q.trim());let h="",last=-1,n=0;
-      R.forEach((r,i)=>{if(q&&!N(r[1]+" "+r[2]).includes(q))return;n++;if(r[5]!==last){h+=`<div class="nc-sec">${SEC[r[5]]}</div>`;last=r[5]}
-        h+=`<button class="nc-row" data-k="${r[0]}"><span class="nc-ic" style="background:${GR[r[4]]}">${ic(r[3])}</span><span class="nc-tx"><b>${r[1]}</b><small>${r[2]}</small></span>${ic("chev")}</button>`});
+  push("",()=>[`<div class="cg-head"><h1 class="nc-h1">Catalogue</h1><p class="cg-sub">Découvre tout ce que Nova sait faire.</p></div><label class="nc-search">${ic("search")}<input type="search" placeholder="Rechercher dans le catalogue" autocomplete="off"></label><div class="cg-cats"></div><div class="cg-feat"></div><div class="nc-list"></div>`,p=>{
+    const L=p.querySelector(".nc-list"),F=p.querySelector(".cg-feat"),Cc=p.querySelector(".cg-cats"),inp=p.querySelector("input"),N=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    let cat=-1;
+    Cc.innerHTML=["Tout",...SEC].map((s,i)=>`<button type="button" class="cg-cat${i?"":" on"}" data-c="${i-1}">${s}</button>`).join("");
+    const FEAT=["demo","feat","plans"];
+    const draw=()=>{const q=N(inp.value.trim());
+      F.innerHTML=(!q&&cat<0)?`<div class="cg-fl">${FEAT.map(k=>R.find(x=>x[0]===k)).filter(Boolean).map(r=>`<button type="button" class="cg-fc" data-k="${r[0]}" style="--g:${GR[r[4]]}"><i>${ic(r[3])}</i><span class="cg-fk">À la une</span><b>${r[1]}</b><small>${r[2]}</small></button>`).join("")}</div>`:"";
+      let h="",n=0;
+      SEC.forEach((sn,si)=>{if(cat>=0&&cat!==si)return;const rows=R.filter(r=>r[5]===si&&(!q||N(r[1]+" "+r[2]).includes(q)));if(!rows.length)return;n+=rows.length;
+        h+=`<div class="nc-sec">${sn}</div><div class="cg-grid">${rows.map(r=>`<button type="button" class="cg-tile" data-k="${r[0]}"><i style="background:${GR[r[4]]}">${ic(r[3])}</i><b>${r[1]}</b><small>${r[2]}</small></button>`).join("")}</div>`});
       L.innerHTML=n?h:'<div class="nc-none">Aucun résultat</div>'};
-    inp.oninput=()=>draw(inp.value);draw("");
-    L.onclick=e=>{const b=e.target.closest(".nc-row");if(b){inp.blur();go(b.dataset.k)}};
+    inp.oninput=draw;draw();
+    Cc.onclick=e=>{const b=e.target.closest(".cg-cat");if(!b)return;cat=+b.dataset.c;Cc.querySelectorAll(".cg-cat").forEach(x=>x.classList.toggle("on",x===b));draw()};
+    p.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){inp.blur();go(b.dataset.k)}});
   }]);
 }
 /* ===== Briques ===== */
@@ -5329,10 +5226,10 @@ plans:()=>{const P=[["Gratuit",0,0,["Discussion illimitée","Recherche web","Mod
   return [`<div class="seg"><button class="on" data-m="0">Mensuel</button><button data-m="1">Annuel −20 %</button></div><div class="plans">${P.map(o=>`<div class="plan${o[4]?" hot":""}">${o[4]?`<em>${o[4]}</em>`:""}<h3>${o[0]}</h3><div class="pr" data-m="${o[1]}" data-y="${o[2]}">${o[1]?f(o[1])+" €":"0 €"}<small>${o[1]?" /mois":""}</small></div><ul>${o[3].map(x=>`<li>${x}</li>`).join("")}</ul><button>${o[1]?"Choisir "+o[0]:"Offre actuelle"}</button></div>`).join("")}</div><p class="nc-p" style="text-align:center;margin-top:10px">Prix d’exemple, à adapter.</p>`,p=>{
   p.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;p.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));p.querySelectorAll(".pr").forEach(el=>{const v=+(b.dataset.m==="1"?el.dataset.y:el.dataset.m);if(v)el.firstChild.nodeValue=f(v)+" €"})};
   p.querySelectorAll(".plan button").forEach(b=>b.onclick=()=>nt("Démo : paiement non activé"))}]},
-ads:()=>[`<div class="ad ad1"><small>Bannière</small><h2>Nova AI</h2><p>Ton assistant intelligent, partout avec toi.</p><button class="ad-cta" data-x="close">Essayer gratuitement</button></div>
-<div class="ad ad2"><div class="bars"><i></i><i></i><i></i></div><div class="orb"></div><h2>Pose-lui n’importe quoi</h2><p>Réponses, idées, images, recherche.</p><button class="ad-cta" data-x="close">Ouvrir Nova</button></div>
-<div class="ad ad3"><div class="im">${ic("crown")}</div><div class="bd"><small>Sponsorisé</small><b>Nova Plus : −30 % le premier mois</b><span>Plus de messages, plus de puissance.</span><button class="ad-cta" style="background:var(--gr);color:#fff!important" data-x="plans">Voir l’offre</button></div></div>
-<div class="ad ad4"><span class="ic"></span><div><b>Nova AI</b><small>Sponsorisé · Assistant IA</small></div><button data-x="close">Ouvrir</button></div>`,p=>{p.onclick=e=>{const x=e.target.closest("[data-x]");if(!x)return;x.dataset.x==="close"?close():go("plans")}}],
+ads:()=>[`<div class="bz bz1"><div class="bz-brand"><i>${ic("spark")}</i><b>Nova AI</b><span class="bz-tag">Entreprise</span></div><h2>L’intelligence artificielle qui fait avancer votre équipe.</h2><p>Rédaction, analyse, recherche et images, réunies dans un seul assistant.</p><div class="bz-row"><button class="bz-btn bz-w" data-x="plans">Découvrir les offres</button><button class="bz-btn bz-g" data-x="close">Ouvrir Nova</button></div><div class="bz-foot"><span>Rédaction</span><span>Analyse</span><span>Recherche</span><span>Images</span></div></div>
+<div class="bz bz2"><div class="bz-copy"><span class="bz-tag">Nouveau</span><h3>Écrivez mieux, plus vite.</h3><p>Lettres, CV, messages : des documents prêts à copier en quelques secondes.</p><button class="bz-btn bz-d" data-x="close">Essayer maintenant</button></div><div class="bz-page" aria-hidden="true"><i></i><u></u><u></u><u></u><u class="s"></u><u></u><u class="s"></u></div></div>
+<div class="bz bz3"><h3>Une seule application. Tout ce qu’il vous faut.</h3><div class="bz-cols"><div><i>${ic("pen")}</i><b>Écrire</b><small>Textes et documents</small></div><div><i>${ic("globe")}</i><b>Chercher</b><small>Infos avec sources</small></div><div><i>${ic("image")}</i><b>Créer</b><small>Images et idées</small></div></div><button class="bz-btn bz-w bz-full" data-x="plans">Comparer les offres ${ic("chev")}</button></div>
+<div class="bz bz4"><span class="bz-ad">Annonce</span><div class="bz-lg">${ic("spark")}</div><div class="bz-tx"><b>Nova AI · Assistant intelligent</b><small>Commencez gratuitement</small></div><button class="bz-btn bz-w" data-x="close">Ouvrir</button></div>`,p=>{p.onclick=e=>{const x=e.target.closest("[data-x]");if(!x)return;x.dataset.x==="close"?close():go("plans")}}],
 soon:()=>{const S=[["Mémoire personnalisée","Nova se souvient de tes préférences."],["Agents","Des tâches menées de bout en bout."],["Génération vidéo","Des clips à partir d’une phrase."],["Mode famille","Un espace adapté aux plus jeunes."]];
   return [`<div class="card">${S.map((s,i)=>`<div class="sn" style="padding:12px 0;${i?"border-top:1px solid var(--ln)":""}"><div><b>${s[0]}<em>Bientôt</em></b><span>${s[1]}</span></div><button class="tg" aria-label="Me prévenir"></button></div>`).join("")}</div><p class="nc-p">Idées en cours de réflexion. Active la cloche pour être prévenu.</p>`,p=>{p.querySelectorAll(".tg").forEach(t=>t.onclick=()=>{t.classList.toggle("on");nt(t.classList.contains("on")?"Tu seras prévenu":"Rappel retiré")})}]},
 tips:()=>{const T=[["Sois précis","Donne le contexte et le résultat voulu.","Explique la photosynthèse en 3 phrases à un enfant de 8 ans."],["Demande un format","Liste, tableau, résumé court.","Compare ces deux téléphones dans un tableau."],["Donne un rôle","Nova adapte son ton et son niveau.","Agis comme un coach sportif et prépare ma semaine."],["Itère","Corrige la réponse au lieu de recommencer.","Refais-le plus court et plus chaleureux."],["Cherche en direct","Pour une info récente, demande-le.","Cherche les dernières actualités sur l’espace."]];
@@ -5593,18 +5490,6 @@ html:not(#x) body #plus{min-width:280px;padding:6px;background:#2a2a2a!important
 html:not(#x) body #plus hr{border:0;border-top:1px solid #3a3a3a;margin:6px 4px}
 html:not(#x) body #plus button{border-radius:12px;padding:10px 12px}
 /* E. Discussion incognito */
-html:not(#x) #incognitoView{background:#0d0d0d!important;color:#fff}
-html:not(#x) #incognitoView .inc-top{justify-content:space-between}
-html:not(#x) #incognitoView .inc-top #incBack{order:0}html:not(#x) #incognitoView .inc-top #incMore{order:2}
-html:not(#x) #incognitoView .inc-top::after{order:1;content:"Discussion incognito";background:transparent;border:0;padding:0;font:600 15px Inter,sans-serif;color:#fff}
-html:not(#x) #incognitoView .inc-hero .inc-ring{background:none;box-shadow:none;border:1px solid #333;animation:none}
-html:not(#x) #incognitoView .inc-hero h2{font:600 22px/1.3 Inter,sans-serif}
-html:not(#x) #incognitoView .inc-hero p{color:#c9c9c9;font:400 14.5px/1.5 Inter,sans-serif}
-html:not(#x) #incognitoView .inc-chips{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:16px}
-html:not(#x) #incognitoView .inc-chip{text-align:left;padding:12px 16px;border:1px solid #333;border-radius:16px;background:transparent;color:#fff;font:400 14.5px Inter,sans-serif}
-html:not(#x) #incognitoView .inc-line.user{background:#2f2f2f!important;color:#fff;border-radius:20px}
-html:not(#x) #incognitoView .inc-box{background:#2f2f2f!important;border-radius:28px!important}
-html:not(#x) #incognitoView .inc-box button{background:#fff!important;color:#000!important;border-radius:50%}
 /* F. Lettres façon ChatGPT */
 html:not(#x) body,html:not(#x) body textarea,html:not(#x) body input,html:not(#x) body button{font-family:Inter,ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 html:not(#x) body .a{color:#ececec;font-weight:400;letter-spacing:0}
@@ -5716,25 +5601,10 @@ html:not(#x) body.theme-light .mt-sub,
 html:not(#x) body.theme-light .mt-sub p{color:#243653!important}
 
 /* B. Nouvelle icône incognito : bouclier de confidentialité */
-html:not(#x) #incognitoView .inc-ghost svg{
-  stroke:#dce8ff!important;stroke-width:1.7!important;
-  filter:drop-shadow(0 0 10px rgba(71,124,255,.35))
-}
-html:not(#x) #incognitoView .inc-ring{
-  background:radial-gradient(circle,#25385e,#121b2d 72%)!important;
-  border:1px solid #3a527f!important
-}
 
 /* D. Le bouton Envoyer reprend toujours la couleur active des bulles utilisateur */
 html:not(#x) body #bar .box #send,
-html:not(#x) body #incognitoView .inc-box #incSend{
-  background:var(--send-bg,var(--acc))!important;
-  color:var(--send-ink,#fff)!important
-}
 html:not(#x) body #bar .box #send svg,
-html:not(#x) body #incognitoView .inc-box #incSend svg{
-  stroke:var(--send-ink,#fff)!important
-}
 
 /* E. Nouvelle animation de recherche uniquement : indicateur respirant et balayage */
 html:not(#x) body .search-progress .search-live{
@@ -5778,30 +5648,6 @@ html{overscroll-behavior:none}
 
 /* Remplacement effectif des styles incognito et document — règles finales */
 /* Nouvelle interface incognito intégrée aux règles principales */
-#incognitoView{background:#09090b!important;color:#f7f7f8!important}
-#incognitoView .inc-top{height:62px;min-height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202023;padding:8px 14px}
-#incognitoView .inc-title{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:650;white-space:nowrap}
-#incognitoView #incMore{background:transparent!important;border:0!important}
-#incognitoView #incMore svg{width:24px;height:24px;stroke:#fff;stroke-width:2}
-#incognitoView .inc-content{justify-content:flex-start;text-align:left;padding:12px 16px 14px}
-#incognitoView .inc-hero{width:100%;max-width:720px;margin:auto;text-align:center}
-#incognitoView .inc-messages{margin:0 auto;padding:8px 2px 18px}
-#incognitoView .inc-line.user{margin-left:auto;background:var(--inc-user-bubble,#303034)!important;border:1px solid #414146!important;border-radius:20px 20px 6px 20px!important;max-width:min(82%,580px)}
-#incognitoView .inc-line.assistant{max-width:96%;padding:5px 3px 8px 2px;font-size:15.5px;line-height:1.7}
-#incognitoView .inc-composer{padding:8px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid #202023;background:#09090b!important}
-#incognitoView .inc-box{max-width:760px;margin:auto;min-height:56px;background:#202024!important;border:1px solid #38383e!important;border-radius:28px!important;padding:6px 7px 6px 9px;gap:7px}
-#incognitoView .inc-box textarea{font-size:15px;max-height:130px}
-#incognitoView .inc-box #incSend{width:40px;height:40px;background:#f4f4f5!important;color:#111!important;flex:none}
-#incognitoView .inc-box #incSend svg{stroke:#111!important}
-#incognitoView .inc-file-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:transparent!important;color:#ddd!important;flex:none}
-#incognitoView .inc-file-btn svg{width:21px;height:21px;stroke:currentColor!important}
-#incognitoView .inc-attach-preview{display:flex;gap:8px;overflow:auto;padding:0 5px 8px}
-#incognitoView .inc-preview-item{position:relative;flex:none}
-#incognitoView .inc-preview-item img,#incognitoView .inc-message-images img{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid #444}
-#incognitoView .inc-preview-item button{position:absolute;right:-4px;top:-5px;width:20px;height:20px;border-radius:50%;background:#333;color:#fff}
-#incognitoView .inc-message-images{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-#incognitoView .inc-message-images img{width:auto;height:auto;max-width:min(60vw,260px);max-height:260px;object-fit:contain}
-.inc-generation-box{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #34343a;border-radius:12px;background:rgba(43,43,48,.72);color:#c6c6cc;font-size:12px;backdrop-filter:blur(8px)}
 .inc-settings-page{position:absolute;inset:62px 0 0;z-index:8;background:#101013;display:flex;flex-direction:column;padding:0 16px max(18px,env(safe-area-inset-bottom));overflow:auto}
 .inc-settings-head{display:flex;align-items:center;gap:12px;padding:15px 0 18px;border-bottom:1px solid #29292e;margin-bottom:10px}
 .inc-settings-head button{width:36px;height:36px;border-radius:50%;background:#252529;display:grid;place-items:center}
@@ -5815,7 +5661,6 @@ html{overscroll-behavior:none}
 .inc-swatches button{width:38px;height:38px;border-radius:50%;border:2px solid transparent}
 .inc-swatches button.on{outline:2px solid #fff;outline-offset:3px}
 .inc-pop{z-index:15}
-.inc-stopped{color:#aaa;font-size:12px}
 
 .nova-doc-card{background:#171719;border:1px solid #303034;border-radius:18px;padding:16px;margin:14px 0 18px}.nova-doc-label{font-size:12px;color:#aaa;margin-bottom:12px}.nova-doc-copy{margin-top:14px;padding:9px 14px;border-radius:11px;background:#303034;color:#fff;font-size:13px}
 
@@ -5862,46 +5707,11 @@ document.documentElement.dataset.novaVersion='2.124.00';
 
 <style id="nova-v212400-replacements">
 /* INCognito — charcoal surface and compact ChatGPT-style composer */
-#incognitoView{background:#171717!important;color:#f5f5f5!important}
-#incognitoView .inc-top,#incognitoView .inc-content,#incognitoView .inc-composer{background:#171717!important}
-#incognitoView .inc-top{height:60px!important;min-height:60px!important;border-bottom:1px solid #292929!important;padding-inline:14px!important}
-#incognitoView .inc-title{font-size:15px!important;font-weight:650!important;letter-spacing:-.2px}
-#incognitoView .inc-top button{width:40px!important;height:40px!important;border-radius:50%!important;background:transparent!important;border:0!important;color:#ededed!important;display:grid!important;place-items:center!important;transition:background .18s ease,transform .18s ease}
-#incognitoView .inc-top button:active{background:#303030!important;transform:scale(.91)}
-#incognitoView .inc-top button svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#incognitoView .inc-content{padding:14px 16px 16px!important}
-#incognitoView .inc-hero{max-width:700px!important;margin:auto!important}
-#incognitoView .inc-messages{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:8px 2px 20px!important}
-#incognitoView .inc-line.user{background:#303030!important;border:1px solid #3b3b3b!important;color:#f7f7f7!important;border-radius:20px 20px 6px 20px!important;max-width:min(82%,580px)!important}
-#incognitoView .inc-line.assistant{color:#f2f2f2!important;max-width:96%!important;line-height:1.68!important}
-#incognitoView .inc-composer{padding:10px 12px max(14px,env(safe-area-inset-bottom))!important;border-top:1px solid #292929!important}
-#incognitoView .inc-box{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:8px!important;width:100%!important;max-width:760px!important;min-height:58px!important;margin:0 auto!important;padding:7px 8px 7px 10px!important;border-radius:27px!important;background:#252525!important;border:1px solid #3a3a3a!important;box-shadow:0 2px 10px #0003!important}
-#incognitoView .inc-box:focus-within{border-color:#505050!important;box-shadow:0 0 0 1px #ffffff0b!important}
-#incognitoView .inc-box textarea{display:block!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;max-height:132px!important;min-height:40px!important;padding:10px 2px!important;margin:0!important;resize:none!important;background:transparent!important;color:#f5f5f5!important;font-size:15px!important;line-height:1.45!important;border:0!important;outline:0!important}
-#incognitoView .inc-box textarea::placeholder{color:#a3a3a3!important}
-#incognitoView .inc-file-btn{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:50%!important;background:transparent!important;color:#d4d4d4!important;display:grid!important;place-items:center!important;transition:background .18s ease,transform .18s ease}
-#incognitoView .inc-file-btn:active{background:#3a3a3a!important;transform:scale(.92)}
-#incognitoView .inc-file-btn svg{width:21px!important;height:21px!important;stroke:currentColor!important;stroke-width:1.8!important;fill:none!important}
-#incognitoView .inc-box #incSend{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:50%!important;background:#f5f5f5!important;color:#171717!important;display:grid!important;place-items:center!important;transition:transform .18s ease,background .18s ease!important}
-#incognitoView .inc-box #incSend:active{transform:scale(.9)!important;background:#d4d4d4!important}
-#incognitoView .inc-box #incSend svg{width:19px!important;height:19px!important;stroke:#171717!important;fill:none!important;stroke-width:2.2!important}
-#incognitoView .n5-row{display:contents!important}
-#incognitoView .n5-keep{display:none!important}
-#incognitoView .inc-attach-preview{padding:0 4px 8px!important}
-#incognitoView .inc-chat-mark{background:#242424!important;border:1px solid #383838!important;box-shadow:0 10px 28px #0004!important}
-#incognitoView .inc-chat-mark svg{stroke:#f2f2f2!important}
 /* Main incognito entry + in-view discussion icon: matching clean line icon */
-#bIncognito,#incognitoView #incMore{color:#f2f2f2!important;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease!important}
-#bIncognito:active,#incognitoView #incMore:active{transform:scale(.88) rotate(-5deg)!important;background:#303030!important}
-#bIncognito svg,#incognitoView #incMore svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#bIncognito.nova-icon-tap,#incognitoView #incMore.nova-icon-tap{animation:novaChatTap .42s cubic-bezier(.2,.8,.2,1)!important}
 @keyframes novaChatTap{0%{transform:scale(1) rotate(0)}35%{transform:scale(.82) rotate(-8deg)}70%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
 /* Catalogue — pure black canvas, charcoal cards */
 #nvCat{background:#080808!important;color:#f5f5f5!important}
 #nvCat .nc-stage{background:#080808!important}
-#nvCat .nc-list{background:#080808!important}
-#nvCat .nc-row{background:#1c1c1e!important;border:1px solid #303034!important;color:#f5f5f5!important}
-#nvCat .nc-row:active{background:#29292c!important}
 #bCat svg path{fill:#22c55e!important;stroke:#22c55e!important}
 /* Settings — quiet charcoal, no large loading panel */
 .nova-settings-loading{display:none!important}
@@ -5964,7 +5774,6 @@ body.theme-light .wsx>summary{background:#f2f2f2!important;border-color:#dedede!
 @keyframes wsxScan{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(390%);opacity:0}}
 @keyframes wsxStep{to{transform:rotate(360deg)}}
 @keyframes wsxIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#bIncognito.nova-icon-tap,#incognitoView #incMore.nova-icon-tap,.wsx-ic::before,.wsx.run>summary::before,.wsx-steps li.on i{animation:none!important}}
 </style>
 
 <script id="nova-five-memory-indexeddb">
@@ -5997,26 +5806,349 @@ body.theme-light .wsx>summary{background:#f2f2f2!important;border-color:#dedede!
 
 <!-- NOVA 2.124.10 — remplacement ciblé des icônes et finition charbon -->
 <style id="nova-212410-final-polish">
-#bIncognito,#incognitoView #incMore{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:#f4f4f5!important;transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)!important;overflow:visible!important}
-#bIncognito:active,#incognitoView #incMore:active{background:#303036!important;border-color:#45454d!important;transform:scale(.9)!important}
-#bIncognito svg,#incognitoView #incMore svg{width:25px!important;height:25px!important;stroke:currentColor!important;stroke-width:1.75!important;fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#bIncognito.nova-chat-press,#incognitoView #incMore.nova-chat-press{animation:novaChatIconPress .46s cubic-bezier(.2,.85,.25,1)!important}
-@keyframes novaChatIconPress{0%{transform:scale(1) rotate(0)}28%{transform:scale(.78) rotate(-7deg)}62%{transform:scale(1.1) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
 #nvCat,#nvCat .nc-stage,#nvCat .nc-list{background:#080808!important;color:#f5f5f5!important}
-#nvCat .nc-row{background:#1d1d20!important;border:1px solid #303035!important;color:#f5f5f5!important}
-#nvCat .nc-row:active{background:#29292e!important}
 html:not(#x) body:not(.theme-light) .settings-page,html:not(#x) body:not(.theme-light) .ov.settings-page{background:#101012!important;color:#f4f4f5!important}
 html:not(#x) body:not(.theme-light) .settings-page .s-head,html:not(#x) body:not(.theme-light) .settings-page .s-group,html:not(#x) body:not(.theme-light) .settings-page .row,html:not(#x) body:not(.theme-light) .settings-page .settings-field{background:#202024!important;border-color:#34343a!important;color:#f4f4f5!important}
 html:not(#x) body:not(.theme-light) .settings-page .settings-action{background:#303036!important;border:1px solid #44444b!important;color:#f5f5f5!important}
-@media(prefers-reduced-motion:reduce){#bIncognito.nova-chat-press,#incognitoView #incMore.nova-chat-press{animation:none!important}}
 </style>
-<script id="nova-212410-final-polish-js">
-(()=>{'use strict';
- const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.8A2.8 2.8 0 0 1 6.8 4h10.4A2.8 2.8 0 0 1 20 6.8v7.4a2.8 2.8 0 0 1-2.8 2.8H10l-4.8 3v-3.2a2.8 2.8 0 0 1-1.2-2.3z"/><path d="M8 9h8M8 12.5h5"/></svg>';
- const setIcon=el=>{if(el&&el.dataset.novaChatIcon!=='1'){el.innerHTML=icon;el.dataset.novaChatIcon='1';}};
- const main=document.getElementById('bIncognito');setIcon(main);
- const inc=document.getElementById('incognitoView');
- if(inc){const mo=new MutationObserver(()=>setIcon(inc.querySelector('#incMore')));mo.observe(inc,{childList:true,subtree:true});setIcon(inc.querySelector('#incMore'));}
- document.addEventListener('click',e=>{const b=e.target.closest('#bIncognito,#incognitoView #incMore');if(!b)return;b.classList.remove('nova-chat-press');void b.offsetWidth;b.classList.add('nova-chat-press');setTimeout(()=>b.classList.remove('nova-chat-press'),520);},{capture:true});
+
+<!-- NOVA : incognito, publicité catalogue, documents -->
+<style id="nova-abc-css">
+/* ===== A. Incognito : ChatGPT + Meta AI + Gemini + Claude ===== */
+html:not(#x) #bIncognito{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:transparent;border:1px solid transparent;color:#f4f4f6}
+html:not(#x) #bIncognito svg,html:not(#x) #incognitoView #incMore svg,html:not(#x) #incognitoView .inc-title svg{width:24px;height:24px;fill:none!important;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html:not(#x) body.theme-light #bIncognito{color:#111}
+html:not(#x) #bIncognito:active{transform:scale(.9)}
+html:not(#x) #incognitoView{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;background:#0a0a0d;color:#ececf1;overflow:hidden;padding-top:env(safe-area-inset-top);font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
+html:not(#x) #incognitoView::before{content:"";position:absolute;inset:0;pointer-events:none;display:block;background:radial-gradient(ellipse 70% 38% at 50% 0,rgba(94,92,230,.20),transparent 70%),radial-gradient(ellipse 60% 30% at 85% 100%,rgba(255,79,163,.10),transparent 70%)}
+html:not(#x) #incognitoView>*{position:relative;z-index:1}
+html:not(#x) #incognitoView .inc-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:transparent;border:0}
+html:not(#x) #incognitoView .inc-top button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:transparent!important;border:0!important;color:#ececf1}
+html:not(#x) #incognitoView .inc-top button:active{background:#1d1d23!important}
+html:not(#x) #incognitoView .inc-title{display:flex;align-items:center;gap:8px;padding:7px 15px 7px 11px;border-radius:99px;border:1px dashed #5b5b73;font-size:14px;font-weight:600;color:#f4f4f6}
+html:not(#x) #incognitoView .inc-title svg{width:18px;height:18px}
+html:not(#x) #incognitoView .inc-content{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html:not(#x) #incognitoView .inc-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px 36px}
+html:not(#x) #incognitoView .inc-hero+.inc-messages{display:none}
+html:not(#x) #incognitoView .inc-ring{width:92px;height:92px;border-radius:50%;padding:2px;margin-bottom:22px;background:conic-gradient(from 210deg,#0a7cff,#7b3ff2,#ff4fa3,#0a7cff)}
+html:not(#x) #incognitoView .inc-ghost{width:100%;height:100%;border-radius:50%;background:#0a0a0d;display:grid;place-items:center}
+html:not(#x) #incognitoView .inc-ghost svg{width:42px;height:42px;fill:none!important;stroke:#fff!important;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html:not(#x) #incognitoView .inc-hero h2{margin:0 0 10px;font:500 30px/1.2 ui-serif,Georgia,"Times New Roman",serif;color:#f4f4f6;letter-spacing:-.01em}
+html:not(#x) #incognitoView .inc-hero p{max-width:320px;margin:0;font-size:14.5px;line-height:1.55;color:#9b9baa}
+html:not(#x) #incognitoView .inc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:26px;max-width:360px}
+html:not(#x) #incognitoView .inc-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:99px;background:#16161b;border:1px solid #2a2a33;color:#ececf1;font-size:14px}
+html:not(#x) #incognitoView .inc-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#0a7cff,#ff4fa3)}
+html:not(#x) #incognitoView .inc-chip:active{background:#202028}
+html:not(#x) #incognitoView .inc-messages{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:20px;width:100%;max-width:760px;margin:0 auto;padding:12px 16px 20px;-webkit-overflow-scrolling:touch}
+html:not(#x) #incognitoView .inc-line{max-width:100%;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+html:not(#x) #incognitoView .inc-line.user{align-self:flex-end;max-width:84%;padding:11px 16px;border-radius:22px 22px 6px 22px;background:var(--inc-user-bubble,#2b2b33)!important;color:#fff;white-space:pre-wrap;border:0}
+html:not(#x) #incognitoView .inc-line.assistant{align-self:stretch;position:relative;padding:0 2px 0 34px;background:none!important;border:0;color:#ececf1}
+html:not(#x) #incognitoView .inc-line.assistant::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:conic-gradient(#0a7cff,#7b3ff2,#ff4fa3,#0a7cff);-webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+html:not(#x) #incognitoView .inc-line.assistant:has(.inc-generation-box)::before,html:not(#x) #incognitoView .inc-line.assistant:has(.inc-generation-indicator)::before{animation:nvIncSpin .9s linear infinite}
+html:not(#x) #incognitoView .inc-line.assistant p{margin:0 0 .8em}
+html:not(#x) #incognitoView .inc-generation-box{display:flex;align-items:center;gap:8px;min-height:30px;color:#9b9baa;font-size:14px}
+html:not(#x) #incognitoView .inc-generation-indicator{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;vertical-align:middle;animation:nvIncDot 1s ease-in-out infinite alternate}
+html:not(#x) #incognitoView .inc-stopped{color:#9b9baa;font-size:14px}
+html:not(#x) #incognitoView .inc-message-images{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html:not(#x) #incognitoView .inc-message-images img{max-width:150px;max-height:150px;border-radius:14px;object-fit:cover}
+html:not(#x) #incognitoView .inc-composer{padding:8px 12px max(12px,env(safe-area-inset-bottom));background:transparent!important;border:0!important}
+html:not(#x) #incognitoView .inc-attach-preview{display:flex;gap:8px;max-width:760px;margin:0 auto 8px;overflow-x:auto}
+html:not(#x) #incognitoView .inc-attach-preview[hidden]{display:none}
+html:not(#x) #incognitoView .inc-preview-item{position:relative;flex:none;width:58px;height:58px;border-radius:13px;overflow:hidden}
+html:not(#x) #incognitoView .inc-preview-item img{width:100%;height:100%;object-fit:cover}
+html:not(#x) #incognitoView .inc-preview-item button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:14px;line-height:1}
+html:not(#x) #incognitoView .inc-box{display:flex;flex-direction:row;align-items:flex-end;gap:6px;width:100%;max-width:760px;margin:0 auto;padding:7px;border-radius:30px;background:#16161b!important;border:1px solid #2b2b35!important;box-shadow:0 10px 32px rgba(0,0,0,.5)}
+html:not(#x) #incognitoView .inc-box textarea{flex:1;min-width:0;min-height:40px;max-height:130px;padding:10px 6px;background:transparent;border:0;outline:0;resize:none;color:#ececf1;font:16px/1.4 inherit}
+html:not(#x) #incognitoView .inc-box textarea::placeholder{color:#7d7d8c}
+html:not(#x) #incognitoView .inc-box button{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+html:not(#x) #incognitoView .inc-file-btn{background:#24242c!important;color:#ececf1}
+html:not(#x) #incognitoView .inc-file-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html:not(#x) #incognitoView #incSend{background:#fff!important;color:#0a0a0d}
+html:not(#x) #incognitoView #incSend svg{width:20px;height:20px;fill:none!important;stroke:#0a0a0d!important;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html:not(#x) #incognitoView #incSend:active{transform:scale(.92)}
+html:not(#x) #incognitoView .inc-pop{top:auto;right:auto;left:20px;bottom:calc(84px + env(safe-area-inset-bottom));background:#16161b;border-color:#33333d}
+@keyframes nvIncSpin{to{transform:rotate(360deg)}}
+@keyframes nvIncDot{from{transform:scale(.65);opacity:.5}to{transform:scale(1);opacity:1}}
+
+/* ===== B. Publicité du catalogue : style grande entreprise ===== */
+@keyframes bzf{to{transform:translateY(8px)}}
+#nvCat .bz{position:relative;overflow:hidden;margin:0 0 16px;border-radius:22px;font-family:inherit}
+#nvCat .bz h2,#nvCat .bz h3{margin:0}
+#nvCat .bz p{margin:0}
+#nvCat .bz-tag{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+#nvCat .bz-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:600;box-shadow:none}
+#nvCat .bz-w{background:#fff;color:#0b1530}
+#nvCat .bz-g{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.28)!important}
+#nvCat .bz-d{background:#0f172a;color:#fff}
+#nvCat .bz-full{width:100%;margin-top:18px}
+#nvCat .bz svg{width:18px;height:18px}
+#nvCat .bz1{padding:26px 22px 20px;color:#fff;background:linear-gradient(155deg,#08122a 0%,#0f2350 55%,#1a3a78 100%);border:1px solid rgba(255,255,255,.08)}
+#nvCat .bz1::before{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(86,140,255,.5),transparent 68%)}
+#nvCat .bz1::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;-webkit-mask:linear-gradient(160deg,#000,transparent 60%);mask:linear-gradient(160deg,#000,transparent 60%)}
+#nvCat .bz1>*{position:relative;z-index:1}
+#nvCat .bz-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#nvCat .bz-brand i{width:30px;height:30px;border-radius:9px;background:#fff;color:#0b1530;display:grid;place-items:center}
+#nvCat .bz-brand b{font-size:15px;font-weight:650}
+#nvCat .bz-brand .bz-tag{margin-left:auto;padding:4px 9px;border:1px solid rgba(255,255,255,.3);border-radius:99px}
+#nvCat .bz1 h2{font-size:27px;line-height:1.18;font-weight:650;letter-spacing:-.02em;max-width:300px}
+#nvCat .bz1 p{margin-top:12px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.78);max-width:310px}
+#nvCat .bz-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#nvCat .bz-foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.65)}
+#nvCat .bz2{display:flex;align-items:stretch;gap:8px;padding:22px 0 22px 22px;background:#eef1f6;color:#0f172a}
+#nvCat .bz2 .bz-copy{flex:1;min-width:0;padding-right:4px}
+#nvCat .bz2 h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+#nvCat .bz2 p{margin:8px 0 16px;font-size:14px;line-height:1.5;color:#475569}
+#nvCat .bz-page{flex:none;width:104px;margin:8px -14px 0 0;padding:14px 12px;border-radius:14px 0 0 14px;background:#fff;box-shadow:0 8px 26px rgba(15,23,42,.18);display:flex;flex-direction:column;gap:8px;transform:rotate(-3deg);animation:bzf 4s ease-in-out infinite alternate}
+#nvCat .bz-page i{display:block;height:14px;width:60%;border-radius:4px;background:#2b2b2e}
+#nvCat .bz-page u{display:block;height:5px;border-radius:3px;background:#cbd2dc}
+#nvCat .bz-page u.s{width:70%}
+#nvCat .bz3{padding:22px;background:#15181d;border:1px solid #262b33;color:#f1f3f6}
+#nvCat .bz3 h3{font-size:19px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+#nvCat .bz-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+#nvCat .bz-cols>div{padding:14px 10px;border-radius:16px;background:#1d2128;text-align:center}
+#nvCat .bz-cols i{width:36px;height:36px;margin:0 auto 10px;border-radius:11px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);display:grid;place-items:center;color:#fff}
+#nvCat .bz-cols b{display:block;font-size:14px;font-weight:600}
+#nvCat .bz-cols small{display:block;margin-top:3px;font-size:11.5px;color:#8a94a3;line-height:1.3}
+#nvCat .bz4{display:flex;align-items:center;gap:12px;padding:30px 14px 14px;background:#15181d;border:1px solid #262b33;color:#f1f3f6}
+#nvCat .bz-ad{position:absolute;top:10px;left:14px;padding:1px 6px;border:1px solid #6b7686;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.04em;color:#aab3c0}
+#nvCat .bz-lg{flex:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);display:grid;place-items:center;color:#fff}
+#nvCat .bz-tx{flex:1;min-width:0}
+#nvCat .bz-tx b{display:block;font-size:14.5px;font-weight:600}
+#nvCat .bz-tx small{display:block;margin-top:2px;font-size:12.5px;color:#8a94a3}
+#nvCat .bz4 .bz-btn{min-height:38px;padding:0 16px;font-size:14px}
+
+/* ===== C. Document Nova : feuille gris foncé avec bouton copier ===== */
+.nv-doc{margin:12px 0 6px;border-radius:18px;overflow:hidden;background:#2a2a2d;border:1px solid #3d3d42;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#ececee;text-align:left}
+.nv-doc-head{display:flex;align-items:center;gap:11px;padding:12px 12px 12px 14px;background:#222225;border-bottom:1px solid #3a3a3f}
+.nv-doc-ic{flex:none;width:34px;height:34px;border-radius:10px;background:#38383d;display:grid;place-items:center}
+.nv-doc-ic svg,.nv-doc-copy svg{width:18px;height:18px;fill:none;stroke:#f0f0f2;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nv-doc-meta{flex:1;min-width:0}
+.nv-doc-meta b{display:block;font-size:15px;font-weight:600;color:#f6f6f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-doc-meta small{display:block;margin-top:2px;font-size:12px;color:#9a9aa3}
+.nv-doc-copy{flex:none;height:36px;min-width:36px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;background:#38383d;border:1px solid #4a4a50;color:#f0f0f2;font-size:13px;font-weight:600}
+.nv-doc-copy:active{background:#46464c;transform:scale(.95)}
+.nv-doc-copy.ok{background:#2f4a3a;border-color:#4a7a5c}
+.nv-doc-body{padding:20px 20px 22px;font:15.5px/1.75 ui-serif,Georgia,"Times New Roman",serif;color:#e8e8ea;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.nv-doc-body strong{color:#fff;font-weight:700}
+.nv-doc-body .nv-doc-h{display:block;margin:6px 0 2px;font:700 12.5px/1.6 -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bfc3cc}
+.nv-doc.live .nv-doc-meta small::after{content:" · rédaction en cours…"}
+
+</style>
+<script type="text/nova" id="nova-abc-js">
+(()=>{
+"use strict";
+/* ===== Icône incognito (discussion + interface incognito) ===== */
+const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-dasharray="2.7 2.7" d="M12 3.4a8.4 7.9 0 1 1-4.1 14.8l-4.2 1.4 1.3-3.9A7.9 7.9 0 0 1 12 3.4z"/><path d="M12 8.6v4.8M9.6 11h4.8"/></svg>';
+const b=document.getElementById("bIncognito");if(b){b.innerHTML=ICO;b.setAttribute("aria-label","Mode incognito")}
+
+/* ===== C. Documents : lettre, CV, message de transfert ===== */
+const DOCRULE="\nDOCUMENTS (règle d’affichage) : quand l’utilisateur te demande de rédiger une lettre (motivation, démission, réclamation, etc.), un CV, un message de transfert ou tout autre document prêt à être envoyé, place UNIQUEMENT le texte du document entre [[DOCUMENT|Titre court]] et [[/DOCUMENT]]. Écris éventuellement une phrase d’introduction avant et une courte phrase après, en dehors du bloc. Dans le bloc : rien d’autre que le document, sans commentaire ni balises de code. Pour une réponse normale, n’utilise jamais ces balises.";
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const SVG={doc:'<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg>',
+ copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+const kind=t=>/\bcv\b|curriculum/i.test(t)?"CV":/lettre|motivation|démission|demission|réclamation|reclamation/i.test(t)?"Lettre":/transfert|message|mail|courriel/i.test(t)?"Message":"Document";
+function fmt(raw){return E(raw).replace(/^#{1,3}\s+(.+)$/gm,'<span class="nv-doc-h">$1</span>').replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/^[-*]\s+/gm,"• ")}
+function sheet(title,body,done){const t=(title||"Document").trim()||"Document",words=body.split(/\s+/).filter(Boolean).length;
+ return '<section class="nv-doc'+(done?'':' live')+'" data-doc="'+encodeURIComponent(body)+'"><header class="nv-doc-head"><span class="nv-doc-ic">'+SVG.doc+'</span><div class="nv-doc-meta"><b>'+E(t)+'</b><small>'+kind(t)+' · '+words+' mots</small></div>'+(done?'<button type="button" class="nv-doc-copy" aria-label="Copier le document">'+SVG.copy+'<span>Copier</span></button>':'')+'</header><div class="nv-doc-body">'+fmt(body)+'</div></section>'}
+const RX=/\[\[DOCUMENT(?:\|([^\]\n]*))?\]\]\n?([\s\S]*?)(\[\[\/DOCUMENT\]\]|$)/g;
+const baseMd=md;
+md=function(t){const docs=[];
+ let s=String(t==null?"":t).replace(RX,(m,title,body,close)=>{docs.push(sheet(title,body.trim(),!!close));return "\n\nNVDOCTOKEN"+(docs.length-1)+"END\n\n"}).replace(/\[\[\/?D[^\]\n]*$/,"");
+ const out=baseMd(s);
+ return docs.length?out.replace(/(?:<p>)?NVDOCTOKEN(\d+)END(?:<\/p>)?/g,(m,i)=>docs[+i]||""):out};
+/* copier : le texte copié d’un message ne contient pas les balises */
+const baseCopy=copy;
+copy=function(t){return baseCopy(typeof t==="string"?t.replace(/\[\[DOCUMENT(?:\|[^\]\n]*)?\]\]\n?|\[\[\/DOCUMENT\]\]/g,""):t)};
+/* consigne envoyée à Nova (discussion normale et incognito) */
+const baseApi=api;
+api=function(body,ms){if(body&&typeof body==="object"&&body.action==="chat")body={...body,behavior:(body.behavior||"")+DOCRULE};return baseApi(body,ms)};
+/* bouton copier de la feuille */
+async function doCopy(text){try{await navigator.clipboard.writeText(text)}catch{const a=document.createElement("textarea");a.value=text;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}}
+document.addEventListener("click",async e=>{const btn=e.target.closest(".nv-doc-copy");if(!btn)return;e.stopPropagation();
+ const card=btn.closest(".nv-doc");await doCopy(decodeURIComponent(card.dataset.doc||""));
+ const old=btn.innerHTML;btn.classList.add("ok");btn.innerHTML=SVG.ok+"<span>Copié</span>";setTimeout(()=>{btn.classList.remove("ok");btn.innerHTML=old},1600)},true);
 })();
+
 </script>
+
+<style id="nova-abc2-css">
+/* ===== A. Bouton d'envoi : cercle à la couleur des messages, carré pendant la génération ===== */
+html:not(#x) body #app #bar .box #send{width:38px!important;height:38px!important;border-radius:50%!important;background:var(--send-bg,var(--acc))!important;color:var(--send-ink,#fff)!important;border:0!important;box-shadow:none!important;opacity:1!important;transition:background .25s ease,transform .15s ease,opacity .2s ease}
+html:not(#x) body #app #bar .box #send:disabled{background:var(--send-bg,var(--acc))!important;color:var(--send-ink,#fff)!important;opacity:.4!important}
+html:not(#x) body #app #bar .box #send:active:not(:disabled){transform:scale(.9)}
+html:not(#x) body #app #bar .box #send svg{width:20px!important;height:20px!important;stroke:var(--send-ink,#fff)!important;fill:none!important;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html:not(#x) body #app #bar .box #send svg rect{fill:var(--send-ink,#fff)!important;stroke:none!important;rx:3px}
+html:not(#x) body #app #bar .box #send.nv-swap{animation:nvSendSwap .3s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes nvSendSwap{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1);opacity:1}}
+/* menu « + » réduit */
+html:not(#x) body #plus{min-width:0!important;width:210px!important;padding:4px!important;border-radius:14px!important}
+html:not(#x) body #plus button{padding:7px 9px!important;gap:10px!important;border-radius:9px!important}
+html:not(#x) body #plus svg{width:18px!important;height:18px!important}
+html:not(#x) body #plus .mi b{font-size:13.5px!important;font-weight:500!important}
+html:not(#x) body #plus .mi small{font-size:11px!important;line-height:1.25}
+html:not(#x) body #plus hr{margin:3px 6px!important}
+
+/* ===== B. Menu latéral style ChatGPT (version de décembre 2026) ===== */
+html:not(#x) body #nvSide{width:min(86%,330px);background:#141414;border-radius:0 26px 26px 0;box-shadow:12px 0 40px rgba(0,0,0,.45)}
+html:not(#x) body #nvSide .ns-top{display:none}
+html:not(#x) body #nvSide .ns-bar{display:flex;align-items:center;gap:8px;padding:14px 12px 8px}
+html:not(#x) body #nvSide .ns-bar .ns-search{flex:1;min-width:0;height:44px;margin:0;padding:0 16px;border-radius:99px;background:#242424;color:#a6a6ad}
+html:not(#x) body #nvSide .ns-bar .ns-search span{font:400 15.5px Inter,system-ui,sans-serif;color:#a6a6ad}
+html:not(#x) body #nvSide .ns-bar .ns-search svg{stroke:#a6a6ad}
+html:not(#x) body #nvSide .ns-bar .ns-ib{flex:none;width:44px;height:44px;border-radius:50%;background:#242424}
+html:not(#x) body #nvSide #fns{padding:6px 8px 2px}
+html:not(#x) body #nvSide .fn{height:46px;padding:0 12px;border-radius:14px;gap:14px}
+html:not(#x) body #nvSide .fn svg{width:22px;height:22px}
+html:not(#x) body #nvSide .fn span{font:500 16px Inter,system-ui,sans-serif;color:#ececee}
+html:not(#x) body #nvSide .fn:active,html:not(#x) body #nvSide .hi-item:active{background:#242424}
+html:not(#x) body #nvSide .ns-lb{padding:18px 22px 6px;font:500 13px Inter,system-ui,sans-serif;color:#8b8b93;letter-spacing:.01em}
+html:not(#x) body #nvSide #hist{padding:0 8px 8px}
+html:not(#x) body #nvSide .hi{padding:11px 12px;font:400 16px Inter,system-ui,sans-serif;color:#ececee}
+html:not(#x) body #nvSide .hi-item{border-radius:14px}
+html:not(#x) body #nvSide .hi-item.on{background:#262626}
+html:not(#x) body #nvSide .ns-foot{padding:10px 10px max(14px,env(safe-area-inset-bottom));border-top:0;background:linear-gradient(transparent,#141414 30%)}
+html:not(#x) body #nvSide #bSet{padding:8px 10px;border-radius:16px}
+html:not(#x) body #nvSide #bSet:active{background:#242424}
+
+/* ===== C. Catalogue : nouvelle interface ===== */
+#nvCat{background:#09090c!important}
+#nvCat .nc-stage{background:transparent!important}
+#nvCat .nc-page{background:radial-gradient(ellipse 90% 38% at 50% 0,rgba(88,101,242,.24),transparent 72%),radial-gradient(ellipse 70% 30% at 100% 55%,rgba(255,79,163,.07),transparent 70%),#09090c}
+#nvCat .cg-head{padding:2px 2px 0}
+#nvCat .cg-head .nc-h1{margin:2px 0 4px;font-size:32px}
+#nvCat .cg-sub{margin:0 0 16px;font-size:14.5px;color:#9a9aa8}
+#nvCat .nc-search{background:#15151a;border:1px solid #26262e;height:48px;border-radius:16px}
+#nvCat .cg-cats{display:flex;gap:8px;margin:2px -16px 6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none}
+#nvCat .cg-cats::-webkit-scrollbar{display:none}
+#nvCat .cg-cat{flex:none;padding:9px 16px;border-radius:99px;background:#15151a;border:1px solid #26262e!important;color:#c7c7d1;font-size:14px;font-weight:500;white-space:nowrap}
+#nvCat .cg-cat.on{background:#fff;color:#0a0a0d;border-color:#fff!important;font-weight:600}
+#nvCat .cg-fl{display:flex;gap:12px;margin:8px -16px 2px;padding:4px 16px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#nvCat .cg-fl::-webkit-scrollbar{display:none}
+#nvCat .cg-fc{position:relative;flex:none;scroll-snap-align:start;width:78%;max-width:300px;min-height:172px;padding:18px;border-radius:24px;background:var(--g);display:flex;flex-direction:column;justify-content:flex-end;gap:3px;text-align:left;overflow:hidden;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+#nvCat .cg-fc i{position:absolute;right:-14px;top:-14px;width:120px;height:120px;display:grid;place-items:center;opacity:.22}
+#nvCat .cg-fc i svg{width:100px;height:100px;stroke-width:1.4}
+#nvCat .cg-fk{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+#nvCat .cg-fc b{font-size:22px;font-weight:650;letter-spacing:-.01em}
+#nvCat .cg-fc small{font-size:13.5px;opacity:.88;line-height:1.35}
+#nvCat .nc-sec{margin:22px 4px 10px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8d8d99}
+#nvCat .cg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#nvCat .cg-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;padding:14px;border-radius:20px;background:#14141a;border:1px solid #24242c!important;text-align:left;color:#f2f2f6}
+#nvCat .cg-tile:active{background:#1c1c24}
+#nvCat .cg-tile i{width:40px;height:40px;margin-bottom:8px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#nvCat .cg-tile i svg{width:21px;height:21px;stroke:#fff}
+#nvCat .cg-tile b{font-size:15px;font-weight:600}
+#nvCat .cg-tile small{font-size:12.5px;line-height:1.35;color:#8d8d99}
+
+</style>
+<script type="text/nova" id="nova-abc2-js">
+(()=>{
+"use strict";
+/* A. Couleur du bouton d'envoi = couleur des messages ; animation à chaque changement d'icône */
+try{if(typeof setMessageBubbleColor==="function")setMessageBubbleColor()}catch(e){}
+const send=document.getElementById("send");
+if(send){const pop=()=>{send.classList.remove("nv-swap");void send.offsetWidth;send.classList.add("nv-swap")};
+ new MutationObserver(pop).observe(send,{childList:true,attributes:true,attributeFilter:["aria-label"]})}
+/* B. Menu latéral : recherche + nouvelle discussion sur la même ligne */
+const side=document.getElementById("nvSide");
+if(side&&!side.querySelector(".ns-bar")){const s=side.querySelector("#nsSearch"),n=side.querySelector("#nsNew"),f=side.querySelector("#fns");
+ if(s&&n&&f){const bar=document.createElement("div");bar.className="ns-bar";bar.append(s,n);f.before(bar)}}
+})();
+
+</script>
+
+<!-- ===== NOVA 2.124.20 : envoi, menu +, menu latéral 12/2026, catalogue ===== -->
+<style id="nova-212420">
+/* A. Envoi : cercle à la couleur des messages, carré d'arrêt pendant la génération */
+html:not(#x) body #app #bar .box #send,html:not(#x) body #app #bar .box #send:disabled{width:38px!important;height:38px!important;border-radius:50%!important;background:var(--send-bg,var(--acc))!important;color:var(--send-ink,#fff)!important;border:0!important;box-shadow:none!important}
+html:not(#x) body #app #bar .box #send:disabled{opacity:.4!important}
+html:not(#x) body #app #bar .box #send svg{width:20px!important;height:20px!important;fill:none!important;stroke:var(--send-ink,#fff)!important;stroke-width:2.4!important}
+html:not(#x) body #app #bar .box #send svg rect{fill:var(--send-ink,#fff)!important;stroke:none!important}
+html:not(#x) body #incognitoView #incSend{background:var(--send-bg,var(--acc))!important}
+html:not(#x) body #incognitoView #incSend svg{stroke:var(--send-ink,#fff)!important}
+/* Menu + réduit */
+html:not(#x) body #plus{width:178px!important;min-width:0!important;padding:3px!important;border-radius:12px!important}
+html:not(#x) body #plus button{padding:5px 8px!important;gap:8px!important;border-radius:8px!important}
+html:not(#x) body #plus svg{width:16px!important;height:16px!important}
+html:not(#x) body #plus .mi b{font-size:12.5px!important}
+html:not(#x) body #plus .mi small{display:none!important}
+html:not(#x) body #plus hr{margin:2px 4px!important}
+html:not(#x) body #plus .mchk{font-size:12px!important}
+
+/* B. Menu latéral — version 12/2026 */
+html:not(#x) body #nvSide{width:min(88%,340px)!important;background:rgba(18,18,20,.94)!important;-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border-radius:0 30px 30px 0!important;border-right:1px solid #2a2a2e}
+html:not(#x) body #nvSide .ns-bar{padding:16px 14px 6px!important;gap:10px!important}
+html:not(#x) body #nvSide .ns-bar .ns-search{height:46px!important;background:#242427!important;border-radius:16px!important}
+html:not(#x) body #nvSide .ns-bar .ns-ib{width:46px!important;height:46px!important;border-radius:16px!important;background:#f4f4f5!important}
+html:not(#x) body #nvSide .ns-bar .ns-ib svg{stroke:#111!important}
+html:not(#x) body #nvSide #fns{padding:10px 12px 4px!important;display:flex;flex-direction:column;gap:4px}
+html:not(#x) body #nvSide .fn{height:48px!important;border-radius:16px!important;padding:0 14px!important}
+html:not(#x) body #nvSide .fn:active{background:#2a2a2e!important}
+html:not(#x) body #nvSide .ns-lb{padding:20px 26px 8px!important;font-size:12px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase;color:#7c7c86!important}
+html:not(#x) body #nvSide #hist{padding:0 12px!important}
+html:not(#x) body #nvSide .hi-item{border-radius:16px!important;margin:1px 0!important}
+html:not(#x) body #nvSide .hi-item.on{background:#2a2a2e!important}
+html:not(#x) body #nvSide .hi{padding:12px 14px!important;font-size:15.5px!important}
+html:not(#x) body #nvSide .ns-foot{margin:6px 12px max(14px,env(safe-area-inset-bottom));padding:6px!important;border:1px solid #2a2a2e!important;border-radius:20px;background:#1c1c1f!important}
+html:not(#x) body #nvSide #bSet{border-radius:15px!important}
+
+/* C. Catalogue — liste groupée façon réglages iOS */
+#nvCat{background:#050507!important}
+#nvCat .nc-page{background:radial-gradient(ellipse 100% 34% at 50% 0,rgba(120,100,255,.28),transparent 70%),#050507!important}
+#nvCat .cg-head .nc-h1{font-size:34px!important;font-weight:700!important;letter-spacing:-.03em}
+#nvCat .nc-search{background:#16161b!important;border:0!important;border-radius:14px!important;height:44px!important}
+#nvCat .cg-cats{gap:6px!important}
+#nvCat .cg-cat{background:transparent!important;border:0!important;color:#8d8d99!important;padding:8px 12px!important}
+#nvCat .cg-cat.on{background:#26262d!important;color:#fff!important;border-radius:99px}
+#nvCat .cg-fc{width:88%!important;max-width:340px!important;min-height:190px!important;border-radius:28px!important}
+#nvCat .cg-grid{display:flex!important;flex-direction:column;gap:0!important;background:#131318;border-radius:20px;overflow:hidden}
+#nvCat .cg-tile{position:relative;align-items:center!important;min-height:64px!important;padding:11px 40px 11px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;display:grid!important;grid-template-columns:42px 1fr;gap:0 14px!important}
+#nvCat .cg-tile+.cg-tile{border-top:1px solid #22222a!important}
+#nvCat .cg-tile i{grid-row:1/3;width:42px!important;height:42px!important;margin:0!important;border-radius:12px!important}
+#nvCat .cg-tile b{font-size:16px!important;align-self:end}
+#nvCat .cg-tile small{align-self:start;font-size:12.5px!important}
+#nvCat .cg-tile::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid #5a5a66;border-top:2px solid #5a5a66;transform:translateY(-50%) rotate(45deg)}
+#nvCat .cg-tile:active{background:#1c1c24!important}
+#nvCat .nc-sec{margin:24px 8px 8px!important}
+</style>
+
+<style id="nova-212421">
+/* Paramètres : groupes en cartes, icônes en pastilles colorées */
+html:not(#x) body .settings-page{background:#000!important;background-image:radial-gradient(ellipse 90% 26% at 50% 0,rgba(124,92,255,.22),transparent 70%)!important}
+html:not(#x) body .settings-page .s-head{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#2a1f5c,#16162a 70%);border:1px solid #2c2c3a}
+html:not(#x) body .settings-page .s-av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#ff5ca8);color:#fff;font-weight:700;font-size:22px;display:grid;place-items:center}
+html:not(#x) body .settings-page .s-head b{display:block;font-size:18px;color:#fff}
+html:not(#x) body .settings-page .s-head small{display:block;color:#9a9ab0;font-size:13px;margin-top:2px}
+html:not(#x) body .settings-page .s-lab{display:block!important;margin:14px 8px 0;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8a8a98}
+html:not(#x) body .settings-page .s-group{background:#141418;border:1px solid #24242c;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+html:not(#x) body .settings-page .s-group .row{background:transparent!important;border-radius:0!important;min-height:56px;padding:10px 14px!important;position:relative}
+html:not(#x) body .settings-page .s-group .row+.row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:1px solid #24242c}
+html:not(#x) body .settings-page .s-group .row:active{background:#1d1d24!important}
+html:not(#x) body .settings-page .s-group .row-left{gap:14px}
+html:not(#x) body .settings-page .s-group .row-left svg{width:34px!important;height:34px!important;padding:7px;border-radius:10px;color:#fff!important;stroke:#fff!important;background:#555;box-sizing:border-box}
+html:not(#x) body .settings-page .s-group .row .chev{color:#5a5a66!important;font-size:22px}
+html:not(#x) body .settings-page .s-foot{text-align:center;color:#666;font-size:12px;padding:10px 0 0}
+html:not(#x) body .settings-page .row[data-f="customize"] .row-left svg{background:#7c5cff!important}
+html:not(#x) body .settings-page .row[data-f="theme"] .row-left svg{background:#ff8a3d!important}
+html:not(#x) body .settings-page .row[data-f="accessibility"] .row-left svg{background:#2f7bff!important}
+html:not(#x) body .settings-page .row[data-f="memory"] .row-left svg{background:#e85d9b!important}
+html:not(#x) body .settings-page .row[data-f="voice"] .row-left svg{background:#18b6a4!important}
+html:not(#x) body .settings-page .row[data-f="language"] .row-left svg{background:#3aa0ff!important}
+html:not(#x) body .settings-page .row[data-f="notif"] .row-left svg{background:#ff4d4d!important}
+html:not(#x) body .settings-page .row[data-f="privacy"] .row-left svg{background:#2fb860!important}
+html:not(#x) body .settings-page .row[data-f="storage"] .row-left svg{background:#8e8e99!important}
+html:not(#x) body .settings-page .row[data-f="export"] .row-left svg{background:#4f6bff!important}
+html:not(#x) body .settings-page .row[data-f="saver"] .row-left svg{background:#e0a800!important}
+html:not(#x) body .settings-page .row[data-f="connection"] .row-left svg{background:#1cb5d6!important}
+html:not(#x) body .settings-page .row[data-f="help"] .row-left svg{background:#6c7bff!important}
+html:not(#x) body .settings-page .row[data-f="bug"] .row-left svg{background:#e8643a!important}
+html:not(#x) body .settings-page .row[data-f="satisfaction"] .row-left svg{background:#f2559a!important}
+html:not(#x) body .settings-page .row[data-f="about"] .row-left svg{background:#6b7280!important}
+html:not(#x) body.theme-light .settings-page{background:#f2f2f7!important;background-image:none!important}
+html:not(#x) body.theme-light .settings-page .s-group{background:#fff;border-color:#e2e2e8}
+html:not(#x) body.theme-light .settings-page .s-group .row{color:#111}
+html:not(#x) body.theme-light .settings-page .s-group .row+.row::before{border-color:#ececf1}
+html:not(#x) body.theme-light .settings-page .s-group .row:active{background:#efeff4!important}
+html:not(#x) body.theme-light .settings-page .s-head{background:linear-gradient(135deg,#e9e3ff,#fff);border-color:#dcd8f0}
+html:not(#x) body.theme-light .settings-page .s-head b{color:#111}
+</style>
