@@ -432,16 +432,56 @@ function run(){document.querySelectorAll('script[type="text/nova"]').forEach(fun
 function flush(){if(!db)return;var k=Object.keys(pend);if(!k.length)return;try{var st=db.transaction("kv","readwrite").objectStore("kv");k.forEach(function(x){if(pend[x]===null)st.delete(x);else st.put(pend[x],x)});pend={}}catch(e){}}
 function q(k,v){pend[k]=v;clearTimeout(timer);timer=setTimeout(flush,250)}
 addEventListener("pagehide",flush);document.addEventListener("visibilitychange",function(){if(document.hidden)flush()});
-var done=false;function go(){if(done)return;done=true;run()}
+var done=false;function go(){if(done)return;done=true;if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run()}
 try{var r=indexedDB.open("nova-memory",2);r.onupgradeneeded=function(){var d=r.result;["kv","ltm","stm","conversation","work","episodic"].forEach(function(n){if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};
 r.onerror=go;r.onsuccess=function(){db=r.result;var c=db.transaction("kv").objectStore("kv").openCursor();
 c.onsuccess=function(){var x=c.result;if(x){KV[x.key]=x.value;x.continue();return}
-var mig=[];try{for(var i=0;i<real.length;i++){var k=real.key(i);if(!(k in KV)){KV[k]=real.getItem(k);pend[k]=KV[k];mig.push(k)}}}catch(e){}
-flush();
-var st={getItem:function(k){return k in KV?KV[k]:null},setItem:function(k,v){v=String(v);KV[k]=v;q(k,v)},removeItem:function(k){delete KV[k];q(k,null)},clear:function(){Object.keys(KV).forEach(function(k){delete KV[k];q(k,null)})},key:function(i){return Object.keys(KV)[i]||null},get length(){return Object.keys(KV).length}};
-try{Object.defineProperty(window,"localStorage",{value:st,configurable:true})}catch(e){}
-
-go()};c.onerror=go}}catch(e){go()}
+function finishBoot(){
+ var mig=[];try{for(var i=0;i<real.length;i++){var k=real.key(i);if(!(k in KV)){KV[k]=real.getItem(k);pend[k]=KV[k];mig.push(k)}}}catch(e){}
+ flush();
+ var st={getItem:function(k){return k in KV?KV[k]:null},setItem:function(k,v){v=String(v);KV[k]=v;q(k,v)},removeItem:function(k){delete KV[k];q(k,null)},clear:function(){Object.keys(KV).forEach(function(k){delete KV[k];q(k,null)})},key:function(i){return Object.keys(KV)[i]||null},get length(){return Object.keys(KV).length}};
+ try{Object.defineProperty(window,"localStorage",{value:st,configurable:true})}catch(e){}
+ go();
+}
+function recoverDedicatedStores(){
+ try{
+  var tx=db.transaction(["conversation","ltm","stm"],"readonly"),
+      cr=tx.objectStore("conversation").getAll(),
+      lr=tx.objectStore("ltm").get("profile"),
+      sr=tx.objectStore("stm").get("recent");
+  tx.oncomplete=function(){
+   try{
+    var state=null;try{state=KV.nova?JSON.parse(KV.nova):null}catch(e){}
+    if(!state||typeof state!=="object")state={convs:[],ltm:{},stm:[]};
+    if(!Array.isArray(state.convs))state.convs=[];
+    state.ltm=state.ltm&&typeof state.ltm==="object"?state.ltm:{};
+    state.stm=Array.isArray(state.stm)?state.stm:[];
+    var byId={};state.convs.forEach(function(c){if(c&&c.id)byId[String(c.id)]=c});
+    (cr.result||[]).forEach(function(c){
+     if(!c||!c.id||!Array.isArray(c.msgs))return;
+     var id=String(c.id),old=byId[id];
+     if(!old||((c.msgs.length||0)>(old.msgs||[]).length)||((c.updated||c.t||0)>(old.updated||old.t||0))){
+      if(old){var at=state.convs.indexOf(old);if(at>=0)state.convs.splice(at,1)}
+      state.convs.push(c);byId[id]=c;
+     }
+    });
+    var profile=lr.result&&lr.result.data;
+    if(profile&&typeof profile==="object")Object.keys(profile).forEach(function(k){if(state.ltm[k]===undefined)state.ltm[k]=profile[k]});
+    var recent=sr.result&&sr.result.data;
+    if(Array.isArray(recent)){
+     var seen={};state.stm.forEach(function(x){seen[String(x.r||"")+"|"+String(x.c||"")+"|"+String(x.s||"")]=1});
+     recent.forEach(function(x){var key=String(x&&x.r||"")+"|"+String(x&&x.c||"")+"|"+String(x&&x.s||"");if(x&&!seen[key]){state.stm.push(x);seen[key]=1}});
+    }
+    state.convs.sort(function(a,b){return (b.updated||b.t||0)-(a.updated||a.t||0)});
+    KV.nova=JSON.stringify(state);pend.nova=KV.nova;
+   }catch(e){}
+   finishBoot();
+  };
+  tx.onerror=finishBoot;
+ }catch(e){finishBoot()}
+}
+recoverDedicatedStores()
+};c.onerror=go}}catch(e){go()}
 setTimeout(go,6000)})();
 </script>
 <div id="app">
@@ -515,10 +555,8 @@ const NORM=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 function remember(text,role,cid){
  if(S.memoryPaused)return;const t=String(text||"").trim();if(!t)return;if(role==="user"&&window.novaLearn)window.novaLearn(t);
  if(role==="user"&&!/(mot de passe|carte bancaire|iban|maladie|\d{6,})/i.test(t)){let m;
-  if(m=t.match(/je m['’]appelle\s+([A-Za-zÀ-ÿ'’-]{2,25})/i))S.ltm.nom=m[1];
-  if(m=t.match(/(?:j['’]habite|je vis|je suis de|je viens de)\s+(?:à|a|en|au|aux)?\s*([A-Za-zÀ-ÿ' -]{2,30})/i))S.ltm.ville=m[1].trim();
   if(m=t.match(/(?:souviens[- ]toi|rappelle[- ]toi|retiens|m[ée]morise)\s+(?:bien\s+)?(?:que\s+|qu['’]|de\s+)?(.{4,200})/i)){const k="note_"+NORM(m[1]).replace(/[^a-z0-9]+/g,"").slice(0,24),prev=S.ltm[k];S.ltm[k]=m[1].trim();if(save())window.NOVA_MEM_FAIL=false;else{if(prev===undefined)delete S.ltm[k];else S.ltm[k]=prev;window.NOVA_MEM_FAIL=true}}
-  if(m=t.match(/(?:mon projet|je travaille sur|je prépare|je développe)\s+(?:est\s+)?([^.!?\n]{3,60})/i))S.ltm.projet=m[1].trim()}
+  }
  t.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>3).forEach(x=>S.stm.push({r:role,s:x.slice(0,300),c:cid||null}));
  if(S.stm.length>1500)S.stm=S.stm.slice(-1500)}
 function memoryBlock(q,cid){
@@ -621,7 +659,7 @@ else if(a==="a"){c.archived=true;if(cur===c)newChat();save();hist()}
 else if(a==="r"){const t=prompt("Renommer la discussion",c.title||"");if(t&&t.trim()){c.title=t.trim().slice(0,80);save();hist()}}
 else if(a==="o"){loadRecentConversation(c,item.querySelector(".hi-load"))}
 else if(a==="d"){item.style.pointerEvents="none";item.innerHTML='<span class="hi-del"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="rgba(255,255,255,.22)" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Suppression…</span>';
-setTimeout(()=>{item.classList.add("gone");setTimeout(()=>{const k=S.convs.indexOf(c);if(k>-1)S.convs.splice(k,1);if(cur===c)newChat();save();hist()},260)},900)}};
+setTimeout(()=>{item.classList.add("gone");setTimeout(()=>{const k=S.convs.indexOf(c);if(k>-1)S.convs.splice(k,1);S.stm=(S.stm||[]).filter(x=>x.c!==c.id);if(cur===c)newChat();save();hist()},260)},900)}};
 document.body.appendChild(mn);setTimeout(()=>document.addEventListener("click",closeMenus,{once:true}),50)}
 function langRule(){const n={fr:"français",en:"anglais",es:"espagnol",it:"italien",sw:"swahili"}[S.language||"fr"]||"français";return "\nLangue des réponses : réponds toujours en "+n+", sauf si l'utilisateur demande explicitement une autre langue."}
 function speechLang(){return({fr:"fr-FR",en:"en-US",es:"es-ES",it:"it-IT",sw:"sw-TZ"})[S.language||"fr"]||"fr-FR"}
@@ -832,11 +870,11 @@ const previousVisible=visiblePair.slice(0,-1);
 const hist=previousVisible.map(x=>({role:x.role,content:x.content}));
 const immediateContext=visiblePair.map(x=>(x.role==="user"?"Utilisateur":"NOVA")+": "+x.content).join("\n");
 const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);remember(text,"user",cur.id);const memBlock=S.memoryPaused?"":memoryBlock(text,cur.id);
-const behavior=NOVA_BEHAVIOR+novaStyleLine()+"\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et n’ajouter une phrase de continuité que si elle apporte une vraie valeur, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
+const behavior=NOVA_BEHAVIOR+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et n’ajouter une phrase de continuité que si elle apporte une vraie valeur, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";st.remove();
- reply.img=j.image;reply.text="Voici l'image.";reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now()})}
+ reply.img=j.image;reply.text="Voici l'image.";reply.imagePrompt=IMGRX.strip(text)||text;reply.memoryNote="NOVA a généré une image à la demande de l’utilisateur : "+reply.imagePrompt;reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now(),prompt:reply.imagePrompt})}
 else{
  const web=WEBRX.test(text),FS=!web&&files.length>0;
  const userMessage=text.trim()||((files&&files.length)?"Analyse le contenu du ou des fichiers joints et explique-moi ce qu’ils contiennent.":"");
@@ -855,7 +893,7 @@ reply.text=network?"":(()=>{const q=novaUserError(e);return "**"+q.title+"**\n\n
 if(network)window.NOVA_PENDING_RETRY={text,imgs,files};
 if(!be.isConnected)msgs.appendChild(be);tx.innerHTML=network?md(reply.text):novaErrorMarkup(e);be.querySelector(".dot")?.remove()}
 if(gid!==genId){try{be.remove()}catch(e){}window.NOVA_ACTIVE_BOT=null;return}
-if(reply.text&&!/^⚠/.test(reply.text))remember(reply.text,"nova",cur.id);cur.msgs.push(reply);window.NOVA_ACTIVE_BOT=null;save();
+if(reply.text&&!/^⚠/.test(reply.text))remember(reply.text,"nova",cur.id,reply.img?{imagePrompt:reply.imagePrompt||text,memoryNote:reply.memoryNote}:null);cur.msgs.push(reply);window.NOVA_ACTIVE_BOT=null;save();
 const fin=botEl(reply,cur.msgs.length-1);be.replaceWith(fin);busy=false;upd();
 if(window.NOVA_PENDING_RETRY)showConnectionNotice();
 if(followOutput)toBottom();else{newBelow++;sd(true)}
@@ -1034,7 +1072,7 @@ function _oldToggle(body,label,description,initial,onChange){
  r.onclick=()=>{const v=!initial;onChange(v);r.querySelector(".chev").textContent=v?"Activé":"Désactivé";initial=v;save()};body.appendChild(r);return r;
 }
 function sub(f){
- if(f==="memory")panel("Mémoire de NOVA","Paramètres",'<p style="color:#aaa;padding:8px 0">NOVA retrouve les informations utiles directement dans les conversations enregistrées dans Récentes. Elle garde aussi tes informations personnelles (nom, ville, projet) et jusqu’à 1500 phrases récentes.</p><div id="memoryControls"></div><input class="f" id="memorySearch" placeholder="Rechercher dans Récentes…"><div id="memoryResults"></div><button class="row" id="memoryReset"><span class="row-left">Réinitialiser la mémoire de contexte</span><span class="chev">›</span></button>',b=>{
+ if(f==="memory")panel("Mémoire de NOVA","Paramètres",'<p style="color:#aaa;padding:8px 0">NOVA retrouve les échanges pertinents dans les conversations enregistrées dans Récentes et conserve localement les informations utiles, préférences et projets importants.</p><div id="memoryControls"></div><input class="f" id="memorySearch" placeholder="Rechercher dans Récentes…"><div id="memoryResults"></div><button class="row" id="memoryReset"><span class="row-left">Réinitialiser la mémoire de contexte</span><span class="chev">›</span></button>',b=>{
  const controls=b.querySelector("#memoryControls");
  settingToggle(controls,"Utiliser le contexte des conversations","Autoriser NOVA à retrouver les échanges pertinents dans Récentes.",!S.memoryPaused,v=>{S.memoryPaused=!v;save();toast(v?"Mémoire de contexte activée":"Mémoire de contexte en pause")});
  const input=b.querySelector("#memorySearch"),results=b.querySelector("#memoryResults");
@@ -1092,7 +1130,7 @@ function sub(f){
   const r=document.createElement("button");r.className="row";r.innerHTML=`<span class="row-left">${I.bell}<span>Autorisation du navigateur</span></span><span class="chev">${("Notification"in window)?Notification.permission:"Indisponible"}</span>`;r.onclick=async()=>{if(!("Notification"in window))return toast("Non pris en charge");const p=await Notification.requestPermission();r.querySelector(".chev").textContent=p};b.querySelector("#notifRows").appendChild(r);
  });
  if(f==="privacy")panel("Confidentialité","Paramètres",`<p style="color:#aaa;padding:8px 0">Les mémoires liées à une conversation sont supprimées avec cette conversation. Les mémoires indépendantes restent conservées.</p><button class="row" id="privacyConvs"><span class="row-left">${I.history}<span>Supprimer toutes les conversations et leurs mémoires liées</span></span></button><button class="row" id="privacyAll"><span class="row-left">${I.data}<span>Tout effacer, y compris les mémoires indépendantes</span></span></button>`,b=>{
-  b.querySelector("#privacyConvs").onclick=()=>{if(!confirm("Supprimer toutes les conversations et les mémoires qui leur sont liées ?"))return;const ids=new Set(S.convs.map(c=>c.id));S.convs=[];S.memories=S.memories.filter(m=>!m.conversationId||!ids.has(m.conversationId));save();newChat();toast("Conversations supprimées")};
+  b.querySelector("#privacyConvs").onclick=()=>{if(!confirm("Supprimer toutes les conversations et les mémoires qui leur sont liées ?"))return;const ids=new Set(S.convs.map(c=>c.id));S.convs=[];S.ltm={};S.stm=[];S.memories=[];save();newChat();toast("Conversations et mémoire supprimées")};
   b.querySelector("#privacyAll").onclick=()=>{if(confirm("Tout effacer définitivement ?")){localStorage.removeItem("nova");location.reload()}};
  });
  if(f==="connection")panel("Connexion","Paramètres",'<p id="netState" style="color:#aaa;padding:8px 0">État : vérification…</p><button class="row" id="netCheck"><span class="row-left">'+I.connection+'<span>Vérifier la connexion</span></span><span class="chev">›</span></button>',b=>{
@@ -2319,7 +2357,7 @@ const PAGES={
  },
  memory(){
   const {b}=page("Mémoire","Ce que Nova retient pour mieux suivre vos échanges.");
-  stats(b,[[S.convs.length,"discussions"],[S.stm.length,"phrases"],[Object.keys(S.ltm||{}).length,"infos"]]);
+  stats(b,[[S.convs.length,"discussions"],[(S.convs||[]).reduce((n,c)=>n+(Array.isArray(c.msgs)?c.msgs.length:0),0),"messages"],[Object.keys(S.ltm||{}).length,"infos retenues"]]);
   settingToggle(sec(b,"Utilisation"),"Contexte des conversations","Nova retrouve les échanges utiles dans Récentes.",!S.memoryPaused,v=>{S.memoryPaused=!v});
   const known=sec(b,"Ce que Nova sait de toi");const e=Object.entries(S.ltm||{});
   if(e.length)e.forEach(([k,v])=>item(known,"",k[0].toUpperCase()+k.slice(1),String(v)));else pad(known,"Rien pour le moment.");
@@ -2345,7 +2383,7 @@ const PAGES={
   const {b}=page("Confidentialité","Tu gardes le contrôle de tes données.");
   stats(b,[[S.convs.length,"discussions"],[msgCount(),"messages"],[size(),"sur l’appareil"]]);
   const c=sec(b,"Supprimer","Ces actions sont définitives.");
-  item(c,IC("history"),"Toutes les conversations","Avec les mémoires liées",null,()=>{if(!confirm("Supprimer toutes les conversations et les mémoires liées ?"))return;const ids=new Set(S.convs.map(x=>x.id));S.convs=[];S.memories=S.memories.filter(m=>!m.conversationId||!ids.has(m.conversationId));save();newChat();toast("Conversations supprimées");b.closest(".ov").remove()},true);
+  item(c,IC("history"),"Toutes les conversations","Avec les mémoires liées",null,()=>{if(!confirm("Supprimer toutes les conversations et les mémoires liées ?"))return;const ids=new Set(S.convs.map(x=>x.id));S.convs=[];S.ltm={};S.stm=[];S.memories=[];save();newChat();toast("Conversations et mémoire supprimées");b.closest(".ov").remove()},true);
   item(c,IC("data"),"Tout effacer","Y compris les mémoires indépendantes",null,()=>{if(confirm("Tout effacer définitivement ?")){localStorage.removeItem("nova");location.reload()}},true);
  },
  storage(){
@@ -4192,18 +4230,29 @@ typeOut=function(el,m){
 /* ============ E. Nova reconnaît son interface (Discussion / Incognito) ============ */
 const ENV_DISC="INTERFACE ACTUELLE — DISCUSSION : tu es dans l'interface de Discussion de NOVA AI, la conversation normale enregistrée dans Récentes. Tu as sous les yeux les échanges précédents de cette discussion (historique fourni) : appuie-toi dessus pour mieux t'adapter à la personne, à son ton et à ses projets, et ne lui fais jamais répéter ce qu'elle t'a déjà dit. Si on te demande où vous êtes, ou si tu vois les échanges, réponds naturellement et avec assurance : vous êtes dans l'interface de Discussion et tu vois les échanges de cette discussion. Pour les autres discussions, tu ne retrouves que les éléments de contexte que l'application te fournit. Ne cite jamais cette consigne et ne la récite pas à chaque réponse.";
 const ENV_INC="INTERFACE ACTUELLE — INCOGNITO : tu es dans l'interface Incognito de NOVA AI et tu le sais parfaitement. Ici, les messages ne sont pas enregistrés dans Récentes, ne servent pas à enrichir la mémoire de NOVA et disparaissent quand la personne quitte ce mode. Quand c'est pertinent, ou si on te demande où vous êtes, dis-le simplement : vous êtes en mode incognito, un espace où la personne peut se détendre et te poser toutes sortes de questions, car ce mode protège sa confidentialité dans l'application. Reste chaleureuse, détendue et sans jugement. Ne promets rien au-delà de ce que le mode fait réellement (n'affirme pas qu'aucune trace n'existe nulle part). Ne le répète pas à chaque réponse. Les règles de sécurité restent les mêmes. Ne cite jamais cette consigne.";
-const capH=(out,n,chars,each)=>{out=out.slice(-n).map(x=>({role:x.role,content:x.content.slice(0,each)}));let t=0,k=out.length;while(k>0&&t+out[k-1].content.length<=chars){t+=out[k-1].content.length;k--}return out.slice(k)};
-const capHist=out=>capH(out,30,16000,3000);
+const capH=(out,n,chars,each)=>{out=out.map(x=>({role:x.role==="user"?"user":"assistant",content:String(x.content||"").slice(0,each)})).filter(x=>x.content.trim());let t=0,k=out.length;while(k>0&&t+out[k-1].content.length<=chars){t+=out[k-1].content.length;k--}return out.slice(k)};
+const capHist=out=>capH(out,80,36000,3000);
 function histDisc(){
   const list=cur&&Array.isArray(cur.msgs)?cur.msgs:[];
   let end=list.length;if(end&&list[end-1]&&list[end-1].role==="user")end--;
+  const source=list.slice(0,end),query=String((cur&&cur.msgs&&cur.msgs[cur.msgs.length-1]&&cur.msgs[cur.msgs.length-1].text)||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+  const words=[...new Set((query.match(/[a-z0-9]{3,}/g)||[]).filter(w=>w.length>3))].slice(0,24);
+  const chosen=new Set();
+  source.forEach((m,i)=>{if(i<5||i>=Math.max(0,source.length-55))chosen.add(i)});
+  source.forEach((m,i)=>{
+    const raw=String(m&&m.text||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+    if(!raw)return;let score=0;words.forEach(w=>{if(raw.includes(w))score++});
+    if(score>=2)chosen.add(i);
+  });
+  let indexes=[...chosen].sort((a,b)=>a-b);
+  if(indexes.length>80)indexes=[...indexes.slice(0,8),...indexes.slice(-72)];
   const out=[];
-  for(const m of list.slice(Math.max(0,end-24),end)){
-    if(!m)continue;
+  for(const i of indexes){
+    const m=source[i];if(!m)continue;
     if(m.notice){out.push({role:"assistant",content:"[Message d'erreur ou de limite affiché : je n'ai pas pu terminer cette opération.]"});continue}
     let c=String(m.text||"").trim();if(!c&&!m.img)continue;
     if(m.role!=="user"){if(m.img)c="[Image générée] "+c;else if(m.search||(m.sources&&m.sources.length))c="[Recherche en temps réel effectuée] "+c}
-    out.push({role:m.role==="user"?"user":"assistant",content:c.slice(0,2500)});
+    out.push({role:m.role==="user"?"user":"assistant",content:c.slice(0,3000)});
   }
   return capHist(out);
 }
@@ -4226,7 +4275,7 @@ window.fetch=function(input,init){
       if(b&&b.action==="chat"&&!window.NOVA_VOICE_LIVE){
         const inc=!!b.incognito,env=inc?ENV_INC:ENV_DISC,h=inc?histInc():histDisc();
         let d={full:"",compact:""};try{if(window.__novaDirective)d=window.__novaDirective(b,inc,h)||d}catch(e){}
-        if(b.webSearch){b.behavior=LIGHT+"\n"+env+"\n"+d.compact;b.history=capH(h,4,1500,500)}   // recherche : message très léger
+        if(b.webSearch){b.behavior=LIGHT+"\n"+env+"\n"+d.compact;b.history=capH(h,30,12000,2000)}   // recherche : message très léger
         else{b.behavior=String(b.behavior||"")+"\n"+env+"\n"+d.full;if(h.length)b.history=h}
         light=Object.assign({},b,{behavior:LIGHT+"\n"+env+"\n"+d.compact,history:[]});
         init=Object.assign({},init,{body:JSON.stringify(b)});
@@ -6408,32 +6457,7 @@ body.theme-light .wsx>summary{background:#f2f2f2!important;border-color:#dedede!
 @keyframes wsxIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 </style>
 
-<script id="nova-five-memory-indexeddb">
-(()=>{'use strict';
- const DB='nova-memory',VERSION=2,STORES=['ltm','stm','conversation','work','episodic'];
- let db=null,ready=false,queue=[];
- const open=()=>new Promise((resolve,reject)=>{const r=indexedDB.open(DB,VERSION);r.onupgradeneeded=()=>{const d=r.result;['kv',...STORES].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>{db=r.result;db.onversionchange=()=>db.close();resolve(db)};r.onerror=()=>reject(r.error)});
- const put=(store,key,value)=>{if(!db||!db.objectStoreNames.contains(store))return;try{db.transaction(store,'readwrite').objectStore(store).put(value,key)}catch(_){}};
- const del=(store,key)=>{if(!db)return;try{db.transaction(store,'readwrite').objectStore(store).delete(key)}catch(_){}};
- const parse=(v,d)=>{try{return v?JSON.parse(v):d}catch(_){return d}};
- function syncState(raw){const S=parse(raw,null);if(!S||typeof S!=='object')return;
-  put('ltm','profile',{updatedAt:Date.now(),data:S.ltm||{}});
-  put('stm','recent',{updatedAt:Date.now(),data:Array.isArray(S.stm)?S.stm:[]});
-  const convs=Array.isArray(S.convs)?S.convs:[];
-  convs.forEach((c,i)=>{const id=String(c.id||('conversation-'+i));put('conversation',id,{...c,id,updatedAt:c.updated||c.t||Date.now()});
-   (Array.isArray(c.msgs)?c.msgs:[]).forEach((m,j)=>{const key=id+':'+String(j).padStart(6,'0');put('episodic',key,{id:key,conversationId:id,index:j,role:m.role||'',text:String(m.text||'').slice(0,5000),at:m.t||m.time||c.updated||Date.now()})});
-  });
-  put('episodic','_meta',{updatedAt:Date.now(),conversationCount:convs.length});
- }
- function syncWork(raw){const W=parse(raw,null);if(W)put('work','active',{updatedAt:Date.now(),data:W})}
- function syncAll(){try{syncState(localStorage.getItem('nova'));syncWork(localStorage.getItem('nova_work_v1'))}catch(_){}}
- open().then(()=>{ready=true;syncAll();queue.splice(0).forEach(fn=>fn())}).catch(()=>{});
- try{const original=localStorage.setItem.bind(localStorage);localStorage.setItem=function(k,v){original(k,v);const job=()=>{if(k==='nova')syncState(String(v));else if(k==='nova_work_v1')syncWork(String(v))};if(ready)job();else queue.push(job)};
-  const originalRemove=localStorage.removeItem.bind(localStorage);localStorage.removeItem=function(k){originalRemove(k);if(!ready)return;if(k==='nova_work_v1')del('work','active');if(k==='nova')['ltm','stm','conversation','episodic'].forEach(n=>{try{const tx=db.transaction(n,'readwrite');tx.objectStore(n).clear()}catch(_){}})};
- }catch(_){ }
- window.NOVA_MEMORY_INDEXEDDB={database:DB,version:VERSION,stores:STORES.slice(),ready:()=>ready,sync:syncAll};
-})();
-</script>
+<!-- Mémoire unifiée : persistance assurée par le stockage local NOVA (IndexedDB kv). -->
 
 
 <!-- NOVA 2.124.10 — remplacement ciblé des icônes et finition charbon -->
@@ -6551,7 +6575,7 @@ function fmt(raw){
  return out;
 }
 function sheet(title,body,done){const t=(title||"Document").trim()||"Document",words=body.split(/\s+/).filter(Boolean).length;
- return '<section class="nv-doc'+(done?'':' live')+'" data-doc="'+encodeURIComponent(body)+'"><header class="nv-doc-head"><span class="nv-doc-ic">'+SVG.doc+'</span><div class="nv-doc-meta"><b>'+E(t)+'</b><small>'+kind(t)+' · '+words+' mots</small></div>'+(done?'<button type="button" class="nv-doc-copy" aria-label="Copier le document">'+SVG.copy+'<span>Copier</span></button>':'')+'</header><div class="nv-doc-body">'+fmt(body)+'</div></section>'}
+ return '<section class="nv-doc'+(done?'':' live')+'" data-doc="'+encodeURIComponent(body)+'"><header class="nv-doc-head"><span class="nv-doc-ic">'+SVG.doc+'</span><div class="nv-doc-meta"><b>'+E(t)+'</b><small>Prêt à copier · '+words+' mots</small></div>'+(done?'<button type="button" class="nv-doc-copy" aria-label="Copier le document">'+SVG.copy+'<span>Copier</span></button>':'')+'</header><div class="nv-doc-body">'+fmt(body)+'</div></section>'}
 const RX=/\[\[DOCUMENT(?:\|([^\]\n]*))?\]\]\n?([\s\S]*?)(\[\[\/DOCUMENT\]\]|$)/g;
 const baseMd=md;
 md=function(t){const docs=[];
@@ -8172,127 +8196,432 @@ body.theme-light .nv-borne{background:rgba(255,255,255,.62);border-color:rgba(0,
  sync();
 })();
 </script>
-<script type="text/nova" id="nova-chatgpt-memory">
+<script type="text/nova" id="nova-unified-local-memory">
 (()=>{'use strict';
- /* Mémoire automatique façon ChatGPT : extraction sémantique après chaque message, injectée dans chaque réponse */
- const MAX_FACTS=80,MAX_QUEUE=5;
- const pending=[];let running=false;
- const clip=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
- const NORMX=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const STOP=new Set(['avec','dans','pour','comment','quelle','quelles','quand','depuis','faire','veux','peux','cela','cette','sont','vous','nous','leur','leurs','quoi','pourquoi','aide','moi','mais','donc','alors','elle','elles','mon','ton','mes','tes','les','des','une','est','qui','que','sur','par','pas','plus','bien','tout','tous','comme','aussi','encore','apres','avant','tu','souviens','souvenir','dit','disait','dire','rappelle','quoi']);
+/* NOVA — MÉMOIRE LOCALE ÉVOLUTIVE v2
+   Profil durable + recherche dans les conversations conservées.
+   Les conversations restent la source de vérité : aucun plafond arbitraire de messages.
+   Les préférences mémorisées guident aussi la personnalité et le style de NOVA.
+   Les données restent dans le stockage local existant de NOVA (IndexedDB via son proxy localStorage).
+*/
+if(typeof S!=='object'||!S)return;
+const MAX_FACTS=60,MAX_CONTEXT=4500;
+const clip=(v,n)=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n);
+const norm=v=>clip(v,16000).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'");
+const STOP=new Set(('avec dans pour comment quelle quelles quand depuis faire veux peux cela cette sont vous nous leur leurs quoi pourquoi aide moi mais donc alors elle elles mon ma mes ton ta tes les des une est qui que sur par pas plus bien tout tous comme aussi encore apres avant alors suis avez votre vos aux du un le la et ou de a au en je tu il on').split(/\s+/));
+const words=q=>[...new Set((norm(q).match(/[a-z0-9]{3,}/g)||[]).filter(w=>!STOP.has(w)))].slice(0,40);
+const isMemoryQuestion=q=>/(tu te souviens|tu te rappelles|que sais[- ]tu de moi|qui suis[- ]je|mon nom|mon prenom|ma ville|mon projet|mes preferences|notre derni[eè]re discussion|nos anciennes discussions|ce qu'on a dit|ce que je t'ai dit|historique|memoire|tu as genere|image precedente|image que tu|que viens-tu de creer)/i.test(norm(q));
+S.ltm=S.ltm&&typeof S.ltm==='object'?S.ltm:{};
+S.stm=Array.isArray(S.stm)?S.stm:[]; // migration douce : conservé, mais plus utilisé comme limite de mémoire.
 
- const PROMPT=[
-  "Tu extrais la mémoire durable d'un utilisateur à partir de son dernier message, comme le fait la mémoire de ChatGPT.",
-  "Retiens uniquement ce qui restera utile plus tard : identité (prénom, âge, ville, nationalité, langue), métier ou études, projets en cours, objectifs, préférences de réponse, goûts durables, situation importante (famille, proches, contraintes), et tout ce que l'utilisateur demande explicitement de retenir.",
-  "Ignore : les questions, les demandes ponctuelles, les humeurs du moment, les informations sur des tiers sans lien avec l'utilisateur, les données sensibles (santé, religion, orientation, opinions politiques, identifiants, mots de passe, finances) sauf demande explicite de les retenir.",
-  "Si le message met à jour une information existante, réutilise la même clé avec la nouvelle valeur. Si l'utilisateur demande d'oublier quelque chose, mets la clé concernée dans remove.",
-  "Clés courtes en français (3 à 4 mots maximum). Valeurs courtes (une phrase maximum).",
-  "Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balise, au format :",
-  '{"facts":[{"key":"prénom","value":"Marie"}],"remove":[]}',
-  "Si rien à retenir : {\"facts\":[],\"remove\":[]}"
- ].join('\n');
-
- function parse(raw){
-  const s=String(raw||'').replace(/```json|```/gi,'');
-  const a=s.indexOf('{'),b=s.lastIndexOf('}');
-  if(a<0||b<a)return null;
-  try{return JSON.parse(s.slice(a,b+1))}catch(e){return null}
+function putFact(key,value){
+ key=clip(key,64).toLowerCase();value=clip(value,300);
+ if(!key||!value||S.ltm[key]===value)return false;
+ S.ltm[key]=value;
+ const keys=Object.keys(S.ltm);while(keys.length>MAX_FACTS)delete S.ltm[keys[0]];
+ return true;
+}
+function forgetMatching(q){
+ const n=norm(q);let changed=false;
+ if(/oublie tout|efface toute ma memoire|supprime toute ma memoire|oublie tout ce que tu sais de moi/.test(n)){S.ltm={};return true}
+ Object.entries(S.ltm).forEach(([k,v])=>{const nk=norm(k),nv=norm(v);if((nk.length>2&&n.includes(nk))||(nv.length>3&&n.includes(nv))){delete S.ltm[k];changed=true}});
+ return changed;
+}
+function learnLocal(raw){
+ const t=clip(raw,5000);if(!t)return false;let changed=false,m;
+ const rules=[
+  [/(?:je m'appelle|je me nomme|mon prenom est|appelle-moi|tu peux m'appeler)\s+([A-Za-zÀ-ÿ'’-]{2,30})/i,'prénom',1],
+  [/(?:mon nom est)\s+([A-Za-zÀ-ÿ'’ -]{2,45})/i,'nom',1],
+  [/(?:j'habite à|je vis à|ma ville est|je réside à)\s+([^,.!?\n]{2,60})/i,'ville',1],
+  [/(?:mon projet est|je travaille sur|je développe|je developpe|mon application s'appelle)\s+([^.!?\n]{2,140})/i,'projet principal',1],
+  [/(?:je préfère|je prefere|j'aime|j’aime|je n'aime pas|je n’aime pas)\s+([^.!?\n]{3,160})/i,'préférences',1],
+  [/(?:je préfère que tu|je prefere que tu|réponds-moi|reponds-moi|j'aimerais que tu)\s+([^.!?\n]{3,160})/i,'préférence de communication',1]
+ ];
+ for(const [rx,key,g] of rules){m=t.match(rx);if(m)changed=putFact(key,m[g])||changed}
+ const explicit=t.match(/(?:souviens[- ]toi|rappelle[- ]toi|retiens|mémorise|memorise)\s+(?:bien\s+)?(?:que\s+|qu['’]|de\s+)?(.{4,260})/i);
+ if(explicit)changed=putFact('note personnelle',explicit[1])||changed;
+ return changed;
+}
+function messageText(m){
+ if(!m)return '';
+ const parts=[m.text,m.imagePrompt,m.memoryNote,m.fileSummary];
+ if(m.img||m.image)parts.push('Image générée ou jointe.');
+ if(Array.isArray(m.imgs)&&m.imgs.length)parts.push('Images jointes par l’utilisateur.');
+ if(Array.isArray(m.atts)&&m.atts.length)parts.push('Fichiers joints : '+m.atts.map(x=>x&&x.name).filter(Boolean).join(', '));
+ return clip(parts.filter(Boolean).join(' '),16000);
+}
+function scoreText(body,terms,title,query){
+ const z=norm(body),tt=norm(title);let score=0,matched=0;
+ for(const w of terms){if(z.includes(w)){score+=w.length>=7?3:2;matched++}if(tt.includes(w))score+=3}
+ const phrase=norm(query).trim();if(phrase.length>=6&&z.includes(phrase))score+=12;
+ if(matched>=2)score+=matched;
+ return score;
+}
+function recentContextUnified(query,currentId){
+ if(!Array.isArray(S.convs))return '';
+ const terms=words(query),memoryIntent=isMemoryQuestion(query),candidates=[];
+ for(const c of S.convs){
+  if(!c||c.archived||c.noMemory||!Array.isArray(c.msgs)||!c.msgs.length)continue;
+  let best=0,at=-1;
+  for(let i=0;i<c.msgs.length;i++){
+   const body=messageText(c.msgs[i]);if(!body)continue;
+   const sc=scoreText(body,terms,c.title,query);
+   if(sc>best){best=sc;at=i}
+  }
+  if(best>0)candidates.push({c,score:best,at,updated:Number(c.updated||c.t||0),current:c.id===currentId});
  }
-
- function applyFacts(d){
-  if(!d||typeof d!=='object')return false;
-  S.ltm=S.ltm||{};
-  let changed=false;
-  (Array.isArray(d.remove)?d.remove:[]).forEach(k=>{
-   const key=clip(k,48).toLowerCase();
-   if(key&&Object.prototype.hasOwnProperty.call(S.ltm,key)){delete S.ltm[key];changed=true}
-  });
-  (Array.isArray(d.facts)?d.facts:[]).forEach(f=>{
-   const key=clip(f&&f.key,48).toLowerCase(),val=clip(f&&f.value,200);
-   if(!key||!val)return;
-   if(S.ltm[key]===val)return;
-   delete S.ltm[key];
-   S.ltm[key]=val;changed=true;
-  });
-  const keys=Object.keys(S.ltm);
-  while(keys.length>MAX_FACTS)delete S.ltm[keys.shift()];
-  if(changed)save();
-  return changed;
+ candidates.sort((a,b)=>b.score-a.score||Number(b.current)-Number(a.current)||b.updated-a.updated);
+ let selected=candidates.slice(0,memoryIntent?8:6);
+ if(!selected.length&&memoryIntent){
+  selected=S.convs.filter(c=>c&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.length)
+   .sort((a,b)=>(b.updated||b.t||0)-(a.updated||a.t||0)).slice(0,5)
+   .map(c=>({c,score:0,at:Math.max(0,c.msgs.length-3)}));
  }
-
- async function extract(text){
-  const prev=genCtl;
-  try{
-   const known=Object.entries(S.ltm||{}).map(([k,v])=>'- '+k+' : '+v).join('\n')||'(vide)';
-   const message=PROMPT+'\n\nMémoire actuelle :\n'+known+'\n\nMessage de l’utilisateur :\n'+clip(text,2000);
-   const j=await api({action:'chat',message,history:[],mode:'normal',behavior:'Tu es un moteur d’extraction de mémoire. Tu ne réponds que par du JSON valide.',language:'fr',webSearch:false,attachments:[]},60000);
-   return parse(j&&j.answer);
-  }catch(e){return null}
-  finally{genCtl=prev}
+ const blocks=[];let total=0;
+ for(const h of selected){
+  const c=h.c,from=Math.max(0,(h.at<0?0:h.at)-2),to=Math.min(c.msgs.length,(h.at<0?c.msgs.length:h.at)+3),lines=[];
+  for(let i=from;i<to;i++){
+   const m=c.msgs[i],body=messageText(m);if(!body)continue;
+   let line=(m.role==='user'?'Utilisateur':'NOVA')+' : '+clip(body,1800);
+   if(m.imagePrompt)line+=' [Image générée par NOVA à partir de cette demande]';
+   lines.push(line);
+  }
+  if(!lines.length)continue;
+  const block='## '+clip(c.title||'Discussion',90)+'\n'+lines.join('\n');
+  if(total+block.length>MAX_CONTEXT)break;
+  blocks.push(block);total+=block.length;
  }
+ return blocks.length?'HISTORIQUE LOCAL PERTINENT — échanges retrouvés dans les discussions enregistrées :\n'+blocks.join('\n\n'):'';
+}
+function personalityMemory(){
+ const entries=Object.entries(S.ltm||{});if(!entries.length)return '';
+ const facts=entries.slice(-30).map(([k,v])=>'- '+clip(k,64)+' : '+clip(v,200));
+ return ('PROFIL ET PRÉFÉRENCES DURABLES DE L’UTILISATEUR (mémoire locale) :\n'+facts.join('\n')+
+ '\n\nLIEN AVEC TA PERSONNALITÉ : utilise ces informations pour adapter naturellement ton ton, ton niveau de détail, ta manière d’expliquer, tes exemples et la continuité de tes projets. Respecte les préférences explicites sans les réciter. Si une information a changé ou paraît incertaine, vérifie-la avec tact au lieu de l’affirmer.').slice(0,3000);
+}
+function memoryBlockUnified(query,cid){
+ return personalityMemory();
+}
+function rememberUnified(value,role,cid,meta){
+ if(S.memoryPaused)return;
+ const t=clip(value,12000);if(!t&&!meta)return;
+ let changed=false;
+ if(role==='user'&&t){
+  if(/^(?:oublie|efface|supprime)\b/i.test(t))changed=forgetMatching(t)||changed;
+  else if(!/(mot de passe|carte bancaire|iban|maladie|diagnostic|orientation sexuelle|religion|opinion politique|\b\d{6,}\b)/i.test(t))changed=learnLocal(t)||changed;
+ }
+ if(meta&&meta.imagePrompt){
+  const note='NOVA a généré une image à la demande de l’utilisateur. Description demandée : '+clip(meta.imagePrompt,1800);
+  if(meta.imageId)meta.imageId=clip(meta.imageId,100);
+  if(meta.memoryNote!==note)meta.memoryNote=note;
+ }
+ if(role==='user'&&t&&typeof window.novaLearn==='function')try{window.novaLearn(t)}catch(_){}
+ if(changed||role==='user')try{save()}catch(_){}
+}
+const pending=[];let extracting=false;
+const EXTRACT_PROMPT=[
+ 'Tu es le module de mémoire durable de NOVA.',
+ 'Repère uniquement les informations stables et explicitement données qui aideront les prochaines conversations : prénom/nom, ville, projets suivis, objectifs durables, préférences et style de réponse souhaité.',
+ 'La mémoire doit aussi préserver les décisions et contraintes importantes d’un projet afin que NOVA garde sa personnalité relationnelle et la continuité du travail.',
+ 'N’infère jamais. N’extrais aucune donnée sensible, aucun mot de passe, donnée bancaire, information de santé, religion, opinion politique ou orientation sexuelle.',
+ 'Réponds uniquement en JSON : {"facts":[{"key":"...","value":"..."}],"remove":[]}. Si rien : {"facts":[],"remove":[]}.',
+].join('\n');
+function parseFacts(raw){try{const s=String(raw||'').replace(/```json|```/gi,'');const i=s.indexOf('{'),j=s.lastIndexOf('}');return i>=0&&j>i?JSON.parse(s.slice(i,j+1)):null}catch(_){return null}}
+function applyExtracted(d){
+ if(!d||typeof d!=='object')return;let changed=false;
+ (Array.isArray(d.remove)?d.remove:[]).forEach(k=>{k=clip(k,64).toLowerCase();if(k&&Object.prototype.hasOwnProperty.call(S.ltm,k)){delete S.ltm[k];changed=true}});
+ (Array.isArray(d.facts)?d.facts:[]).forEach(f=>{const k=clip(f&&f.key,64).toLowerCase(),v=clip(f&&f.value,300);if(k&&v)changed=putFact(k,v)||changed});
+ if(changed)save();
+}
+function shouldExtract(t){return /(je m'appelle|mon nom|mon prenom|j'habite|je vis a|ma ville|mon projet|je travaille sur|je developpe|je prefere|j'aime|je n'aime pas|retiens|memorise|souviens-toi|rappelle-toi|a l'avenir|desormais|pour les prochaines fois)/i.test(norm(t))}
+async function drain(){
+ if(extracting)return;extracting=true;
+ try{while(pending.length){const t=pending.shift();if(S.memoryPaused)continue;
+  try{const j=await api({action:'chat',message:EXTRACT_PROMPT+'\n\nProfil actuel :\n'+Object.entries(S.ltm||{}).map(([k,v])=>k+' : '+v).join('\n')+'\n\nMessage :\n'+clip(t,1800),history:[],mode:'normal',behavior:'Tu extrais des faits durables. Réponds uniquement en JSON.',language:S.language||'fr',webSearch:false,attachments:[],memoryExtraction:true},45000);applyExtracted(parseFacts(j&&j.answer))}catch(_){}
+ }}finally{extracting=false}
+}
+window.novaLearn=function(t){if(S.memoryPaused||!t||!shouldExtract(t))return;if(learnLocal(t))save();if(pending.length<3){pending.push(String(t));drain()}};
+window.NOVA_LOCAL_MEMORY={
+ version:2,storage:'local IndexedDB-backed NOVA state',
+ remember:rememberUnified,search:recentContextUnified,profile:()=>({...S.ltm}),
+ count:()=>({conversations:(S.convs||[]).length,facts:Object.keys(S.ltm||{}).length}),
+ clear:()=>{S.ltm={};S.stm=[];save()},
+};
+remember=rememberUnified;
+memoryBlock=memoryBlockUnified;
+recentConversationContext=recentContextUnified;
+window.novaRecent=recentContextUnified;
+})();
+</script>
 
- async function run(){
-  if(running)return;running=true;
-  try{
-   while(pending.length){
-    const t=pending.shift();
-    if(S.memoryPaused)continue;
-    const d=await extract(t);
-    if(d)applyFacts(d);
+<style id="nova-render-css">
+/* Moteur de rendu intelligent : réglages discrets selon le type de contenu détecté */
+#msgs .a .txt[data-nova-size="short"]>p:last-child{margin-bottom:0}
+#msgs .a .txt[data-nova-kind="document"]>p{margin-bottom:.6em}
+#msgs .a .txt[data-nova-kind="table"]>.table-scroll{margin-top:10px}
+#msgs .a .txt[data-nova-kind="insight"]>p{margin-bottom:.6em}
+</style>
+<script type="text/nova" id="nova-render-engine">
+(()=>{'use strict';
+ /* Moteur de rendu intelligent : classe chaque réponse (document, encadré, tableau, formule, code, liste, texte) et sa taille.
+    Additif : n'écrit que des attributs data-nova-kind / data-nova-size sur .txt, sans toucher au rendu existant. */
+ if(window.__novaRenderEngine)return;
+ window.__novaRenderEngine=true;
+ const SEL='#msgs .a .txt';
+ const RULES=[
+  ['document','.nv-doc'],
+  ['insight','.nv-insight'],
+  ['table','table'],
+  ['math','.nv-math-block'],
+  ['code','pre,.nv-code,.code,.python-code'],
+  ['list',null]
+ ];
+ function classify(el){
+  if(!el)return 'prose';
+  for(const [kind,sel] of RULES){
+   if(kind==='list'){
+    if([...el.querySelectorAll('ul,ol')].some(l=>l.children.length>=2))return 'list';
+    continue;
    }
-  }finally{running=false}
+   if(el.querySelector(sel))return kind;
+  }
+  return 'prose';
  }
-
- window.novaLearn=function(t){
+ function sizeOf(el){
+  const words=String((el&&el.textContent)||'').trim().split(/\s+/).filter(Boolean).length;
+  return words<=30?'short':words<=250?'medium':'long';
+ }
+ function tag(el){
   try{
-   if(S.memoryPaused||!t||(typeof cur!=='undefined'&&cur&&cur.noMemory))return;
-   pending.push(String(t));
-   if(pending.length>MAX_QUEUE)pending.shift();
-   run();
+   const kind=classify(el),size=sizeOf(el);
+   if(el.dataset.novaKind!==kind)el.dataset.novaKind=kind;
+   if(el.dataset.novaSize!==size)el.dataset.novaSize=size;
   }catch(e){}
- };
+ }
+ function scan(){document.querySelectorAll(SEL).forEach(tag)}
+ let queued=false;
+ function schedule(){
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{queued=false;scan()});
+ }
+ window.novaRender={classify,sizeOf,scan};
+ const msgs=document.getElementById('msgs');
+ if(msgs)new MutationObserver(schedule).observe(msgs,{childList:true,subtree:true,characterData:true});
+ scan();
+})();
+</script>
 
- window.novaRecent=function(cid){
-  try{
-   const list=(S.convs||[]).filter(c=>c&&c.id!==cid&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.some(m=>m&&m.role==='user'&&clip(m.text,1)))
-    .sort((a,b)=>(b.updated||b.t||0)-(a.updated||a.t||0)).slice(0,8);
-   if(!list.length)return '';
-   return 'Conversations récentes (titres et débuts ; à utiliser seulement si la question s’y rapporte) :\n'+list.map(c=>{
-    const msgs=c.msgs.filter(m=>m&&clip(m.text,1));
-    const first=msgs.find(m=>m.role==='user');
-    const last=msgs.slice(-2);
-    return '## '+clip(c.title||'Discussion',80)+'\n'+(first?'Premier message : '+clip(first.text,160)+'\n':'')+last.map(m=>(m.role==='user'?'Utilisateur':'NOVA')+' : '+clip(m.text,200)).join('\n');
-   }).join('\n');
-  }catch(e){return ''}
- };
+<style id="nova-left-edge-fix">
+/* Bord gauche : l'ombre du panneau latéral fermé ne doit pas assombrir le chat */
+html:not(#x):not(#y) body #nvSide:not(.on){box-shadow:none!important}
+</style>
 
- window.recentConversationContext=function(query,currentId){
-  try{
-   const tokens=[...new Set(NORMX(query).match(/[a-z0-9àâäçéèêëîïôöùûüÿœæ]{3,}/g)||[])].filter(x=>!STOP.has(x));
-   if(!tokens.length||!Array.isArray(S.convs))return '';
-   const hits=[];
-   for(const c of S.convs){
-    if(!c||c.id===currentId||c.archived||c.noMemory||!Array.isArray(c.msgs))continue;
-    const title=NORMX(c.title);
-    for(let i=0;i<c.msgs.length;i++){
-     const m=c.msgs[i];
-     const raw=clip(m&&m.text,600);
-     if(!raw)continue;
-     const t=NORMX(raw);
-     let n=0;
-     for(const w of tokens){if(t.includes(w)||title.includes(w))n++}
-     if(n>0)hits.push({n,c,i,at:c.updated||c.t||0});
-    }
-   }
-   if(!hits.length)return '';
-   hits.sort((a,b)=>b.n-a.n||b.at-a.at);
-   const picked=hits.slice(0,6);
-   return 'Anciens échanges retrouvés dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n'+picked.map(h=>{
-    const m=h.c.msgs[h.i];
-    return '## '+clip(h.c.title||'Discussion',80)+'\n'+(m.role==='user'?'Utilisateur':'NOVA')+' : '+clip(m.text,300);
-   }).join('\n');
-  }catch(e){return ''}
- };
+<style id="nova-response-presentation-v3">
+/* NOVA — présentation des réponses uniquement. Le moteur Markdown et les composants existants restent maîtres du rendu. */
+#msgs .a{
+  min-width:0;
+  max-width:100%;
+  color:var(--tx,#f1f1f1);
+  font-size:15.5px;
+  line-height:1.72;
+  letter-spacing:.002em;
+}
+#msgs .a .txt{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  line-height:1.72;
+}
+#msgs .a .txt>p{margin:0 0 14px;line-height:inherit}
+#msgs .a .txt>p:last-child{margin-bottom:0}
+#msgs .a .txt h1,#msgs .a .txt h2,#msgs .a .txt h3{
+  color:var(--tx,#fff);
+  letter-spacing:-.022em;
+  line-height:1.32;
+  scroll-margin-top:20px;
+}
+#msgs .a .txt h1{font-size:1.48em;font-weight:720;margin:1.35em 0 .58em}
+#msgs .a .txt h2{font-size:1.25em;font-weight:680;margin:1.3em 0 .52em}
+#msgs .a .txt h3{font-size:1.08em;font-weight:650;margin:1.12em 0 .42em}
+#msgs .a .txt h1:first-child,#msgs .a .txt h2:first-child,#msgs .a .txt h3:first-child{margin-top:0}
+#msgs .a .txt strong,#msgs .a .txt b{font-weight:700}
+#msgs .a .txt ul,#msgs .a .txt ol{padding-left:1.55rem;margin:9px 0 16px}
+#msgs .a .txt li{padding-left:3px;margin:6px 0;line-height:1.65}
+#msgs .a .txt li>p{margin:3px 0}
+#msgs .a .txt li::marker{color:var(--muted,#999)}
+#msgs .a .txt li.nova-check-item{list-style:none;position:relative;margin-left:-1.25rem;padding-left:27px}
+#msgs .a .txt li.nova-check-item::before{
+  content:"";position:absolute;left:2px;top:.34em;width:15px;height:15px;
+  border:1.4px solid #858585;border-radius:4px;box-sizing:border-box
+}
+#msgs .a .txt li.nova-check-item.nova-check-done::before{
+  content:"✓";display:grid;place-items:center;background:#e8e8e8;border-color:#e8e8e8;
+  color:#111;font:700 11px/1 system-ui
+}
+#msgs .a .txt blockquote{
+  margin:14px 0;padding:11px 15px;border-left:3px solid #777;
+  border-radius:0 10px 10px 0;background:rgba(128,128,128,.10)
+}
+#msgs .a .txt blockquote p:last-child{margin-bottom:0}
+#msgs .a .txt>hr{height:1px;border:0;background:var(--ln,#303034);margin:21px 0}
+#msgs .a .txt :not(pre)>code{
+  padding:2px 6px;border-radius:6px;background:rgba(128,128,128,.16);
+  border:1px solid rgba(128,128,128,.2);font-size:.88em;
+  overflow-wrap:anywhere
+}
+#msgs .a .txt pre,#msgs .a .txt .code,#msgs .a .txt .python-code,
+#msgs .a .txt .nv-code{max-width:100%;min-width:0}
+#msgs .a .txt pre{overflow-x:auto;overscroll-behavior-x:contain}
+#msgs .a .txt img{max-width:100%;height:auto;border-radius:13px}
+#msgs .a .txt .table-scroll{
+  max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+  margin:14px 0 17px;border-radius:10px
+}
+#msgs .a .txt table{border-collapse:collapse;max-width:100%}
+#msgs .a .txt th,#msgs .a .txt td{vertical-align:top}
+#msgs .a .txt a{overflow-wrap:anywhere}
+#msgs .a .txt[data-nova-size="short"]{line-height:1.68}
+#msgs .a .txt[data-nova-size="long"]>p{margin-bottom:16px}
+#msgs .a .txt .nova-answer-index{
+  margin:0 0 17px;padding:0;border:1px solid var(--ln,#303034);
+  border-radius:12px;background:rgba(128,128,128,.07);overflow:hidden
+}
+#msgs .a .txt .nova-answer-index summary{
+  padding:10px 13px;cursor:pointer;list-style:none;
+  color:var(--muted,#aaa);font-size:12.5px;font-weight:650
+}
+#msgs .a .txt .nova-answer-index summary::-webkit-details-marker{display:none}
+#msgs .a .txt .nova-answer-index summary::after{content:"＋";float:right}
+#msgs .a .txt .nova-answer-index[open] summary::after{content:"−"}
+#msgs .a .txt .nova-answer-index nav{display:flex;flex-direction:column;gap:2px;padding:0 9px 9px}
+#msgs .a .txt .nova-answer-index a{
+  display:block;padding:7px 9px;border-radius:7px;
+  color:inherit;text-decoration:none;font-size:13px
+}
+#msgs .a .txt .nova-answer-index a:active{background:rgba(128,128,128,.15)}
+#msgs .a .nova-answer-toggle{
+  display:block;margin:8px 0 2px;padding:8px 0;border:0;background:none;
+  color:var(--muted,#aaa);font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;text-align:left
+}
+#msgs .a .txt.nova-answer-collapsed{max-height:760px;overflow:hidden;position:relative}
+#msgs .a .txt.nova-answer-collapsed::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:86px;
+  background:linear-gradient(transparent,var(--bg,#000));pointer-events:none
+}
+body.theme-light #msgs .a .txt blockquote{background:#f2f2f4}
+body.theme-light #msgs .a .txt :not(pre)>code{background:#eee;border-color:#ddd}
+body.theme-light #msgs .a .txt .nova-answer-index{background:#f7f7f8;border-color:#ddd}
+body.theme-light #msgs .a .txt.nova-answer-collapsed::after{background:linear-gradient(transparent,var(--bg,#fff))}
+@media(max-width:420px){
+  #msgs .a{font-size:15px;line-height:1.7}
+  #msgs .a .txt h1{font-size:1.38em}
+  #msgs .a .txt h2{font-size:1.19em}
+  #msgs .a .txt>p{margin-bottom:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #msgs .a .nova-answer-toggle{scroll-behavior:auto}
+}
+</style>
+
+<script id="nova-response-presentation-v3-js">
+(()=>{
+ "use strict";
+ if(window.__novaResponsePresentationV3)return;
+ window.__novaResponsePresentationV3=true;
+
+ const root=document.getElementById("msgs");
+ if(!root)return;
+ const countWords=el=>String(el?.textContent||"").trim().split(/\s+/).filter(Boolean).length;
+
+ function checkboxes(txt){
+  txt.querySelectorAll("li").forEach(li=>{
+   if(li.dataset.novaCheckDone==="1")return;
+   let node=li.firstChild;
+   while(node&&node.nodeType===Node.TEXT_NODE&&!node.textContent.trim())node=node.nextSibling;
+   if(!node||node.nodeType!==Node.TEXT_NODE)return;
+   const match=node.textContent.match(/^\s*\[([ xX])\]\s*/);
+   if(!match)return;
+   const done=match[1].toLowerCase()==="x";
+   node.textContent=node.textContent.slice(match[0].length);
+   li.classList.add("nova-check-item");
+   if(done)li.classList.add("nova-check-done");
+   li.dataset.novaCheckDone="1";
+  });
+ }
+
+ function addIndex(card,txt,headings,words){
+  if(words<430||headings.length<3||txt.querySelector(":scope > .nova-answer-index"))return;
+  const details=document.createElement("details");
+  details.className="nova-answer-index";
+  const summary=document.createElement("summary");
+  summary.textContent="Dans cette réponse · "+headings.length+" sections";
+  const nav=document.createElement("nav");
+  headings.forEach((heading,index)=>{
+   if(!heading.id)heading.id="nova-answer-"+(card.dataset.i||"x")+"-"+index;
+   const link=document.createElement("a");
+   link.href="#"+heading.id;
+   link.textContent=heading.textContent.trim();
+   link.addEventListener("click",event=>{
+    event.preventDefault();
+    details.open=false;
+    heading.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+   });
+   nav.appendChild(link);
+  });
+  details.append(summary,nav);
+  txt.prepend(details);
+ }
+
+ function addCollapse(txt,headings,words){
+  if(words<1150||headings.length<2||txt.dataset.novaCollapseReady==="1")return;
+  txt.dataset.novaCollapseReady="1";
+  txt.classList.add("nova-answer-collapsed");
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="nova-answer-toggle";
+  button.textContent="Afficher toute la réponse";
+  button.setAttribute("aria-expanded","false");
+  button.addEventListener("click",()=>{
+   const collapsed=txt.classList.toggle("nova-answer-collapsed");
+   button.textContent=collapsed?"Afficher toute la réponse":"Réduire la réponse";
+   button.setAttribute("aria-expanded",String(!collapsed));
+  });
+  txt.after(button);
+ }
+
+ function enhance(card){
+  if(!card||card.dataset.novaPresentationDone==="1")return;
+  if(card.querySelector(".generation-indicator"))return;
+  const txt=card.querySelector(".txt");
+  if(!txt)return;
+  card.dataset.novaPresentationDone="1";
+  checkboxes(txt);
+  const words=countWords(txt);
+  const headings=[...txt.querySelectorAll("h2,h3")];
+  addIndex(card,txt,headings,words);
+  addCollapse(txt,headings,words);
+  if(window.novaRender?.scan)window.novaRender.scan();
+ }
+
+ function scan(){
+  root.querySelectorAll(".a").forEach(enhance);
+ }
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   const target=record.target.nodeType===1?record.target:record.target.parentElement;
+   const card=target?.closest?.(".a");
+   if(card)enhance(card);
+   record.addedNodes.forEach(node=>{
+    if(node.nodeType!==1)return;
+    if(node.matches?.(".a"))enhance(node);
+    node.querySelectorAll?.(".a").forEach(enhance);
+   });
+  }
+ });
+ observer.observe(root,{childList:true,subtree:true,characterData:true});
+ scan();
+ window.NOVA_RESPONSE_PRESENTATION={version:3,scan,enhance};
 })();
 </script>
 
