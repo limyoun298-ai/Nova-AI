@@ -440,9 +440,9 @@ var mig=[];try{for(var i=0;i<real.length;i++){var k=real.key(i);if(!(k in KV)){K
 flush();
 var st={getItem:function(k){return k in KV?KV[k]:null},setItem:function(k,v){v=String(v);KV[k]=v;q(k,v)},removeItem:function(k){delete KV[k];q(k,null)},clear:function(){Object.keys(KV).forEach(function(k){delete KV[k];q(k,null)})},key:function(i){return Object.keys(KV)[i]||null},get length(){return Object.keys(KV).length}};
 try{Object.defineProperty(window,"localStorage",{value:st,configurable:true})}catch(e){}
-setTimeout(function(){mig.forEach(function(k){try{real.removeItem(k)}catch(e){}})},3000);
+
 go()};c.onerror=go}}catch(e){go()}
-setTimeout(go,2500)})();
+setTimeout(go,6000)})();
 </script>
 <div id="app">
 <button class="rb" style="left:12px" id="bMenu"></button>
@@ -8172,5 +8172,129 @@ body.theme-light .nv-borne{background:rgba(255,255,255,.62);border-color:rgba(0,
  sync();
 })();
 </script>
+<script type="text/nova" id="nova-chatgpt-memory">
+(()=>{'use strict';
+ /* Mémoire automatique façon ChatGPT : extraction sémantique après chaque message, injectée dans chaque réponse */
+ const MAX_FACTS=80,MAX_QUEUE=5;
+ const pending=[];let running=false;
+ const clip=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
+ const NORMX=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const STOP=new Set(['avec','dans','pour','comment','quelle','quelles','quand','depuis','faire','veux','peux','cela','cette','sont','vous','nous','leur','leurs','quoi','pourquoi','aide','moi','mais','donc','alors','elle','elles','mon','ton','mes','tes','les','des','une','est','qui','que','sur','par','pas','plus','bien','tout','tous','comme','aussi','encore','apres','avant','tu','souviens','souvenir','dit','disait','dire','rappelle','quoi']);
+
+ const PROMPT=[
+  "Tu extrais la mémoire durable d'un utilisateur à partir de son dernier message, comme le fait la mémoire de ChatGPT.",
+  "Retiens uniquement ce qui restera utile plus tard : identité (prénom, âge, ville, nationalité, langue), métier ou études, projets en cours, objectifs, préférences de réponse, goûts durables, situation importante (famille, proches, contraintes), et tout ce que l'utilisateur demande explicitement de retenir.",
+  "Ignore : les questions, les demandes ponctuelles, les humeurs du moment, les informations sur des tiers sans lien avec l'utilisateur, les données sensibles (santé, religion, orientation, opinions politiques, identifiants, mots de passe, finances) sauf demande explicite de les retenir.",
+  "Si le message met à jour une information existante, réutilise la même clé avec la nouvelle valeur. Si l'utilisateur demande d'oublier quelque chose, mets la clé concernée dans remove.",
+  "Clés courtes en français (3 à 4 mots maximum). Valeurs courtes (une phrase maximum).",
+  "Réponds UNIQUEMENT avec un objet JSON valide, sans texte ni balise, au format :",
+  '{"facts":[{"key":"prénom","value":"Marie"}],"remove":[]}',
+  "Si rien à retenir : {\"facts\":[],\"remove\":[]}"
+ ].join('\n');
+
+ function parse(raw){
+  const s=String(raw||'').replace(/```json|```/gi,'');
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  if(a<0||b<a)return null;
+  try{return JSON.parse(s.slice(a,b+1))}catch(e){return null}
+ }
+
+ function applyFacts(d){
+  if(!d||typeof d!=='object')return false;
+  S.ltm=S.ltm||{};
+  let changed=false;
+  (Array.isArray(d.remove)?d.remove:[]).forEach(k=>{
+   const key=clip(k,48).toLowerCase();
+   if(key&&Object.prototype.hasOwnProperty.call(S.ltm,key)){delete S.ltm[key];changed=true}
+  });
+  (Array.isArray(d.facts)?d.facts:[]).forEach(f=>{
+   const key=clip(f&&f.key,48).toLowerCase(),val=clip(f&&f.value,200);
+   if(!key||!val)return;
+   if(S.ltm[key]===val)return;
+   delete S.ltm[key];
+   S.ltm[key]=val;changed=true;
+  });
+  const keys=Object.keys(S.ltm);
+  while(keys.length>MAX_FACTS)delete S.ltm[keys.shift()];
+  if(changed)save();
+  return changed;
+ }
+
+ async function extract(text){
+  const prev=genCtl;
+  try{
+   const known=Object.entries(S.ltm||{}).map(([k,v])=>'- '+k+' : '+v).join('\n')||'(vide)';
+   const message=PROMPT+'\n\nMémoire actuelle :\n'+known+'\n\nMessage de l’utilisateur :\n'+clip(text,2000);
+   const j=await api({action:'chat',message,history:[],mode:'normal',behavior:'Tu es un moteur d’extraction de mémoire. Tu ne réponds que par du JSON valide.',language:'fr',webSearch:false,attachments:[]},60000);
+   return parse(j&&j.answer);
+  }catch(e){return null}
+  finally{genCtl=prev}
+ }
+
+ async function run(){
+  if(running)return;running=true;
+  try{
+   while(pending.length){
+    const t=pending.shift();
+    if(S.memoryPaused)continue;
+    const d=await extract(t);
+    if(d)applyFacts(d);
+   }
+  }finally{running=false}
+ }
+
+ window.novaLearn=function(t){
+  try{
+   if(S.memoryPaused||!t||(typeof cur!=='undefined'&&cur&&cur.noMemory))return;
+   pending.push(String(t));
+   if(pending.length>MAX_QUEUE)pending.shift();
+   run();
+  }catch(e){}
+ };
+
+ window.novaRecent=function(cid){
+  try{
+   const list=(S.convs||[]).filter(c=>c&&c.id!==cid&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.some(m=>m&&m.role==='user'&&clip(m.text,1)))
+    .sort((a,b)=>(b.updated||b.t||0)-(a.updated||a.t||0)).slice(0,8);
+   if(!list.length)return '';
+   return 'Conversations récentes (titres et débuts ; à utiliser seulement si la question s’y rapporte) :\n'+list.map(c=>{
+    const msgs=c.msgs.filter(m=>m&&clip(m.text,1));
+    const first=msgs.find(m=>m.role==='user');
+    const last=msgs.slice(-2);
+    return '## '+clip(c.title||'Discussion',80)+'\n'+(first?'Premier message : '+clip(first.text,160)+'\n':'')+last.map(m=>(m.role==='user'?'Utilisateur':'NOVA')+' : '+clip(m.text,200)).join('\n');
+   }).join('\n');
+  }catch(e){return ''}
+ };
+
+ window.recentConversationContext=function(query,currentId){
+  try{
+   const tokens=[...new Set(NORMX(query).match(/[a-z0-9àâäçéèêëîïôöùûüÿœæ]{3,}/g)||[])].filter(x=>!STOP.has(x));
+   if(!tokens.length||!Array.isArray(S.convs))return '';
+   const hits=[];
+   for(const c of S.convs){
+    if(!c||c.id===currentId||c.archived||c.noMemory||!Array.isArray(c.msgs))continue;
+    const title=NORMX(c.title);
+    for(let i=0;i<c.msgs.length;i++){
+     const m=c.msgs[i];
+     const raw=clip(m&&m.text,600);
+     if(!raw)continue;
+     const t=NORMX(raw);
+     let n=0;
+     for(const w of tokens){if(t.includes(w)||title.includes(w))n++}
+     if(n>0)hits.push({n,c,i,at:c.updated||c.t||0});
+    }
+   }
+   if(!hits.length)return '';
+   hits.sort((a,b)=>b.n-a.n||b.at-a.at);
+   const picked=hits.slice(0,6);
+   return 'Anciens échanges retrouvés dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n'+picked.map(h=>{
+    const m=h.c.msgs[h.i];
+    return '## '+clip(h.c.title||'Discussion',80)+'\n'+(m.role==='user'?'Utilisateur':'NOVA')+' : '+clip(m.text,300);
+   }).join('\n');
+  }catch(e){return ''}
+ };
+})();
+</script>
+
 </body>
 </html>
