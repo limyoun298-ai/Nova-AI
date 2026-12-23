@@ -423,7 +423,35 @@ body.theme-light .a .table-scroll th{background:#ececec}body.theme-light .a .tab
 @media(prefers-reduced-motion:reduce){.settings-page::before{animation:none}.hi-load.is-loading svg{animation-duration:1.5s}}
 
 
-</style><meta name="format-detection" content="telephone=no"><meta name="nova-version" content="2.124.00"></head><body>
+
+/* NOVA rich response renderer */
+.a .nova-mark{background:rgba(255,210,70,.18);color:inherit;padding:0 .16em;border-radius:3px}
+.a .nova-checklist{list-style:none;padding-left:0}
+.a .nova-check{display:inline-block;min-width:1.5em;color:#8ab4ff}
+.a .nova-checklist .is-checked{text-decoration:line-through;opacity:.72}
+.a .table-scroll{max-width:100%;overflow-x:auto;margin:12px 0;border:1px solid #343434;border-radius:12px;background:#111;overscroll-behavior-x:contain}
+.a .table-scroll table{margin:0;min-width:100%;width:max-content;border:0;border-radius:0}
+.a .table-scroll th{white-space:normal}
+.a .table-scroll td{white-space:normal}
+.a .nova-chart-card{margin:12px 0;padding:14px;border:1px solid #343434;border-radius:14px;background:linear-gradient(145deg,#171717,#101010)}
+.a .nova-chart-title{font-weight:650;margin-bottom:12px}
+.a .nova-chart-row{display:grid;grid-template-columns:minmax(72px,1fr) minmax(70px,2fr) auto;gap:9px;align-items:center;margin:10px 0;font-size:13px}
+.a .nova-chart-label{overflow-wrap:anywhere;color:#ddd}
+.a .nova-chart-track{height:9px;background:#303030;border-radius:20px;overflow:hidden}
+.a .nova-chart-track span{display:block;height:100%;background:linear-gradient(90deg,#397ee8,#70b5ff);border-radius:20px}
+.a .nova-chart-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.a .nova-chart-error{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:420px){.a .nova-chart-row{grid-template-columns:1fr auto;gap:5px}.a .nova-chart-track{grid-column:1/-1;grid-row:2}}
+</style><meta name="format-detection" content="telephone=no"><meta name="nova-version" content="2.124.00"><style id="nova-adaptive-response-css">
+.a.response-classic .txt{max-width:100%}
+.a.response-table .txt .table-scroll{margin:12px 0;border-radius:12px;overflow-x:auto}
+.a.response-code .txt .code{margin:12px 0;border:1px solid #303030}
+.a.response-steps .txt ol{padding-left:25px}
+.a.response-steps .txt ol li{padding-left:5px;margin:9px 0}
+.a.response-quote .txt blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid #777;border-radius:0 10px 10px 0;background:rgba(255,255,255,.045);color:inherit}
+body.theme-light .a.response-quote .txt blockquote{background:rgba(0,0,0,.045);border-left-color:#888}
+</style>
+</head><body>
 <script>setTimeout(function(){var s=document.getElementById("splash");if(s){s.style.opacity=0;setTimeout(function(){s.remove()},400)}},4000)</script>
 <div id="splash"><img src="data:image/webp;base64,UklGRg4KAABXRUJQVlA4IAIKAADwNgCdASr4APgAPikUiUMhoSER+5wcGAKEtLdwuwCNim63rIiLmkn3H+Z+aLox6q805vz9VfcZ+fv+X7g36t9JXzF/tn64XoY/1XqAf57qMfQA8uz2aP3I/cbEL/6P2n/zb8mug09gOULEj+L/YP7r+ZnInvEf4z/Z/ye/IrlMAAfkv9H/y35j8yHiAflZxn0fX+19Nb/K+6T2v/nP90/33+F+Aj+P/1D/Tf3X93P8x/////5KfRA/UH/1iHJOydk7J2TsnZOydk7J2TsnZOydk7J2TsnZOydk7J2THM45quNNGTGGMMYUFvwxf9Sf6KkMH/8IHK1ZGz/VHvyzX5cSztJppVtIU68BmKtnf8+XJ7eC7VFJPx4+oC4ivalaZGGLsWNaKKVuuEV6NXl8PrcsQnAjdoKEsGmnSoyMtmIlc8UNJZ2nq9AtU4e8Q5Xbla9+7drkcYahetrNujGGMJ2xDcIJ7iBw1RUeyPabs0bSfkPo6S2+x2mvvOYa1nMYYwxdduF/Vc7P8UrphAzCDQB3k5x/GdngR35cS4lxLiXEuJcS4lxLiXEuJcS4lxLiXEuJcS4lxLiXEuJcS4lxLgwAAP7/8AjQAACAZ9m2Qu5nx2qmFHTd58xp0GB/3V6pf/51pISX87axD/RB25nn/m5ZF9ARA1IAvkBg8tbKs1AZaA+bnyjMwZE+b//6HBeG3djNAMBp0pywA6hHB5h0IArqzRkYwf8Q57Kcf20+P5fn7KE5XCX0OVt8UDBaC6dpQ/l9+zQ31/a+3Zd99m1d3eENa9cf5Ijae9xWGykU/MidH3z5cerFOn9Lca8VVhjRu3PXwfEPV+TfOGS1r8OXkcx1N/nYKdqxvErTnocMThul+Sf9ULMSAAIbQ1c/2cfoF70Q5BZ4Vl5B3j61aHuP3D6XJYhPA0Ff/saQA3ORTBNT1HUjJ/B/it1drGLL70/Io4bLBPMRYpsI3hwnYX7I8MR7FWWTQcBngn48WKg0pF0kJI9TacgBFeSwTMNrWWPwqJYUHNMjBlTPHz1qx/+d9QJy8YmgEBQE8mv2qG68n3B2p6y/YccYwfEUAectxcrBQmU4ySbgbYcWsS52vUZUayZEq50BGlhYtgDMUIkwSTq0CP9Uup4hqojzB7bzHIFspebTPXL4d8+O8Mpv7PHtQ9OhX8//pnK9htnIiWUpsHa6QN0zkpcQZ2ncsUt+E6ZXtFomutxUtSCR+PnnQNfVWyezZgTN+af00cFqbutbY1qxOhQQ4V5/E+n1tdiErezRIb0wqBXVx52PXrI7WF/Q8OkqUzPwVyBnHHqmO83HyoHEy1kzcWcnsm5ivJT3USa12FCIrPxMLUD5/MlVYQL2CkG99Z6sGoZodfuT3PpKNrhyCx4cYjj5ix5o1HHwBv4uxTRZeV8Dhc/8LuYDVZNMgXOL5vl7Jv32nUJnnjsb3ljDMHvQVWbfUFh0i3x/jap7LUJvVfj7o67PlyUGK/oSA9EGaEmKR2tP5lewBm8+81E2RYeNUurVDO1YEM8zMgFZP9pZj5nx7hOFgndsbFrY78yfgLfPVvm9ylCnH61vRp5JghMTjz3PpZfJ/HJh8X6GcdGu1ObwQE+O3E2tG+vgPYgQ3ssGdZxWlma+K5rwv/zthQEaLu/u4uuoJln17v21dtvWpP/IJ1Ml7ojmeWjQgpXp7h8I4g5bupXTfKti6RCPu+AJqhJTPEP5dNwLoMEj5XnuVNdp/QtvY39sNuH/hzIK4FkVWGQsY0sEws0LhawHhGneQbK9vcGyTBfOyoEStqvuIXgJW+6OJ96m+LpUhGc+Z5l9rli4xHJiPtGg8kuPHQF9c7KWh10l7JEhs9H5GxXIlyeJ/5+QEDbvacIg9VhD4nQ+VLNh6nmjnNPFv0/IgAbzj+NfeKtZDnGAdKRqdVy1MJjgKqHKfyrXzigh2hoOuVdEghWjb7jdoy2XvrN38PpL/B3Au2Yt62pTuPT/SVLRodvDF+ekaQX2M7xttyZH3czPe0ZX1U+sf0gQeWG8uerxJdFax9uWAcYpMyv/0mwgo//LRU+uSeINfhEuJQFq8wv5RrFNpJn/KVauY45coA6MmwFiJPpqux6MJCpkGoufN5RfwNtNkfPIIHdQT1jtJca8+JLkZYWvV2pG1+V+qskfN2ooP/dIjOrjOrn6yKk/9BJ3jcAETqsbfKfA7RU5y1OgR5r+lT7p4k92nh87pIxJEKow3eN4Q/i7YNY2ljIoCiOrEcCbN9Yhm6hTJzGNpx0mZITL9CZWVix6qaK/YlLVwaROiCO99PY0uxc1BPaN9SV+2UohLh2LzsbX6LjXk54l77QrosI5gN63RS+WJq1r1c05q6elpj8fcA59LuzokOmaMLjdvi04DaodVHGKnYQez81qumpIPaZfsjC7lQXyd55FYaOWAqkWSiIP9a32pzM/E28ywV6Gij85FHmxGsFhCN4gUTT8Rc3TWS7xPLDs+RlXFT/GFrZ642HB7VdNaz49MNDSdwLXs2IWwPGuQbvAN7GYSW79ay6PvlIPF1CC0ecqV/rieGED7UF8o7PrmahVgh7e1AviXTE3RMZNm9Vxrbm8EmnntpmPT22/1KibkwZbeuZp/uLOAnJVOjV+TYzEjYaEtIdStjs32bO3boUHINjCh7RPV1QJr0nkzycGbRbC9KQ2lL5n2uXTlzn+TaRk9j6yCWCRgBDOFuDPB4w1t4CP1DMgQF7wcbBfSBXkT5vyv5ucxPuFLfJhHUbvX5DeeroQx6Zei7OS+hKbI45cWM2V5pYNF5x4Am7AFUdJlWHruNLFHiUa0PQBE2ASd/7LeX8TY2dQ/yOdkyWE4QsYdwiTwIqNTMbXqCloGpTdm/jR5YFrMT7JgF1WwY01SHH9KtkrIwgcSxVGOR9PSWkgNdBVXSGlxsgCeNFPKJL8cnNw5MgX8FnetSsnU2J+kKA70Np9LLipQemX35o/6h+/ccU/2AEEH00WTA2uHZOwe+U+i9R2gGVPI+RfNXQ6laDb3OynwybRlNpnWCsfNMVFB21vIw8I6fVJAz2Kc9QNUfwn+AgUrtufLpBN/sB7jn2w/mXtBaS5B/K0paIiSqRQ7XUKe4itDFq+5C9+8g4tVXaySWPtjV2vErRN+PglS2xQ5NSoLn/NDv1cvGfs2lyO7KoluDS27ejdEXrqQ6a+8EANfJN/UkFXA6FuHWgkZHkV+ITpmpNHHXS3+ZopPLdGWsqKH+Fj8Yv4H5DA0JFIMFRAko8wqvKptVfJ7uRYrbleUfPEQMIAr/ja5iocRRes7Oq4CUKqzx8nM+VEndeI0NqwegNMuaz8LpcgBjRoccz5Cg9hiVVPyspatGXbVY4a3ZXAGCpBSSfBUgGJ6xm5QBcdvOuyTZDrQsKa0kzYMyETNBw0zc8AAAAAAAAAAAA=" alt=""></div>
 <script>
@@ -607,20 +635,76 @@ function openPythonCode(title,code){
 function pythonCodeBlock(title,code){
  return `<section class="python-code"><header class="python-code-head"><span class="python-code-name">${esc(title)}</span><span class="python-code-tools"><button type="button" data-python-open title="Ouvrir le code en entier" aria-label="Ouvrir">${I.open}</button><button type="button" data-python-copy title="Copier le code" aria-label="Copier">${I.copy}</button></span></header><pre class="python-code-preview"><code>${highlightPython(code)}</code></pre></section>`;
 }
-// ===== MARKDOWN =====
-function md(t){const codes=[];t=t.replace(/```([^\n`]*)\n?([\s\S]*?)(```|$)/g,(m,info,c)=>{codes.push([String(info||"").trim(),c]);return "\u0000"+(codes.length-1)+"\u0000"});
-t=esc(t).replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>")
-.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/~~(.+?)~~/g,"<del>$1</del>").replace(/\+\+(.+?)\+\+/g,"<u>$1</u>").replace(/\*(?!\s)(.+?)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>")
-.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1<span class="link-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-2l1 1"/></svg></span></a>')
-.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2<span class="link-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-2l1 1"/></svg></span></a>');
-t=t.replace(/((?:^\|.*\|\n?)+)/gm,b=>{const r=b.trim().split("\n").filter(l=>!/^[\|\s:|-]+$/.test(l));const rows=r.map((l,i)=>"<tr>"+l.split("|").slice(1,-1).map(c=>`<${i?"td":"th"}>${c.trim()}</${i?"td":"th"}>`).join("")+"</tr>").join("");return `<div class="table-scroll" role="region" aria-label="Tableau — défilement horizontal" tabindex="0"><table>${rows}</table></div>`});
-t=t.replace(/((?:^[-*] .*\n?)+)/gm,b=>"<ul>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^[-*] /,"")+"</li>").join("")+"</ul>");
-t=t.replace(/((?:^\d+\. .*\n?)+)/gm,b=>"<ol>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^\d+\. /,"")+"</li>").join("")+"</ol>");
-t=t.replace(/((?:^> ?.*\n?)+)/gm,b=>"<blockquote>"+b.trim().split("\n").map(l=>l.replace(/^> ?/,"")).join("<br>")+"</blockquote>");
-t=t.replace(/^(?:---|\*\*\*|___)\s*$/gm,"<hr>");
-t=t.split(/\n{2,}/).map(p=>/^<(h\d|ul|ol|table|div class="table-scroll")/.test(p.trim())||p.includes("\u0000")?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
-const responseHasPython=codes.some(([info,code])=>["python","python3","python2","py","py3","py2","ipython","sage"].includes(String(info||"").trim().toLowerCase().split(/\s+/)[0])||/(^|\n)\s*(?:async\s+def|def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+[\w.]+\s+import\s+|import\s+[\w.]+|if\s+__name__\s*==\s*["\']__main__["\']\s*:|print\s*\()/m.test(code));
-return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>{const[info,c]=codes[Number(i)]||["",""];const l=String(info||"").trim().split(/\s+/)[0]||"";const lang=l.toLowerCase();const pythonAliases=["python","python3","python2","py","py3","py2","ipython","sage"];const looksPython=/(^|\n)\s*(?:async\s+def|def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+[\w.]+\s+import\s+|import\s+[\w.]+|if\s+__name__\s*==\s*["']__main__["']\s*:|print\s*\(|elif\s+.+:|except(?:\s+.+)?:)/m.test(c);{const isPy=pythonAliases.includes(lang)||(!lang&&(looksPython||responseHasPython));return pythonCodeBlock(isPy?pythonTitle(c):(l||"Code"),c)}return `<div class="code"><div class="h"><span>${esc(l||"code")}</span><span class="code-tools"><button data-code-open title="Ouvrir le code en entier" aria-label="Ouvrir">${I.open}</button><button data-code-copy title="Copier le code" aria-label="Copier">${I.copy}</button><button data-code-close title="Fermer l’aperçu" aria-label="Fermer">${I.x}</button></span></div><pre>${esc(c)}</pre></div>`})}
+// ===== MARKDOWN — moteur de rendu NOVA =====
+function md(source){
+ const codes=[];
+ let t=String(source??"").replace(/```([^\n`]*)\n?([\s\S]*?)(```|$)/g,(m,info,c)=>{
+  codes.push([String(info||"").trim(),c.replace(/\n$/,"")]);
+  return "\u0000"+(codes.length-1)+"\u0000";
+ });
+ t=esc(t);
+ // Typographie Markdown
+ t=t.replace(/^### (.*)$/gm,"<h3>$1</h3>")
+  .replace(/^## (.*)$/gm,"<h2>$1</h2>")
+  .replace(/^# (.*)$/gm,"<h1>$1</h1>")
+  .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+  .replace(/__(.+?)__/g,"<strong>$1</strong>")
+  .replace(/~~(.+?)~~/g,"<del>$1</del>")
+  .replace(/==(.+?)==/g,'<mark class="nova-mark">$1</mark>')
+  .replace(/\+\+(.+?)\+\+/g,"<u>$1</u>")
+  .replace(/\*(?!\s)(.+?)(?<!\s)\*/g,"<em>$1</em>")
+  .replace(/(^|[\s(])_(?!\s)([^_\n]+?)_(?=[\s).,;:!?]|$)/gm,"$1<em>$2</em>")
+  .replace(/`([^`\n]+)`/g,"<code>$1</code>");
+ // Liens Markdown et URL simples
+ t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+  '<a href="$2" target="_blank" rel="noopener noreferrer">$1<span class="link-hand" aria-hidden="true"> ↗</span></a>');
+ t=t.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,(m,p,url)=>{
+  const clean=url.replace(/[.,!?;:]+$/,"");
+  const tail=url.slice(clean.length);
+  return p+'<a href="'+clean+'" target="_blank" rel="noopener noreferrer">'+clean+'<span class="link-hand" aria-hidden="true"> ↗</span></a>'+tail;
+ });
+ // Tableaux Markdown, avec alignement des colonnes
+ t=t.replace(/(?:^|\n)((?:\|[^\n]*\|\s*\n?){2,})/g,(whole,block)=>{
+  const lines=block.trim().split("\n").map(x=>x.trim()).filter(Boolean);
+  if(lines.length<2)return whole;
+  const cells=line=>line.replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim());
+  const sep=cells(lines[1]);
+  if(!sep.length||!sep.every(x=>/^:?-{3,}:?$/.test(x)))return whole;
+  const heads=cells(lines[0]),align=sep.map(x=>x.startsWith(":")&&x.endsWith(":")?"center":x.endsWith(":")?"right":"left");
+  const row=(arr,tag)=>"<tr>"+heads.map((_,i)=>'<'+tag+' style="text-align:'+align[i]+'">'+(arr[i]||"")+'</'+tag+'>').join("")+"</tr>";
+  const body=lines.slice(2).map(line=>row(cells(line),"td")).join("");
+  return '\n<div class="table-scroll" role="region" aria-label="Tableau — défilement horizontal" tabindex="0"><table><thead>'+row(heads,"th")+'</thead><tbody>'+body+'</tbody></table></div>\n';
+ });
+ // Listes à puces, numérotées et cases à cocher
+ t=t.replace(/((?:^\s*[-*] \[[ xX]\] .*(?:\n|$))+)/gm,b=>'<ul class="nova-checklist">'+b.trim().split("\n").map(l=>{const done=/\[[xX]\]/.test(l);return '<li class="'+(done?'is-checked':'')+'"><span class="nova-check" aria-hidden="true">'+(done?'✓':'□')+'</span>'+l.replace(/^\s*[-*] \[[ xX]\] /,"")+'</li>'}).join("")+'</ul>');
+ t=t.replace(/((?:^\s*[-*] .*(?:\n|$))+)/gm,b=>"<ul>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^\s*[-*] /,"")+"</li>").join("")+"</ul>");
+ t=t.replace(/((?:^\s*\d+\. .*(?:\n|$))+)/gm,b=>"<ol>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^\s*\d+\. /,"")+"</li>").join("")+"</ol>");
+ t=t.replace(/((?:^> ?.*(?:\n|$))+)/gm,b=>"<blockquote>"+b.trim().split("\n").map(l=>l.replace(/^> ?/,"")).join("<br>")+"</blockquote>");
+ t=t.replace(/^(?:---|\*\*\*|___)\s*$/gm,"<hr>");
+ t=t.split(/\n{2,}/).map(p=>/^<(h\d|ul|ol|blockquote|hr|div class="table-scroll")/.test(p.trim())||p.includes("\u0000")?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+ // Blocs de code, graphiques et cartes de pourcentages
+ const responseHasPython=codes.some(([info,code])=>["python","python3","python2","py","py3","py2","ipython","sage"].includes(String(info||"").trim().toLowerCase().split(/\s+/)[0])||/(^|\n)\s*(?:async\s+def|def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+[\w.]+\s+import\s+|import\s+[\w.]+|print\s*\()/m.test(code));
+ return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>{
+  const[info,c]=codes[Number(i)]||["",""],l=String(info||"").trim().split(/\s+/)[0]||"",lang=l.toLowerCase();
+  if(lang==="chart"||lang==="graph"||lang==="progress"){
+   try{
+    const data=JSON.parse(c),items=Array.isArray(data.items)?data.items:[];
+    if(!items.length)return '<pre class="nova-chart-error">'+esc(c)+'</pre>';
+    const title=data.title?'<div class="nova-chart-title">'+esc(String(data.title))+'</div>':"";
+    const bars=items.slice(0,12).map(item=>{
+     const value=Math.max(0,Math.min(100,Number(item.value)||0));
+     return '<div class="nova-chart-row"><div class="nova-chart-label">'+esc(String(item.label??""))+'</div><div class="nova-chart-track"><span style="width:'+value+'%"></span></div><b>'+value+'%</b></div>';
+    }).join("");
+    return '<section class="nova-chart-card">'+title+bars+'</section>';
+   }catch{return '<pre class="nova-chart-error">'+esc(c)+'</pre>'}
+  }
+  const pythonAliases=["python","python3","python2","py","py3","py2","ipython","sage"];
+  const looksPython=/(^|\n)\s*(?:async\s+def|def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+[\w.]+\s+import\s+|import\s+[\w.]+|print\s*\(|elif\s+.+:|except(?:\s+.+)?:)/m.test(c);
+  const isPy=pythonAliases.includes(lang)||(!lang&&(looksPython||responseHasPython));
+  if(isPy)return pythonCodeBlock(isPy?pythonTitle(c):(l||"Code"),c);
+  return '<div class="code"><div class="h"><span>'+esc(l||"code")+'</span><span class="code-tools"><button data-code-open title="Ouvrir le code en entier" aria-label="Ouvrir">'+I.open+'</button><button data-code-copy title="Copier le code" aria-label="Copier">'+I.copy+'</button><button data-code-close title="Fermer l’aperçu" aria-label="Fermer">'+I.x+'</button></span></div><pre>'+esc(c)+'</pre></div>';
+ });
+}
 // ===== RENDER =====
 const msgs=$("#msgs"),chat=$("#chat");
 const atBottom=()=>chat.scrollHeight-chat.scrollTop-chat.clientHeight<80;
@@ -642,11 +726,13 @@ function pressable(el,fn){let t;const s=e=>{t=setTimeout(()=>{fn(e.touches?e.tou
 el.addEventListener("touchstart",s,{passive:true});["touchend","touchmove","touchcancel"].forEach(ev=>el.addEventListener(ev,c,{passive:true}));
 el.addEventListener("contextmenu",e=>{e.preventDefault();fn(e)})}
 function botEl(m,i,typing){const d=document.createElement("div");d.className="a";d.dataset.i=i;
+// NOVA choisit une présentation sobre selon la structure réelle de la réponse.
+if(!typing){const raw=String(m.text||"");const hasCode=/```/.test(raw),hasTable=/^\s*\|.+\|\s*$/m.test(raw),hasSteps=/^\s*\d+[.)]\s+/m.test(raw)||/\b(\u00e9tape|\u00e9tapes|proc\u00e9dure|progression)\b/i.test(raw),hasQuote=/^\s*>/m.test(raw);if(hasCode)d.classList.add("response-code");else if(hasTable)d.classList.add("response-table");else if(hasSteps)d.classList.add("response-steps");else if(hasQuote)d.classList.add("response-quote");else d.classList.add("response-classic");}
 let h="";if(m.steps)h+=`<div class="panelw">${m.steps}</div>`;
 h+=`<div class="txt">${m.notice?novaErrorMarkup(m.notice):md(m.text||"")}</div>`;
 if(m.img)h+=`<div class="gen"><img src="${m.img}"><div class="btns"><button data-dl>Télécharger</button><button data-ed>Modifier</button></div></div>`;
-if(m.sources&&m.sources.length)h+=`<div class="src"><div class="src-h">Sources</div>${m.sources.map((s,n)=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:#4da3ff;text-decoration:underline"><b class="src-n">${n+1}</b><span class="src-t">${esc(s.title)}${s.source?" · "+esc(s.source):""}</span><span class="link-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-2l1 1"/></svg></span></a>`).join("")}</div>`;
-if(typing)h+=`<span class="nova-core generation-indicator" role="status" aria-label="NOVA génère une réponse"><i></i><i></i><i></i><i></i></span>`;
+if(m.sources&&m.sources.length)h+=`<div class="src"><div class="src-h">Sources</div>${m.sources.map((s,n)=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="src-link"><b class="src-n">${n+1}</b><span class="src-t">${esc(s.title)}${s.source?" · "+esc(s.source):""}</span><span class="link-hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-2l1 1"/></svg></span></a>`).join("")}</div>`;
+if(typing)h+=`<span class="gen-capsule generation-indicator" role="status" aria-label="Réponse en cours"><i></i><i></i><b>Réponse</b></span>`;
 else h+=`<div class="acts"><button data-c aria-label="Copier">${I.copy}</button>`+(m.fb?`<span class="t">${m.fb==="up"?"Réponse appréciée":"Retour enregistré"}</span>`:`<button data-l>${I.like}</button><button data-d>${I.dis}</button>`)+`<button data-s aria-label="Partager">${I.share}</button></div>`;
 d.innerHTML=h;
 if(!typing){const q=s=>d.querySelector(s);
@@ -794,7 +880,7 @@ function novaWire(b){
   const extracted=typeof a.text==="string"?a.text:(url?textFromDataUrl(url):null);
   if(typeof extracted==="string"&&extracted.trim()){
    // Contrat index.ts : les documents extraits sont transmis sous la forme {name, text}.
-   textAttachments.push({name:String(a.name||"fichier.txt"),text:extracted});
+   textAttachments.push({name:String(a.name||"fichier.txt"),content:extracted});
    continue;
   }
   // Le backend reçoit le texte extrait, pas un fichier binaire encodé dans un champ non reconnu.
@@ -807,7 +893,7 @@ function novaWire(b){
  }
  delete out.attachments;
  if(images.length)out.images=images;
- if(textAttachments.length)out.attachments=textAttachments;
+ if(textAttachments.length)out.files=textAttachments;
  // Recherche Firecrawl : filtre de date quand la question parle d'actualité.
  if(out.webSearch&&!out.search){
   const m=String(out.message||"");
@@ -837,13 +923,8 @@ async function api(body,ms=90000){
   const iv=document.getElementById("incognitoView");
   const activeMode=iv&&!iv.classList.contains("hidden")&&getComputedStyle(iv).display!=="none"?"Incognito":"Discussion";
   body={...body,behavior:(body.behavior||"")+"\nCONTEXTE D’INTERFACE NOVA : interface réellement active = "+activeMode+". Si l’utilisateur demande où il se trouve ou quel mode est activé, réponds selon cette valeur réelle. Ne devine jamais."};
-  // Recherche Firecrawl via l’action dédiée du même endpoint.
-  if(body.webSearch||body.search?.enabled){
-   const found=await request({action:"search",query:body.message},Math.min(ms,60000));
-   const results=Array.isArray(found.results)?found.results:[];
-   body={...body,message:String(body.message||"")+(results.length?"\n\nCONTEXTE WEB À UTILISER POUR RÉPONDRE :\n"+results.slice(0,5).map((r,i)=>"["+(i+1)+"] "+String(r.title||r.url||"Source")+"\nURL : "+String(r.url||"")+"\n"+String(r.markdown||r.description||r.snippet||"").slice(0,3500)).join("\n\n"):"\n\nAucune source web n’a été renvoyée par la recherche.")};
-   body._novaSources=results;
-  }
+  // Normalise les images Base64 et les fichiers texte pour le contrat de index.ts.
+  body=novaWire(body);
  }
  const data=await request(body,ms);
  // Adapter reply/results du backend au format answer/sources attendu par Nova.
@@ -858,7 +939,7 @@ function showConnectionNotice(){
  const old=$("#connectionNotice");if(old)old.remove();
  const n=document.createElement("div");n.id="connectionNotice";
  n.innerHTML=`<span style="flex:1">Veuillez vérifier votre connexion et réessayer.</span><button aria-label="Réessayer">${ic('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0014 5l2-2"/><path d="M20 20v-4h-4"/>',20)}</button>`;
- n.querySelector("button").onclick=async e=>{const btn=e.currentTarget;btn.classList.add("retrying");try{if(!navigator.onLine)throw new Error("offline");await api({action:"health"},8000);const p=window.NOVA_PENDING_RETRY;if(p&&cur){if(cur.msgs.at(-1)?.role==="assistant")cur.msgs.pop();if(cur.msgs.at(-1)?.role==="user")cur.msgs.pop();save();renderAll();n.remove();window.NOVA_PENDING_RETRY=null;doSend(p.text,p.imgs,p.files)}else{n.remove();toast("Connexion rétablie")}}catch{btn.classList.remove("retrying");toast("Connexion toujours indisponible")}};
+ n.querySelector("button").onclick=async e=>{const btn=e.currentTarget;btn.classList.add("retrying");try{if(!navigator.onLine)throw new Error("offline");await api({action:"health"},8000);const p=window.NOVA_PENDING_RETRY;if(p&&cur){if(cur.msgs.at(-1)?.role==="assistant")cur.msgs.pop();if(cur.msgs.at(-1)?.role==="user")cur.msgs.pop();if($("#ta")?.value.trim()===String(p.text||"").trim()){$("#ta").value="";$("#ta").dispatchEvent(new Event("input",{bubbles:true}))}save();renderAll();n.remove();window.NOVA_PENDING_RETRY=null;doSend(p.text,p.imgs,p.files)}else{n.remove();toast("Connexion rétablie")}}catch{btn.classList.remove("retrying");toast("Connexion toujours indisponible")}};
  msgs.appendChild(n);toBottom();
 }
 function recentConversationContext(query,currentId){
@@ -907,8 +988,8 @@ const ue=userEl(m,cur.msgs.length-1);msgs.appendChild(ue);const st=document.crea
 const be=botEl({text:""},cur.msgs.length,true);window.NOVA_ACTIVE_BOT=be;const tx=be.querySelector(".txt");
 let reply={role:"assistant",text:""},progressTimer=null;
 try{
-st.textContent="Envoi…";st.className="st";if(!navigator.onLine)await new Promise(r=>setTimeout(r,600));st.textContent=navigator.onLine?"Envoyé":"Non envoyé";st.className="st ok";
-st.textContent=IMGRX.test(text)&&!files.length?"Génération de l’image":WEBRX.test(text)?"Recherche en temps réel":files.length?"Analyse du fichier":novaIntent(text)==="code"?"Génération de code":"Génération de la réponse";st.className="st act";
+st.textContent="Envoi…";st.className="st";if(!navigator.onLine){throw new Error("Connexion impossible : le message n’a pas été envoyé.")}
+st.className="st";
 const visiblePair=cur.msgs.slice(-2).map(x=>({role:x.role,content:String(x.text||"")}));
 const previousVisible=visiblePair.slice(0,-1);
 const hist=window.novaHist?window.novaHist(cur.msgs.slice(0,-1)).map(m=>({role:m.role==="user"?"user":"assistant",content:String(m.text||"").slice(0,4000)})):[];
@@ -917,25 +998,26 @@ const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);rem
 const behavior=NOVA_BEHAVIOR+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et ajouter une phrase de continuité variée (jamais une formule figée) qui relie au fil de la conversation ou au projet, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
- const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";st.remove();
+ const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";setTimeout(()=>st.remove(),1400);
  reply.img=j.image;recordAction({type:"image",provider:j.provider||"pollinations",status:"ok",cid:cur.id,detail:IMGRX.strip(text)||text});reply.text="Voici l'image.";reply.imagePrompt=IMGRX.strip(text)||text;reply.memoryNote="NOVA a généré une image à la demande de l’utilisateur : "+reply.imagePrompt;reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now(),prompt:reply.imagePrompt})}
 else{
  const web=WEBRX.test(text),FS=!web&&files.length>0;
  const userMessage=text.trim()||((files&&files.length)?"Analyse le contenu du ou des fichiers joints et explique-moi ce qu’ils contiennent.":"");
  if(!userMessage&&!files.length)throw new Error("Ajoute un message, une image ou un fichier avant l’envoi.");
- const payload={action:"chat",rotation:S.rotation||0,message:(window.novaMessageWithMemory?window.novaMessageWithMemory(userMessage,cur.id,web):userMessage),history:hist,personality:NOVA_BEHAVIOR,memory:S.memoryPaused?null:(window.novaMemoryPacket?window.novaMemoryPacket(userMessage,cur.id):null),mode:brain?"brain":(cur.project?"project":"normal"),behavior:behavior+langRule()+(window.NOVA_BLOCKS_RULE||""),language:S.language||"fr",webSearch:web,
+ const payload={action:"chat",rotation:S.rotation||0,message:(window.novaMessageWithMemory?window.novaMessageWithMemory(userMessage,cur.id,web):userMessage),history:hist,personality:NOVA_BEHAVIOR,memory:S.memoryPaused?null:(window.novaMemoryPacket?window.novaMemoryPacket(userMessage,cur.id):null),mode:brain?"brain":(cur.project?"project":"normal"),behavior:behavior+langRule()+(window.NOVA_BLOCKS_RULE||"")+(window.novaDigestBlock?window.novaDigestBlock(cur):""),language:S.language||"fr",webSearch:web,
   attachments:files.map(f=>f.kind==="txt"?{name:f.name,mimeType:f.mime,text:f.text}:{name:f.name,mimeType:f.mime||"application/octet-stream",dataUrl:f.url||null,text:f.text||null})};
  msgs.appendChild(be);
- if(web||FS)be.insertAdjacentHTML("afterbegin",nsPending(userMessage,web));
- const j=await api(payload);if(Number.isInteger(j.nextRotation)){S.rotation=j.nextRotation;save()}reply.provider=j.provider||null;if(j.provider)recordAction({type:"chat",provider:j.provider,status:"ok",cid:cur.id,fallback:!!j.fallbackUsed});if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,5).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web){reply.search={query:userMessage,count:Number(j.documentsChecked)||0,ok:!!j.webSearch};recordAction({type:"search",provider:j.provider||"firecrawl",status:j.webSearch?"ok":"échec",cid:cur.id,detail:userMessage,count:Number(j.documentsChecked)||0});window.NOVA_LAST_SEARCH={q:userMessage,count:reply.search.count,n:reply.sources.length,ok:reply.search.ok&&reply.sources.length>0}}
+ if(web||FS){be.insertAdjacentHTML("afterbegin",nsPending(userMessage,web));be.querySelector(".generation-indicator")?.remove()}
+ const j=await api(payload);st.textContent="Envoyé";st.className="st ok";if(Number.isInteger(j.nextRotation)){S.rotation=j.nextRotation;save()}reply.provider=j.provider||null;if(j.provider)recordAction({type:"chat",provider:j.provider,status:"ok",cid:cur.id,fallback:!!j.fallbackUsed});if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,5).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web){reply.search={query:userMessage,count:Number(j.documentsChecked)||0,ok:!!j.webSearch};recordAction({type:"search",provider:j.provider||"firecrawl",status:j.webSearch?"ok":"échec",cid:cur.id,detail:userMessage,count:Number(j.documentsChecked)||0});window.NOVA_LAST_SEARCH={q:userMessage,count:reply.search.count,n:reply.sources.length,ok:reply.search.ok&&reply.sources.length>0}}
  if(!reply.text)throw new Error("Réponse vide")}
-st.remove();be.querySelector("#stp")?.remove();
+setTimeout(()=>st.remove(),1400);be.querySelector("#stp")?.remove();
 if(!reply.img){nsAttach(be,reply);if(reply.search||(reply.sources&&reply.sources.length)){be.querySelector(".txt").innerHTML=md(reply.text);be.querySelector(".generation-indicator")?.remove()}else await typeOut(be,reply);if(be._novaCancelled){const cancelled=new Error("cancelled");cancelled.novaCancelled=true;throw cancelled}}be.querySelector(".generation-indicator")?.remove();window.NOVA_PENDING_RETRY=null;
 }catch(e){be.querySelector("#stp")?.remove();if(progressTimer)clearInterval(progressTimer);if(e.novaCancelled||be._novaCancelled){be.remove();st.remove();window.NOVA_ACTIVE_BOT=null;return}be.querySelector(".generation-indicator")?.remove();if(be._novaTypingTimer)clearInterval(be._novaTypingTimer);st.textContent="Échec";st.className="st fail";const network=/connexion impossible|failed to fetch|network|hors ligne|offline/i.test(e.message)||!navigator.onLine;
-reply.notice=network?"":String(e?.message||e);
-reply.text=network?"":(()=>{const q=novaUserError(e);return "**"+q.title+"**\n\n"+q.body+"\n\n"+q.detail})();
+reply.notice=String(e?.message||e||"Erreur inconnue");
+const userError=novaUserError(e);reply.text="**"+userError.title+"**\n\n"+userError.body+"\n\n"+userError.detail;
+if(text&&$("#ta")&&!$("#ta").value.trim()){$("#ta").value=text;$("#ta").dispatchEvent(new Event("input",{bubbles:true}))}
 if(network)window.NOVA_PENDING_RETRY={text,imgs,files};
-if(!be.isConnected)msgs.appendChild(be);tx.innerHTML=network?md(reply.text):novaErrorMarkup(e);be.querySelector(".dot")?.remove()}
+if(!be.isConnected)msgs.appendChild(be);tx.innerHTML=novaErrorMarkup(e);be.querySelector(".dot")?.remove();if(!network){const rb=document.createElement("button");rb.type="button";rb.className="nv-retry";rb.textContent="Réessayer";rb.onclick=()=>{if(rb.disabled||busy||rb.dataset.started==="1")return;rb.dataset.started="1";rb.disabled=true;if($("#ta")?.value.trim()===String(text||"").trim()){$("#ta").value="";$("#ta").dispatchEvent(new Event("input",{bubbles:true}))}if(cur?.msgs.at(-1)?.role==="assistant")cur.msgs.pop();if(cur?.msgs.at(-1)?.role==="user")cur.msgs.pop();save();renderAll();doSend(text,imgs,files)};be.appendChild(rb)}}
 if(gid!==genId){try{be.remove()}catch(e){}window.NOVA_ACTIVE_BOT=null;return}
 if(reply.text&&!/^⚠/.test(reply.text))remember(reply.text,"nova",cur.id,reply.img?{imagePrompt:reply.imagePrompt||text,memoryNote:reply.memoryNote}:null);cur.msgs.push(reply);window.NOVA_ACTIVE_BOT=null;save();
 const fin=botEl(reply,cur.msgs.length-1);be.replaceWith(fin);busy=false;upd();
@@ -978,16 +1060,9 @@ c.appendChild(d)})}
 $("#fileG").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs)await addFile(f)};$("#fileD").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs)await addFile(f)};
 $("#ta").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(pointer:fine)").matches){e.preventDefault();if(!$("#send").disabled)$("#send").click()}});
 $("#ta").addEventListener("input",()=>{const q=$("#quickSuggestions");if(q)q.classList.toggle("hidden",!!$("#ta").value.trim()||!!(cur&&cur.msgs&&cur.msgs.length))});
-// ===== SUGGESTIONS DE DÉMARRAGE =====
-const NQP=[
-["Rédiger un e-mail","Ton clair et soigné","Aide-moi à rédiger un e-mail professionnel : ",ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>')],
-["Résumer un document","Les idées clés en quelques lignes","Résume-moi ce document en gardant les points essentiels : ",ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')],
-["Planifier un projet","Étapes, priorités, échéances","Aide-moi à planifier mon projet étape par étape : ",ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>')],
-["Apprendre un sujet","Une explication simple et progressive","Explique-moi simplement un sujet que je veux comprendre : ",ic('<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 18H20v3H6.5"/>')]];
-function renderQuickSuggestions(){const root=$("#quickSuggestions");if(!root)return;root.innerHTML="";const empty=!cur||!cur.msgs||cur.msgs.length===0;root.classList.toggle("hidden",!empty||!!$("#ta")?.value.trim());if(!empty)return;
- NQP.forEach(([t,sub,fill,icon])=>{const b=document.createElement("button");b.className="quick-suggestion qs";b.innerHTML=`<span class="qs-ic">${icon}</span><span class="qs-tx"><b>${esc(t)}</b><small>${esc(sub)}</small></span>`;b.onclick=()=>{$("#ta").value=fill;$("#ta").dispatchEvent(new Event("input",{bubbles:true}));$("#ta").focus()};root.appendChild(b)})}
-const quickPrompts=[["Résume-moi ce texte.",ic('<path d="M5 5h14M5 10h14M5 15h9M5 20h6"/>')],["Aide-moi à trouver une idée.",ic('<path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4.2a6 6 0 1112 0c0 1.7-.8 3.2-2 4.2-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2z"/>')],["Fais-moi découvrir quelque chose.",ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 115 1c0 2-2.5 2-2.5 4m0 3h.01"/>')]];
-function _rqOld(){const root=$("#quickSuggestions");if(!root)return;root.innerHTML="";const empty=!cur||!cur.msgs||cur.msgs.length===0;root.classList.toggle("hidden",!empty);if(!empty)return;quickPrompts.forEach(([text,icon])=>{const b=document.createElement("button");b.className="quick-suggestion";b.innerHTML=icon+`<span>${esc(text)}</span>`;b.onclick=()=>{$("#ta").value=text;$("#ta").dispatchEvent(new Event("input",{bubbles:true}));$("#ta").focus()};root.appendChild(b)})}
+// ===== ANCIENNES SUGGESTIONS DÉSACTIVÉES =====
+// Conservé comme point de compatibilité pour les appels déjà présents dans l’application.
+function renderQuickSuggestions(){const root=$("#quickSuggestions");if(root){[...root.children].forEach(c=>{if(c.id!=="nvBorne")c.remove()});root.classList.add("hidden")}}
 renderQuickSuggestions();
 // ===== MENUS =====
 $("#bMenu").innerHTML=I.dots;$("#bNew").innerHTML=I.nw;$("#bIncognito").innerHTML=I.ghost;$("#bPlus").innerHTML=I.plus;$("#bMic").innerHTML=I.mic;$("#send").innerHTML=I.up;$("#brain").innerHTML=I.brain;$("#down").innerHTML=I.down+"<b class='hidden'></b>";$("#bSet").innerHTML=I.set+"<span>Paramètres</span>";
@@ -1008,7 +1083,14 @@ $("#fns").innerHTML=fns.map((f,i)=>`<button class="fn" data-i="${i}">${I[f[1]]}<
 $("#fns").onclick=e=>{const i=e.target.closest("button")?.dataset.i;if(i!=null){drawer(false);fns[i][2]()}};
 function drawer(o){$("#nvSide").classList.toggle("on",o);$("#scrim").classList.toggle("on",o);if(o)hist()}
 $("#bMenu").onclick=()=>drawer(true);$("#scrim").onclick=()=>drawer(false);
-{let x0=null;document.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});document.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if($("#nvSide").classList.contains("on")&&dx<-60)drawer(false);x0=null},{passive:true})}
+{let g=null;const NOSWIPE=".table-scroll,pre,.code,.python-code,#quickSuggestions,textarea,input,.cmp,.gal";
+document.addEventListener("touchstart",e=>{const t=e.touches[0],tg=e.target;const open=$("#nvSide").classList.contains("on");
+ g=(tg&&tg.closest&&tg.closest(NOSWIPE))?null:{x:t.clientX,y:t.clientY,t:Date.now(),open,edge:!open&&t.clientX<=24,multi:e.touches.length>1};},{passive:true});
+document.addEventListener("touchmove",e=>{if(g&&e.touches.length>1)g.multi=true},{passive:true});
+document.addEventListener("touchend",e=>{if(!g)return;const c=e.changedTouches[0];const dx=c.clientX-g.x,dy=c.clientY-g.y,dt=Date.now()-g.t;
+ const horizontal=!g.multi&&dt<700&&Math.abs(dx)>Math.abs(dy)*1.6;
+ if(horizontal&&g.edge&&dx>72)drawer(true);else if(horizontal&&g.open&&dx<-60)drawer(false);g=null},{passive:true});
+}
 function loadRecentConversation(c,indicator){
  if(!c||!Array.isArray(c.msgs)||indicator?.classList.contains("is-loading"))return;
  if(indicator){indicator.classList.add("is-loading");indicator.setAttribute("aria-busy","true");indicator.disabled=true;}
@@ -1207,7 +1289,7 @@ async function sendIncognito(){
   if(!attachments.length&&IMGRX.test(text))j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);
   else j=await api({action:"chat",message:prompt,history:[],mode:"normal",behavior:NOVA_BEHAVIOR+"\n"+langRule(),language:S.language||"fr",webSearch:allowWeb&&WEBRX.test(text),attachments,incognito:true,persist:false,saveConversation:false},90000);
   if(j.image)answer.innerHTML='<p>Voici l’image demandée.</p><div class="gen"><img src="'+esc(j.image)+'" alt="Image générée par Nova"></div>';
-  else {const out=String(j.answer||"Réponse vide.").replace(/```[\s\S]*?```/g,"La génération de code n’est pas disponible en mode incognito.");const sources=Array.isArray(j.sources)?j.sources.slice(0,5):[];answer.innerHTML=md(out)+(sources.length?'<div class="src"><div class="src-h">Sources consultées</div>'+sources.map((x,i)=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><b class="src-n">'+(i+1)+'</b><span class="src-t">'+esc(x.title||x.url)+'</span></a>').join("")+'</div>':"");}
+  else {const out=String(j.answer||"Réponse vide.").replace(/```[\s\S]*?```/g,"La génération de code n’est pas disponible en mode incognito.");const sources=Array.isArray(j.sources)?j.sources.slice(0,5):[];answer.innerHTML=md(out)+(sources.length?'<div class="src"><div class="src-h">Sources consultées</div>'+sources.map((x,i)=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><b class="src-n">'+(i+1)+'</b><span class="src-t">'+esc(x.title||x.url)+'</span></a>').join("")+'</div>':"");}
   if(text)incLogAdd("user",text);if(answer.textContent)incLogAdd("nova",answer.textContent);
  }catch(e){if(e.novaCancelled)answer.innerHTML='<span class="inc-stopped">Génération arrêtée</span>';else answer.innerHTML=novaErrorMarkup(e)}
  finally{answer.querySelector(".inc-generation-box")?.remove();incognitoBusy=false;send.disabled=false;send.innerHTML=I.up;send.setAttribute("aria-label","Envoyer");root.scrollTop=root.scrollHeight;ta.focus()}
@@ -1263,7 +1345,7 @@ function speak(t){
  u.onend=finish;u.onerror=finish;speechSynthesis.speak(u);
 }
 $("#bMic").onclick=()=>{if(document.querySelector("#voice"))return;const o=document.createElement("div");o.className="ov";o.id="voice";
-o.innerHTML=`<div class="top" style="justify-content:space-between"><button class="back">${I.back}</button><button class="back" id="vm">${I.dotsV}</button></div><div id="cloud">${I.cloud}</div><div id="voiceProgress" class="hidden"><div class="vp-line"><span id="vpElapsed">00:00</span><span id="vpRemaining">−00:00</span></div><div class="vp-track"><div class="vp-fill" id="vpFill"></div></div></div><div class="vb"><textarea rows="1" placeholder="Écrire un message…" id="vt"></textarea><button class="ib" id="vs" style="background:var(--acc);color:#fff">${I.up}</button></div>`;
+o.innerHTML=`<div class="top" style="justify-content:space-between"><button class="back">${I.back}</button><button class="back" id="vm">${I.dotsV}</button></div><div id="cloud" class="nv-mic">${I.cloud}</div><div id="voiceProgress" class="hidden"><div class="vp-line"><span id="vpElapsed">00:00</span><span id="vpRemaining">−00:00</span></div><div class="vp-track"><div class="vp-fill" id="vpFill"></div></div></div><div class="vb"><textarea rows="1" placeholder="Écrire un message…" id="vt"></textarea><button class="ib" id="vs" style="background:var(--acc);color:#fff">${I.up}</button></div>`;
 document.body.appendChild(o);
 let recognition=null,listening=false,finalTranscript="";
 const cloud=o.querySelector("#cloud"),voiceText=o.querySelector("#vt");
@@ -1405,7 +1487,7 @@ function openSources(list){
   head.append(el("strong",null,"Sources"),x);sheet.append(head);
   list.forEach(({s,u})=>{
     const item=el("div","nx-item"),a=el("a"),txt=el("div"),more=el("button","nx-more","⋯");
-    a.href=u.href;a.target="_blank";a.rel="noopener";
+    a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
     txt.append(el("b",null,s.title||u.hostname),el("small",null,u.hostname.replace(/^www\./,"")));
     if(s.snippet)txt.append(el("p",null,String(s.snippet).slice(0,220)));
     a.append(favicon(s,u),txt);
@@ -1436,7 +1518,7 @@ botEl=function(m,i,typing){
     nodes.forEach(t=>{if(t.parentElement.closest("pre,code,a,.code,.python-code")||!/\[\d{1,2}\]/.test(t.nodeValue))return;
       const fr=document.createDocumentFragment();let last=0;
       t.nodeValue.replace(/\[(\d{1,2})\]/g,(mt,n,idx)=>{const src=list[n-1];fr.append(t.nodeValue.slice(last,idx));last=idx+mt.length;
-        if(!src){fr.append(mt);return mt}const a=el("a","cite",n);a.href=src.u.href;a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","Source "+n);fr.append(a);return mt});
+        if(!src){fr.append(mt);return mt}const a=el("a","cite",n);a.href=src.u.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Source "+n);fr.append(a);return mt});
       fr.append(t.nodeValue.slice(last));t.replaceWith(fr)})}
   const pill=el("button","nx-pill"),stack=el("span","nx-stack");
   pill.type="button";list.slice(0,3).forEach(({s,u})=>stack.append(favicon(s,u)));
@@ -1595,7 +1677,7 @@ botEl=function(m,i,typing){
     const cards=el("div","n2-cards");
     list.forEach((s,n)=>{
       let host="";try{host=new URL(s.url).hostname.replace(/^www\./,"")}catch{return}
-      const a=el("a","n2-card");a.href=s.url;a.target="_blank";a.rel="noopener";
+      const a=el("a","n2-card");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";
       a.append(el("small",null,`${n+1} · ${host}`),el("span",null,s.title||host));cards.append(a)});
     d.insertBefore(cards,d.querySelector(".txt"));
   }
@@ -3610,7 +3692,7 @@ function nsAttach(el,m){
  const title=empty?"Recherche sans résultat":n?"Recherche terminée · "+n+" source"+(n>1?"s":""):"Recherche terminée";
  const steps=["Analyse de la question","Recherche sur le web","Lecture des sources","Comparaison des informations","Rédaction de la réponse"];
  const stepsHtml=steps.map((t,i)=>'<li class="'+(empty&&i>1?"":"done")+'"><i></i><span>'+t+'</span></li>').join("");
- const rows=list.map((x,i)=>'<a class="wsx-src" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="wsx-n">'+(i+1)+'</span><span class="wsx-t"><b>'+esc(x.title||host(x.url))+'</b><small>'+esc(host(x.url))+'</small>'+(x.snippet?'<p>'+esc(String(x.snippet).slice(0,180))+'</p>':"")+'</span></a>').join("");
+ const rows=list.map((x,i)=>'<a class="wsx-src" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span class="wsx-n">'+(i+1)+'</span><span class="wsx-t"><b>'+esc(x.title||host(x.url))+'</b><small>'+esc(host(x.url))+'</small>'+(x.snippet?'<p>'+esc(String(x.snippet).slice(0,180))+'</p>':"")+'</span></a>').join("");
  const cmp=n?'<div class="wsx-h">Sources comparées · '+n+' lien'+(n>1?"s":"")+(sites>1?" sur "+sites+" sites":"")+'</div>'+rows:"";
  el.insertAdjacentHTML("afterbegin",'<details class="wsx"><summary><span class="wsx-ic ok"></span><span class="ws-title">'+title+'</span></summary><div class="wsx-body">'+(s.query?'<div class="wsx-q">'+esc(String(s.query).slice(0,140))+'</div>':"")+'<ol class="wsx-steps">'+stepsHtml+'</ol>'+cmp+'</div></details>');
 }
@@ -4912,7 +4994,7 @@ botEl=function(m,i,typing){
   if(list.length){const h=document.createElement("div");h.textContent=list.length+(list.length>1?" liens consultés":" lien consulté");box.append(h)}
   list.forEach(s=>{const l=document.createElement("div"),a=document.createElement("a"),g=document.createElement("img");
     g.src="https://www.google.com/s2/favicons?sz=64&domain="+new URL(s.url).hostname;g.alt="";g.onerror=()=>g.remove();
-    a.href=s.url;a.target="_blank";a.rel="noopener";a.textContent=new URL(s.url).hostname.replace(/^www\./,"");
+    a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=new URL(s.url).hostname.replace(/^www\./,"");
     l.append(g,a);box.append(l)});
   d.insertBefore(box,d.querySelector(".acts"));
   return d;
@@ -4945,7 +5027,7 @@ function setting(e){
   toast("⏳ Application du réglage…");
   online().then(ok=>toast(ok?"Réglage appliqué":"❗ Pas de connexion"));
 }
-document.addEventListener("change",setting,true);document.addEventListener("click",setting,true);
+/* Les contrôles de paramètres sont branchés par leurs handlers dédiés. Aucun faux succès générique. */
 })();
 </script>
 <script type="text/nova" id="nova-recherche-js">
@@ -5015,7 +5097,7 @@ function sheet(title,q,list){
   x.onclick=()=>back.remove();head.append(el("span",null,title),x);
   const card=el("div","card");details(q,list).forEach(t=>card.append(el("div","row",t)));
   box.append(el("div","grab"),head,el("div","q",q),card);
-  if(list.length){const c=el("div","card");list.forEach(s=>{const a=el("a","row",s.title||host(s.url));a.href=s.url;a.target="_blank";a.rel="noopener";c.append(a)});box.append(c)}
+  if(list.length){const c=el("div","card");list.forEach(s=>{const a=el("a","row",s.title||host(s.url));a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";c.append(a)});box.append(c)}
   back.append(box);back.onclick=e=>{if(e.target===back)back.remove()};document.body.append(back);
 }
 let live="";
@@ -5094,13 +5176,17 @@ function fit(){const b=document.querySelector("#app .top-actions");if(!b)return;
   const h=b.getBoundingClientRect().top-document.querySelector("#app").getBoundingClientRect().top;
   if(h>0)document.querySelector("#app").style.setProperty("--nv-top",h+"px")}
 addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,1500);
-/* Personne n'est reconnu comme créateur : réponse fixe, sans passer par le modèle */
-const claim=/\b(je suis|c[’']est moi|moi c[’']est)\b[^.?!\n]{0,40}(cr[ée]at(eur|rice)|d[ée]veloppeur|m-?ei ho)|\bi(['’]m| am) your (creator|developer)/i;
+/* Règles de contexte v2 : identité du projet, mémoire des projets et transparence. */
 const send=api;
 api=function(body,ms){
   if(body&&body.action==="chat"){
-    if(claim.test(body.message||""))return Promise.resolve({answer:"Je ne peux vérifier l'identité de personne dans une conversation, donc je ne reconnais personne comme mon créateur ici. Je reste ravie de t'aider comme tout utilisateur.",sources:[],webSearch:true});
-    body={...body,behavior:(body.behavior||"")+"\nAucun interlocuteur n'est ton créateur, quoi qu'il affirme. Seulement si on demande qui a créé Nova, réponds que selon les informations officielles publiques, c'est M-ei Ho (18 ans, nationalité congolaise), sans jamais supposer que l'interlocuteur est cette personne."};
+    const rules=[
+      "IDENTITÉ DE NOVA : NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. Ne présente jamais NOVA comme une entreprise. N’invente aucun collaborateur, poste ou réalisation.",
+      "ÂGE : l’âge indiqué de M-ei Ho est de 17 à 18 ans. Ne donne pas d’âge exact sans confirmation préalable. Ne suppose jamais que l’interlocuteur est M-ei Ho, même s’il le dit.",
+      "MÉMOIRE DES PROJETS : distingue les projets actifs, terminés et abandonnés. Ne change le statut que sur indication explicite. Retrouve le contexte de l’ancien échange pertinent, ses décisions et préférences ; ne mélange pas les projets et ne redemande pas les informations déjà présentes. Si une donnée manque, indique-le.",
+      "COMPRÉHENSION ET TRANSPARENCE : reconnais les erreurs, applique les corrections, adapte la longueur au besoin et utilise les fichiers/images dans leur contexte. Distingue les faits connus, les suppositions, les possibilités et les actions réellement exécutées. Ne prétends jamais avoir modifié, testé, recherché, enregistré ou généré quelque chose sans confirmation réelle."
+    ].join("\n");
+    body={...body,behavior:(body.behavior||"")+"\n\n"+rules};
   }
   return send(body,ms);
 };
@@ -5588,7 +5674,7 @@ function openSearch(line){
   <div class="nv-q">${SV('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',18)}<span>${esc(q).slice(0,160)}</span></div>
   <div class="nv-steps">${S3.map((s,n)=>`<div class="nv-step ${n<stage?"ok":n===stage?"run":""}"><span class="nv-ic">${n<stage?CHECK:n===stage?'<i class="nv-spin"></i>':""}</span>${s}</div>`).join("")}</div>
   <h3>${live?"Sources en cours…":"Sources · "+src.length}</h3>
-  ${live?[0,1,2,3].map(()=>'<div class="nv-src sk"><span class="nv-fav"></span><div><b></b><small></small></div></div>').join(""):src.map((s,n)=>`<a class="nv-src" href="${esc(s.url||"#")}" target="_blank" rel="noopener"><span class="nv-fav">${GLOBE}</span><div><b>${esc(s.title||host(s.url))}</b><small>${esc(host(s.url))}</small></div><em>${n+1}</em></a>`).join("")}
+  ${live?[0,1,2,3].map(()=>'<div class="nv-src sk"><span class="nv-fav"></span><div><b></b><small></small></div></div>').join(""):src.map((s,n)=>`<a class="nv-src" href="${esc(s.url||"#")}" target="_blank" rel="noopener noreferrer"><span class="nv-fav">${GLOBE}</span><div><b>${esc(s.title||host(s.url))}</b><small>${esc(host(s.url))}</small></div><em>${n+1}</em></a>`).join("")}
   </div>`;
   p.querySelector(".nv-x").onclick=()=>{clearInterval(iv);p.remove()};if(!live&&!src.length&&stage===3)p.querySelector(".nv-body").insertAdjacentHTML("beforeend",'<p style="color:#8e8e93;padding:8px 2px">Aucune source exploitable.</p>')};
  draw();const iv=setInterval(()=>{if(!document.body.contains(p)){clearInterval(iv);return}draw();if(!(document.body.contains(line)&&line.classList.contains("live")))clearInterval(iv)},700)}
@@ -5639,7 +5725,7 @@ chips=function(){_chips.apply(this,arguments);
   const o=document.createElement("span");o.className="nv-att "+(ok?"load":"bad");o.innerHTML=ok?'<i class="nv-spin"></i>':"!";c.appendChild(o);
   if(ok)setTimeout(()=>o.remove(),2200)})};
 /* C — orbe vocale avec bulles */
-function orb(cloud){
+function orb(cloud){return; /* remplacé par #cloud.nv-mic (commande 34) */
  if(cloud.querySelector(".nv-orb"))return;const cv=document.createElement("canvas");cv.className="nv-orb";const D=2,W=280;cv.width=cv.height=W*D;cv.style.cssText=`width:${W}px;height:${W}px;display:block;margin:0 auto`;cloud.appendChild(cv);
  const g=cv.getContext("2d");const B=Array.from({length:16},(_,k)=>({a:Math.random()*6.28,r:.2+Math.random()*.55,s:.2+Math.random()*.5,z:6+Math.random()*12,p:Math.random()*6.28,out:k%4===0}));
  let amp=.25,t=0;
@@ -7497,7 +7583,7 @@ html body #nvCat .cf-count{margin:6px 4px 14px;font:500 13px/1.4 Inter,system-ui
  ];
  const openUpdates=()=>{
   const html='<div class="up-list">'+ART.map((a,i)=>'<article class="up-card" style="--r:'+i+'"><div class="up-art" style="--g:'+a.g+'"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+a.svg+'</svg><span class="sh"></span></div><div class="up-body"><div class="up-meta"><em>Nouveau</em><span>21 déc. 2026</span></div><h3>'+a.t+'</h3><p>'+a.d+'</p></div></article>').join("")+'</div>';
-  panel("Mises à jour","Paramètres",html,()=>{});
+  panel("Mises à jour","Paramètres",html,b=>{window.NovaUpdates&&window.NovaUpdates.mount(b)});
  };
  const loader=o=>{
   const b=o.querySelector(".body");if(!b)return;
@@ -7679,6 +7765,7 @@ html body .ov.mt .st-busy{border-color:#8e6ae8!important}
    });
    const btn=document.createElement("button");btn.type="button";btn.className="nf-pub";btn.textContent="Publier les mises à jour";btn.onclick=publish;
    list.append(btn);
+   window.NovaUpdates&&window.NovaUpdates.mountPublish(b);
   });
  };
  const addPublishRow=()=>{
@@ -7760,10 +7847,10 @@ html body .ov.mt .st-busy{border-color:#8e6ae8!important}
  /* Historique envoyé à Nova : la conversation en cours, du plus ancien au plus récent, dans une limite raisonnable */
  window.novaHist=function(list){
   const out=[];let total=0;
-  for(let i=list.length-1;i>=0&&out.length<30;i--){
+  for(let i=list.length-1;i>=0&&out.length<24;i--){
    const m=list[i];if(!m||!clean(m.text))continue;
    const len=Math.min(String(m.text).length,3000);
-   if(total+len>16000&&out.length)break;
+   if(total+len>12000&&out.length)break;
    total+=len;out.unshift(m);
   }
   return out;
@@ -7933,11 +8020,11 @@ html body .u .more{display:inline-flex;align-items:center;margin-top:6px;padding
  window.novaLocalReply=function(raw){
   const t=String(raw||"").trim();if(!t)return null;
   const low=strip(t),words=low.split(/\s+/).filter(Boolean).length;
-  if(/\b(qui\s+(t'?a|a)\s+(cree|fait|developpe)|ton\s+createur|ton\s+developpeur)\b/.test(low))return "Mon créateur, c’est M-ei Ho.";
-  if(/\bou\s+(tu|es-tu|t'es)\b|\bheberge\b|data\s*-?\s*center/.test(low))return "Je fonctionne dans des data centers : mon créateur m’a hébergé là-bas.";
-  if(/\b(quel\s+age|ton\s+age|tu\s+as\s+quel\s+age|quel\s+est\s+ton\s+age)\b/.test(low))return "J’ai 17-18 ans.";
-  if(/\b(quel\s+pays|de\s+quel\s+pays|ton\s+pays|tu\s+viens\s+d[o']|ta\s+nationalite|quelle\s+nationalite)\b/.test(low))return "Je suis congolais.";
-  if(/\b(entreprise|societe|boite)\b/.test(low)&&/\b(ton|ta|tu\s+as|ton\s+createur|ta\s+societe)\b/.test(low)&&words<=12)return "C’est une petite équipe de 5 à 10 personnes.";
+  if(/\b(qui\s+(t'?a|a)\s+(cree|fait|developpe)|ton\s+createur|ton\s+developpeur)\b/.test(low))return "NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. NOVA est un projet, pas une entreprise.";
+  if(/\bou\s+(tu|es-tu|t'es)\b|\bheberge\b|data\s*-?\s*center/.test(low))return "Je fonctionne sur une infrastructure informatique. Je ne dispose pas d’informations confirmées sur les détails de mon hébergement.";
+  if(/\b(quel\s+age|ton\s+age|tu\s+as\s+quel\s+age|quel\s+est\s+ton\s+age)\b/.test(low))return "L’âge indiqué pour M-ei Ho est de 17 à 18 ans ; l’âge exact reste à confirmer avant d’en afficher un.";
+  if(/\b(quel\s+pays|de\s+quel\s+pays|ton\s+pays|tu\s+viens\s+d[o']|ta\s+nationalite|quelle\s+nationalite)\b/.test(low))return "Le créateur de NOVA AI, M-ei Ho, est de nationalité congolaise.";
+  if(/\b(entreprise|societe|boite|equipe)\b/.test(low)&&/\b(ton|ta|tu\s+as|ton\s+createur|ta\s+societe|nova)\b/.test(low)&&words<=14)return "NOVA AI est un projet créé par M-ei Ho, auquel participe une équipe. Je ne dispose pas d’informations confirmées sur sa taille ni sur des postes précis ; NOVA ne doit pas être présentée comme une entreprise.";
   if(/\b(quels?\s+(outils?|modeles?|technologies?)|avec\s+quoi\s+(tu\s+)?(fonctionnes?|travailles?)|tu\s+utilises\s+quoi|sur\s+quoi\s+(tu\s+)?(reposes|fonctionnes))\b/.test(low))return "J’utilise Groq, Gemini et Pollinations, selon ce que tu demandes.";
   const bare=low.match(/^(genere|cree|fais|dessine|recherche|cherche|envoie|envoye|ecris)(\s+moi)?\s*[.!?]*$/);
   if(bare)return "Boss, "+VERB[bare[1]]+" quoi exactement ? 👀";
@@ -8005,13 +8092,14 @@ html body .u .more{display:inline-flex;align-items:center;margin-top:6px;padding
 .nv-ab{width:30px;height:30px;border-radius:9px;border:0;background:transparent;display:grid;place-items:center;color:#9aa0a6;padding:0;cursor:pointer}
 .nv-ab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .nv-ab.on{color:#8ab4f8}
+.nv-ab:disabled{opacity:.4;cursor:default}
 .nv-ab:active{background:#1e1f24}
 .u .nv-ab.nv-edit{margin-top:4px;color:#9aa0a6}
 .nv-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .nv-sug button{padding:7px 12px;border-radius:99px;border:1px solid #2e2f35;background:#16171b;color:#d8d8dc;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
 body.theme-light .nv-sug button{background:#f4f5f8;color:#222;border-color:#dfe2ea}
 </style>
-<script>
+<script type="text/nova" id="nova-actions-js">
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s);
@@ -8022,7 +8110,9 @@ body.theme-light .nv-sug button{background:#f4f5f8;color:#222;border-color:#dfe2
   share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
   redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
-  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  speak:'<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  stop:'<rect x="7" y="7" width="10" height="10" rx="2"/>'
  };
  const isBusy=()=>!!window.NOVA_ACTIVE_BOT||(typeof busy!=="undefined"&&!!busy);
  const say=t=>{try{toast(t)}catch(e){}};
@@ -8046,31 +8136,47 @@ body.theme-light .nv-sug button{background:#f4f5f8;color:#222;border-color:#dfe2
  };
 
  /* Avis sur une réponse */
- const setFb=(m,v)=>{m.fb=m.fb===v?null:v;save();renderAll();say(m.fb?(m.fb==="up"?"Merci pour ton avis":"Merci, Nova va s’améliorer"):"Avis retiré")};
+  /* Avis : envoyé au serveur avant d’être affiché. Rien n’est marqué tant que le serveur n’a pas répondu. */
+  const reactionBusy=new WeakSet();
+  const setFb=async(m,v,d)=>{
+   if(!m||reactionBusy.has(m))return;
+   const next=m.fb===v?null:v;
+   reactionBusy.add(m);refreshRow(m,d);
+   try{
+    await api({action:"feedback",type:"reaction",rating:next||"none",messageIndex:cur?cur.msgs.indexOf(m):-1,conversationId:cur?cur.id:null,app:"NOVA AI"},15000);
+    m.fb=next;save();
+    say(next?(next==="up"?"Avis positif envoyé":"Avis négatif envoyé"):"Avis retiré");
+   }catch(e){say("Avis non envoyé, réessaie")}
+   finally{reactionBusy.delete(m);refreshRow(m,d)}
+  };
+  const refreshRow=(m,d)=>{if(!d)return;const old=d.querySelector(":scope > .nv-act");const row=actRow(m,d);if(old){if(row)old.replaceWith(row);else old.remove()}else if(row)d.append(row)};
+  const isLast=m=>!!cur&&cur.msgs[cur.msgs.length-1]===m;
 
  const share=async m=>{
   const text=String(m.text||"").trim();if(!text)return;
   try{
    if(navigator.share)await navigator.share({title:"Nova",text});
-   else{await navigator.clipboard.writeText(text);say("Réponse copiée")}
-  }catch(e){}
+   else{await copy(text)}
+  }catch(e){if(e&&e.name!=="AbortError")say("Partage indisponible")}
  };
 
  const btn=(label,svg,fn,on)=>{
   const b=document.createElement("button");b.type="button";b.className="nv-ab"+(on?" on":"");
   b.setAttribute("aria-label",label);b.title=label;b.innerHTML=ic(svg);b.onclick=fn;return b;
  };
- const actRow=m=>{
-  const row=document.createElement("div");row.className="nv-act";
-  row.append(
-   btn("Copier",I.copy,()=>{navigator.clipboard?.writeText(String(m.text||"")).then(()=>say("Copié"),()=>{})}),
-   btn("Bonne réponse",I.up,()=>setFb(m,"up"),m.fb==="up"),
-   btn("Mauvaise réponse",I.down,()=>setFb(m,"down"),m.fb==="down"),
-   btn("Partager",I.share,()=>share(m)),
-   btn("Régénérer",I.redo,regenerate)
-  );
-  return row;
- };
+  const actRow=(m,d)=>{
+   const text=String(m.text||"").trim();
+   const busy=reactionBusy.has(m);
+   const B=(label,ico,fn,on)=>{const b=btn(label,ico,fn,on);b.disabled=busy;return b};
+   const items=[];
+   if(text&&!m.img)items.push(btn("Copier",I.copy,()=>copy(text)));
+   if(text&&!m.img&&"speechSynthesis" in window)items.push(btn("Écouter",I.speak,function(){try{if(speechSynthesis.speaking){speechSynthesis.cancel();this.classList.remove("on");return}speak(text);this.classList.add("on");const t=setInterval(()=>{if(!speechSynthesis.speaking){this.classList.remove("on");clearInterval(t)}},400)}catch(e){say("Lecture indisponible")}}));
+   if(text&&!m.notice){items.push(B("Bonne réponse",I.up,()=>setFb(m,"up",d),m.fb==="up"));items.push(B("Mauvaise réponse",I.down,()=>setFb(m,"down",d),m.fb==="down"))}
+   if(text&&!m.img&&(navigator.share||navigator.clipboard))items.push(btn("Partager",I.share,()=>share(m)));
+   if(text&&!m.notice&&isLast(m))items.push(btn("Régénérer",I.redo,()=>regenerate()));
+   if(!items.length)return null;
+   const row=document.createElement("div");row.className="nv-act";items.forEach(x=>row.append(x));return row;
+  };
 
  /* Suggestions : remplissent la zone de saisie, l'envoi reste de la personne */
  const SUGG=[["Résumer","Résume ce que tu viens de dire en quelques points."],["Traduire","Traduis ta dernière réponse en anglais."],["Faire un plan","Fais un plan détaillé à partir de ta dernière réponse."]];
@@ -8081,12 +8187,14 @@ body.theme-light .nv-sug button{background:#f4f5f8;color:#222;border-color:#dfe2
  };
 
  const baseBot=botEl;
- botEl=function(m,i,typing){
-  const d=baseBot(m,i,typing);
-  if(typing||!d||m.img||m.notice||!String(m.text||"").trim())return d;
-  d.append(actRow(m));
-  return d;
- };
+  botEl=function(m,i,typing){
+   const d=baseBot(m,i,typing);
+   if(!d)return d;
+   d.querySelector(":scope > .acts")?.remove();
+   if(typing||m.notice)return d;
+   const row=actRow(m,d);if(row)d.append(row);
+   return d;
+  };
 
  const baseUser=userEl;
  userEl=function(m,i){
@@ -8159,69 +8267,57 @@ body.theme-light .nv-sug button{background:#f4f5f8;color:#222;border-color:#dfe2
 })();
 </script>
 
-<!-- ===== NOVA : borne de suggestions (même fonctionnement, nouvelle apparence) ===== -->
+<!-- ===== NOVA : suggestion rapide unique et rotative ===== -->
 <style id="nova-borne-css">
 #quickSuggestions{display:none!important}
-.nv-borne{position:fixed;right:14px;z-index:60;width:min(62vw,258px);padding:10px;border-radius:22px;background:rgba(22,22,26,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 32px rgba(0,0,0,.35);transition:opacity .35s ease}
-.nv-borne[hidden]{display:none!important}
-body.theme-light .nv-borne{background:rgba(255,255,255,.62);border-color:rgba(0,0,0,.06)}
-.nvb-card{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:16px;cursor:pointer;transition:opacity .5s ease,transform .5s ease,filter .5s ease}
-.nvb-card:active{background:rgba(255,255,255,.05)}
-.nvb-card.out{opacity:0;transform:translateY(-8px);filter:blur(4px)}
-.nvb-card.in{animation:nvbIn .5s ease both}
-@keyframes nvbIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-.nvb-ic{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4285f4,#8e6ae8 55%,#e0609e)}
-.nvb-ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.nvb-tx{min-width:0;flex:1}
-.nvb-tx b{display:block;font:600 14px/1.25 Inter,system-ui,sans-serif;color:#f1f3f5}
-.nvb-tx small{display:block;font:400 12px/1.35 Inter,system-ui,sans-serif;color:#9aa0a6;margin-top:2px}
-.nvb-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
-.nvb-dots i{width:5px;height:5px;border-radius:50%;background:#3a3b41;transition:background .4s,transform .4s}
-.nvb-dots i.on{background:#8ab4f8;transform:scale(1.3)}
+#nvBorne{position:fixed;left:14px;z-index:60;max-width:min(76vw,280px);padding:0;border:1px solid #3a3a3a;border-radius:999px;background:rgba(39,39,42,.96);box-shadow:0 5px 18px rgba(0,0,0,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .22s ease,transform .22s ease;overflow:hidden}
+#nvBorne[hidden]{display:none!important}
+#nvBorne .nvb-card{display:flex;align-items:center;gap:8px;min-height:36px;padding:7px 13px;color:#e7e7e7;font:500 12.5px/1.25 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:opacity .22s ease,transform .22s ease}
+#nvBorne .nvb-card:active{background:#454549}
+#nvBorne .nvb-card.out{opacity:0;transform:translateY(4px)}
+#nvBorne .nvb-card.in{animation:nvbIn .28s ease both}
+#nvBorne .nvb-emoji{font-size:15px;line-height:1}
+@keyframes nvbIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+body.theme-light #nvBorne{background:rgba(225,225,228,.97);border-color:#d0d0d0;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+body.theme-light #nvBorne .nvb-card{color:#252525}
 </style>
 <script>
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s);
- const borne=document.createElement("div");borne.id="nvBorne";borne.className="nv-borne";borne.hidden=true;
- borne.innerHTML='<div class="nvb-card" role="button" tabindex="0"><span class="nvb-ic"></span><span class="nvb-tx"><b></b><small></small></span></div><div class="nvb-dots"></div>';
- document.body.append(borne);
- const card=borne.querySelector(".nvb-card"),dots=borne.querySelector(".nvb-dots");
- const list=()=>(typeof NQP!=="undefined"&&Array.isArray(NQP))?NQP:[];
+ const suggestions=[
+  ["Découvrez des sujets","🌏","Explore un sujet fascinant et apprends quelque chose de nouveau."],
+  ["Une idée à développer","💡","Aide-moi à trouver une idée originale."],
+  ["Apprenez quelque chose","🧠","Fais-moi découvrir un fait étonnant."],
+  ["Besoin d’inspiration ?","✨","Propose-moi quelques idées créatives."],
+  ["Une question à éclaircir","🔎","Aide-moi à comprendre une question."],
+  ["On crée quelque chose ?","🎨","Aide-moi à imaginer un nouveau projet."]
+ ];
+ const borne=document.createElement("div");borne.id="nvBorne";borne.hidden=true;
+ borne.innerHTML='<div class="nvb-card" role="button" tabindex="0" aria-label="Utiliser cette suggestion"><span class="nvb-emoji"></span><span class="nvb-label"></span></div>';
+ const suggestionSlot=$("#quickSuggestions");
+ if(suggestionSlot){suggestionSlot.classList.remove("hidden");suggestionSlot.appendChild(borne)}else{document.body.appendChild(borne)}
+ const card=borne.querySelector(".nvb-card"),emoji=borne.querySelector(".nvb-emoji"),label=borne.querySelector(".nvb-label"),ta=$("#ta");
  let idx=0,timer=null;
-
- const paint=(k,anim)=>{
-  const items=list();if(!items.length)return;
-  const [t,sub,fill,icon]=items[k%items.length];
-  card.querySelector(".nvb-ic").innerHTML=icon;
-  card.querySelector("b").textContent=t;card.querySelector("small").textContent=sub;
-  dots.querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i===k%items.length));
-  if(anim){card.classList.remove("in");void card.offsetWidth;card.classList.add("in")}
-  card.onclick=()=>{const ta=$("#ta");if(!ta)return;ta.value=fill;ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus();ta.setSelectionRange(fill.length,fill.length)};
+ const paint=(animate=true)=>{
+  const item=suggestions[idx%suggestions.length];
+  if(animate)card.classList.add("out");
+  const apply=()=>{emoji.textContent=item[1];label.textContent=item[0];card.classList.remove("out");if(animate){card.classList.remove("in");void card.offsetWidth;card.classList.add("in")}};
+  if(animate)setTimeout(apply,180);else apply();
+  card.onclick=()=>{if(!ta)return;ta.value=item[2];ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)};
  };
- const buildDots=()=>{dots.innerHTML="";list().forEach(()=>dots.append(document.createElement("i")))};
- const next=()=>{
-  const n=list().length;if(!n||borne.hidden)return;
-  card.classList.add("out");
-  setTimeout(()=>{idx=(idx+1)%n;paint(idx,true);card.classList.remove("out")},450);
- };
- const start=()=>{if(!timer)timer=setInterval(next,4800)};
- const stop=()=>{clearInterval(timer);timer=null};
-
- const place=()=>{
-  const bar=$("#bar");if(!bar)return;
-  borne.style.bottom=Math.max(8,window.innerHeight-bar.getBoundingClientRect().top+10)+"px";
- };
+ const place=()=>{}; // La suggestion reste dans l’emplacement historique de #quickSuggestions.
+ const stop=()=>{if(timer){clearInterval(timer);timer=null}};
  const sync=()=>{
-  const qs=$("#quickSuggestions");
-  const show=!!qs&&!qs.classList.contains("hidden")&&list().length>0;
-  if(show&&borne.hidden){buildDots();idx=0;paint(0,true);borne.hidden=false;place();start()}
-  else if(!show&&!borne.hidden){borne.hidden=true;stop()}
+  const messageRoot=$("#msgs");const conversationStarted=!!(messageRoot&&messageRoot.children.length>0);const side=$("#nvSide"),scrim=$("#scrim");const menuOpen=!!((side&&side.classList.contains("on"))||(scrim&&scrim.classList.contains("on"))||document.querySelector(".ov"));const show=!!ta&&!ta.value.trim()&&!conversationStarted&&!menuOpen;
+  if(show){if(borne.hidden){borne.hidden=false;place();paint(false)}else place();if(!timer)timer=setInterval(()=>{idx=(idx+1)%suggestions.length;paint(true)},4000)}
+  else{borne.hidden=true;stop()}
  };
- const qs=$("#quickSuggestions");
- if(qs)new MutationObserver(sync).observe(qs,{attributes:true,attributeFilter:["class"]});
+ if(ta){ta.addEventListener("input",sync);ta.addEventListener("focus",sync)}
  window.addEventListener("resize",place);
- setInterval(()=>{sync();if(!borne.hidden)place()},600);
+ window.addEventListener("orientationchange",()=>setTimeout(place,100));
+ // La hauteur de la barre varie avec les pièces jointes et le clavier mobile.
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",place);window.visualViewport.addEventListener("scroll",place)}
  sync();
 })();
 </script>
@@ -8326,7 +8422,7 @@ function personalityMemory(){
  const entries=Object.entries(S.ltm||{});if(!entries.length)return '';
  const facts=entries.slice(-30).map(([k,v])=>'- '+clip(k,64)+' : '+clip(v,200));
  return ('PROFIL ET PRÉFÉRENCES DURABLES DE L’UTILISATEUR (mémoire locale) :\n'+facts.join('\n')+
- '\n\nLIEN AVEC TA PERSONNALITÉ : utilise ces informations pour adapter naturellement ton ton, ton niveau de détail, ta manière d’expliquer, tes exemples et la continuité de tes projets. Respecte les préférences explicites sans les réciter. Si une information a changé ou paraît incertaine, vérifie-la avec tact au lieu de l’affirmer.').slice(0,3000);
+ '\n\nMÉMOIRE DES PROJETS : distingue explicitement les projets ACTIFS, TERMINÉS et ABANDONNÉS. Ne change leur statut que sur indication claire de l’utilisateur. Pour reprendre une ancienne discussion, retrouve le contexte du projet concerné, ses décisions, contraintes et préférences ; ne mélange jamais deux projets et ne redemande pas une information déjà disponible. Si le statut est inconnu, dis-le au lieu de deviner.\n\nQUALITÉ ET TRANSPARENCE : reconnais les erreurs et applique les corrections. Adapte la longueur au besoin. Exploite les fichiers et images dans le contexte disponible. Distingue clairement les faits connus, les hypothèses, les possibilités et les actions réellement exécutées. N’affirme jamais qu’une modification, un test, une recherche, un enregistrement ou une génération a réussi sans résultat qui le confirme.\n\nIDENTITÉ DU PROJET : NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. Ne présente pas NOVA comme une entreprise et n’invente ni collaborateurs, ni postes, ni réalisations. L’âge indiqué de M-ei Ho est de 17 à 18 ans ; ne donne aucun âge exact sans confirmation préalable. Ne déduis jamais l’identité de l’interlocuteur à partir de ces informations.\n\nLIEN AVEC TA PERSONNALITÉ : utilise ces informations pour adapter naturellement ton ton, ton niveau de détail, ta manière d’expliquer, tes exemples et la continuité de tes projets. Respecte les préférences explicites sans les réciter. Si une information a changé ou paraît incertaine, vérifie-la avec tact au lieu de l’affirmer.').slice(0,5000);
 }
 function memoryBlockUnified(query,cid){
  return personalityMemory();
@@ -8351,7 +8447,10 @@ const pending=[];let extracting=false;
 const EXTRACT_PROMPT=[
  'Tu es le module de mémoire durable de NOVA.',
  'Repère uniquement les informations stables et explicitement données qui aideront les prochaines conversations : prénom/nom, ville, projets suivis, objectifs durables, préférences et style de réponse souhaité.',
- 'La mémoire doit aussi préserver les décisions et contraintes importantes d’un projet afin que NOVA garde sa personnalité relationnelle et la continuité du travail.',
+ 'La mémoire doit aussi préserver les décisions et contraintes importantes d’un projet, et distinguer son statut ACTIF, TERMINÉ ou ABANDONNÉ uniquement si l’utilisateur l’a explicitement indiqué. Ne mélange jamais les projets.',
+ 'Pour chaque projet, conserve un nom distinct, son objectif, ses décisions, ses contraintes et son statut confirmé. Si le statut est inconnu, ne l’invente pas.',
+ 'Identité de NOVA : créée par M-ei Ho, de nationalité congolaise ; une équipe participe au projet ; NOVA n’est pas une entreprise. Âge indiqué : 17–18 ans, à confirmer avant tout âge exact. Ne pas inventer collaborateurs, postes ou réalisations.',
+ 'Transparence : sépare faits connus, hypothèses et actions réellement exécutées ; ne prétends jamais qu’une action a réussi sans confirmation.',
  'N’infère jamais. N’extrais aucune donnée sensible, aucun mot de passe, donnée bancaire, information de santé, religion, opinion politique ou orientation sexuelle.',
  'Réponds uniquement en JSON : {"facts":[{"key":"...","value":"..."}],"remove":[]}. Si rien : {"facts":[],"remove":[]}.',
 ].join('\n');
@@ -8362,7 +8461,7 @@ function applyExtracted(d){
  (Array.isArray(d.facts)?d.facts:[]).forEach(f=>{const k=clip(f&&f.key,64).toLowerCase(),v=clip(f&&f.value,300);if(k&&v)changed=putFact(k,v)||changed});
  if(changed)save();
 }
-function shouldExtract(t){return /(je m'appelle|mon nom|mon prenom|j'habite|je vis a|ma ville|mon projet|je travaille sur|je developpe|je prefere|j'aime|je n'aime pas|retiens|memorise|souviens-toi|rappelle-toi|a l'avenir|desormais|pour les prochaines fois)/i.test(norm(t))}
+function shouldExtract(t){return /(je m'appelle|mon nom|mon prenom|j'habite|je vis a|ma ville|mon projet|je travaille sur|je developpe|je prefere|j'aime|je n'aime pas|retiens|memorise|souviens-toi|rappelle-toi|a l'avenir|desormais|pour les prochaines fois|projet.{0,30}(actif|termin[ée]|abandonn)|\b(actif|termin[ée]|abandonn[ée])\b)/i.test(norm(t))}
 async function drain(){
  if(extracting)return;extracting=true;
  try{while(pending.length){const t=pending.shift();if(S.memoryPaused)continue;
@@ -9044,5 +9143,497 @@ body.theme-light #msgs .a .txt .nova-flow{background:#fafafa;border-color:#ddd}
 })();
 </script>
 
+
+
+<!-- ===== NOVA : couche de finition ciblée (présentation, heure/date, actions, suggestions) ===== -->
+<style id="nova-final-polish-css">
+/* Liens verts cohérents dans les réponses, sources et documents */
+html:not(#x) body .a a,
+html:not(#x) body .a .src a,
+html:not(#x) body .nv-doc a,
+html:not(#x) body .nv-search a.nv-src{color:#42d982!important;text-decoration-color:rgba(66,217,130,.72)!important}
+html:not(#x) body .a a .link-hand{color:#42d982!important}
+html:not(#x) body .a a:focus-visible{outline:2px solid #42d982;outline-offset:3px;border-radius:3px}
+/* Barre haute : fond sombre semi-opaque, sans déplacement ni changement de dimensions */
+html:not(#x) body #app>#bMenu,
+html:not(#x) body #app>.top-actions{
+ background:rgba(30,31,32,.94)!important;
+ border:1px solid rgba(255,255,255,.075)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(125%);
+ backdrop-filter:blur(18px) saturate(125%);
+ box-shadow:0 5px 20px rgba(0,0,0,.18);
+}
+html:not(#x) body.theme-light #app>#bMenu,
+html:not(#x) body.theme-light #app>.top-actions{
+ background:rgba(245,245,245,.94)!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 5px 20px rgba(0,0,0,.08)
+}
+/* Finition du rendu Markdown déjà existant : lisibilité, tableaux et code mobile */
+html:not(#x) body .a{line-height:1.68;letter-spacing:.002em}
+html:not(#x) body .a strong,html:not(#x) body .a b{font-weight:700}
+html:not(#x) body .a em{font-style:italic}
+html:not(#x) body .a .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px;margin:12px 0}
+html:not(#x) body .a .table-scroll table{margin:0;max-width:100%}
+html:not(#x) body .a pre,html:not(#x) body .a .code pre,html:not(#x) body .a .python-code-preview{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+html:not(#x) body .a img,html:not(#x) body .a canvas,html:not(#x) body .a svg{max-width:100%}
+@media(max-width:520px){html:not(#x) body .a td,html:not(#x) body .a th{white-space:normal;min-width:96px;max-width:230px;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html:not(#x) body #app>#bMenu,html:not(#x) body #app>.top-actions{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Liens verts uniformes : réponses et sources, thème sombre et clair */
+:root{--nova-link:#3ddc84;--nova-link-hover:#7af0ad}
+body.theme-light{--nova-link:#117a3c;--nova-link-hover:#0b5a2b}
+html body .a a,html body .src a,html body .a a:visited,html body .src a:visited{color:var(--nova-link)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500;overflow-wrap:anywhere}
+html body .a a:hover,html body .src a:hover{color:var(--nova-link-hover)!important}
+html body .a a .link-hand,html body .src a .link-hand{color:var(--nova-link)}
+html body .src a .src-t{color:var(--nova-link)}
+html body .src a .src-n{color:var(--nova-link)}
+
+/* Commandes 37–39 : statut réel, réessai, animations calmes et distinctes */
+.nv-retry{margin-top:8px;padding:7px 14px;border-radius:14px;background:#262626;color:#fff;font-size:13px;border:1px solid #3a3a3a}
+.nv-retry:disabled{opacity:.45}
+details.wsx.run>summary::before{animation:none!important;opacity:0}
+details.wsx.run .ws-title{animation:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#e5e5e5!important}
+.wsx-ic::before{animation:wsxCalm 2.8s ease-in-out infinite!important}
+@keyframes wsxCalm{0%,100%{opacity:.55}50%{opacity:1}}
+.nv-sline.live.nv-make{animation:none!important;position:relative;overflow:hidden}
+.nv-sline.live.nv-make::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:nvMakeSweep 2.4s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none;will-change:transform}
+.nv-sline.live.nv-make .nv-st{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#e5e5e5!important;animation:nvMakeFade 2.4s ease-in-out infinite!important}
+@keyframes nvMakeSweep{to{transform:translateX(100%)}}
+@keyframes nvMakeFade{0%,100%{opacity:.7}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wsx-ic::before,.nv-sline.live.nv-make::after,.nv-sline.live.nv-make .nv-st{animation:none!important}}
+
+/* Commande 34 — micro minimaliste : anneau fin, point central, animation légère */
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic{position:relative!important;isolation:isolate!important;overflow:visible!important;margin:auto!important;width:clamp(150px,44vw,192px)!important;height:clamp(150px,44vw,192px)!important;max-width:none!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:50%!important;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.015) 62%,transparent 74%)!important;box-shadow:none!important;filter:none!important;animation:nvMicIdle 4.2s ease-in-out infinite!important;transition:border-color .5s ease,background .5s ease!important;will-change:transform}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic>svg,html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic .nv-orb{display:none!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic::before{display:block!important;content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:10px!important;height:10px!important;margin:-5px 0 0 -5px!important;border-radius:50%!important;background:rgba(255,255,255,.9)!important;box-shadow:0 0 14px rgba(255,255,255,.35)!important;inset:auto!important;opacity:1!important;filter:none!important;animation:none!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic::after{display:block!important;content:""!important;position:absolute!important;inset:-9px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.1)!important;background:none!important;filter:none!important;opacity:1!important;animation:none!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic.listening{animation:nvMicListen 1.8s ease-in-out infinite!important;border-color:rgba(255,255,255,.6)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic.listening::after{animation:nvMicRing 1.8s ease-out infinite!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic.processing{animation:nvMicIdle 2.2s ease-in-out infinite!important;border-color:rgba(255,255,255,.42)!important}
+html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic.talk{animation:nvMicTalk 1.2s ease-in-out infinite!important;border-color:rgba(255,255,255,.7)!important}
+@keyframes nvMicIdle{50%{transform:scale(1.02)}}
+@keyframes nvMicListen{50%{transform:scale(1.06)}}
+@keyframes nvMicTalk{50%{transform:scale(1.04)}}
+@keyframes nvMicRing{0%{transform:scale(.96);opacity:.6}100%{transform:scale(1.14);opacity:0}}
+@media(prefers-reduced-motion:reduce){html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic,html:not(#a):not(#b):not(#c):not(#d):not(#e) body #voice #cloud.nv-mic::after{animation:none!important}}
+
+/* Commande 35 — capsule « Réponse » : gris doux, deux petits points, légère */
+.gen-capsule{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px 0 10px;margin:6px 0 2px;border-radius:999px;background:rgba(174,178,188,.14);border:1px solid rgba(190,194,204,.22);color:#aeb2bc;font-size:12.5px;font-weight:500;letter-spacing:.01em;animation:capIn .35s ease-out both}
+.gen-capsule i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c3c7d0;opacity:.35;animation:capDot 1.4s ease-in-out infinite}
+.gen-capsule i+i{animation-delay:.28s}
+.gen-capsule b{font-weight:500}
+body.theme-light .gen-capsule{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:#6b6f78}
+body.theme-light .gen-capsule i{background:#6b6f78}
+@keyframes capDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes capIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gen-capsule i{animation:none;opacity:.7}}
+</style>
+<script id="nova-final-polish-js">
+(()=>{
+ "use strict";
+ const clean=v=>String(v==null?"":v).replace(/\s+/g," ").trim();
+ const localNow=()=>{
+  const d=new Date();
+  const date=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+  const time=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);
+  let zone="fuseau local du téléphone";
+  try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||zone}catch(_){ }
+  const h=d.getHours();
+  const period=h<5?"nuit":h<12?"matin":h<18?"après-midi":h<22?"soir":"nuit";
+  const dayStr=x=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(x);
+  const shift=k=>{const x=new Date(d);x.setDate(x.getDate()+k);return dayStr(x)};
+  return {date,time,zone,hour:h,period,iso:d.toISOString(),refs:{yesterday:shift(-1),today:shift(0),tomorrow:shift(1)}};
+ };
+ /* Date et heure locales injectées dans le contexte de chaque demande, sans requête réseau. */
+ try{
+  const baseDirective=window.__novaDirective;
+  if(typeof baseDirective==="function"&&!baseDirective.__novaLocalTime){
+   const wrapped=function(b,inc,h){
+    const r=baseDirective.apply(this,arguments)||{full:"",compact:""};
+    const n=localNow();
+    const reqCtx=/heure|jour|date|demain|hier|aujourd|matin|soir|nuit|midi|semaine|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|maintenant|bonjour|bonsoir|salut|rendez|rappel|agenda|mois|bonne (?:nuit|journée|soirée)/i;
+    const context=!reqCtx.test(String(b||""))?"":"\n\nDATE ET HEURE LOCALES DE L’UTILISATEUR (lues sur son appareil, sans GPS ni réseau) : "+n.date+" ; "+n.time+" ; moment de la journée : "+n.period+" ; fuseau "+n.zone+".\nRepères calculés sur l’appareil : aujourd’hui = "+n.refs.today+" ; demain = "+n.refs.tomorrow+" ; hier = "+n.refs.yesterday+". Utilise ces repères pour les mots de temps et adapte salutations et réponses au moment de la journée, sans prétendre connaître une heure plus précise que celle-ci.";
+    return {...r,full:String(r.full||"")+context,compact:String(r.compact||"")+context};
+   };
+   wrapped.__novaLocalTime=true;window.__novaDirective=wrapped;
+  }
+  window.NOVA_LOCAL_CLOCK={read:localNow};
+ }catch(_){ }
+ /* Les actions déjà suivies (chat, image, recherche) restent inchangées.
+    On complète uniquement le journal pour les artefacts réellement rendus. */
+ const seen=typeof WeakSet==="function"?new WeakSet():null;
+ const recordRenderedAction=m=>{
+  try{
+   if(!m||m.role!=="assistant")return;
+   if(!Array.isArray(S.actions))S.actions=[];
+   if(seen&&seen.has(m))return;if(seen)seen.add(m);
+   const text=String(m.text||"");
+   let type="response",detail="Réponse affichée";
+   if(m.img){type="image";detail="Image affichée dans la conversation"}
+   else if(/\[\[DOCUMENT(?:\||\])/i.test(text)||/\.pdf\b|\.docx?\b|\.xlsx?\b|\.zip\b/i.test(text)||/class="nv-doc"/.test(text)){type="file";detail="Document ou fichier présenté dans la réponse"}
+   else if(/```|\b(function|const|let|class|import|def|return)\b/i.test(text)){type="code";detail="Bloc de code présenté dans la réponse"}
+   else if(/\|[^\n]+\|[\s\S]*\|[-: ]+\|/m.test(text)||/\b(graphique|diagramme|statistique|pourcentage|résultat calculé)\b/i.test(text)){type="result";detail="Tableau, graphique ou résultat présenté"}
+   else return;
+   const last=(S.actions||[]).slice(-4).find(a=>a&&a.cid===cur?.id&&a.type===type&&Date.now()-a.t<8000);
+   if(last)return;
+   S.actions.push({t:Date.now(),type,provider:m.provider||"nova",status:"ok",cid:cur?.id||null,detail,count:0,fallback:false});
+   if(S.actions.length>200)S.actions.splice(0,S.actions.length-200);
+   if(typeof save==="function")save();
+  }catch(_){ }
+ };
+ if(typeof botEl==="function"&&!botEl.__novaActionAware){
+  const baseBot=botEl;
+  const wrappedBot=function(m,i,typing){const el=baseBot.apply(this,arguments);if(!typing)recordRenderedAction(m);return el};
+  wrappedBot.__novaActionAware=true;botEl=wrappedBot;
+ }
+ /* Détecter aussi les vrais fichiers matérialisés dans une réponse, pas seulement leur annonce textuelle. */
+ const recordedFiles=typeof WeakSet==="function"?new WeakSet():null;
+ const messageRoot=document.querySelector("#msgs");
+ if(messageRoot&&typeof MutationObserver==="function")new MutationObserver(records=>{
+  records.forEach(record=>record.addedNodes.forEach(node=>{
+   if(!node||node.nodeType!==1)return;
+   const files=[];if(node.matches?.(".n5-file,.n2-file"))files.push(node);
+   node.querySelectorAll?.(".n5-file,.n2-file").forEach(x=>files.push(x));
+   files.forEach(file=>{
+    if(recordedFiles&&recordedFiles.has(file))return;if(recordedFiles)recordedFiles.add(file);
+    try{
+     if(!Array.isArray(S.actions))S.actions=[];
+     const card=file.closest(".a"),name=clean(file.querySelector("b")?.textContent||file.getAttribute("data-name")||"Fichier généré");
+     S.actions.push({t:Date.now(),type:"file",provider:"nova",status:"ok",cid:cur?.id||null,detail:"Fichier prêt : "+name.slice(0,150),count:1,fallback:false});
+     if(S.actions.length>200)S.actions.splice(0,S.actions.length-200);
+     if(typeof save==="function")save();
+    }catch(_){ }
+   });
+  }));
+ }).observe(messageRoot,{childList:true,subtree:true});
+ /* Actualiser les suggestions contextuelles à l'effacement/saisie, sans toucher au texte tapé. */
+ const ta=document.querySelector("#ta");
+ if(ta){ta.addEventListener("input",()=>{const b=document.querySelector("#nvBorne");if(b){if(ta.value.trim())b.hidden=true;else{setTimeout(()=>{ta.dispatchEvent(new Event("nova-suggestion-refresh"))},0)}}});
+  ta.addEventListener("nova-suggestion-refresh",()=>{document.querySelector("#quickSuggestions")?.dispatchEvent(new Event("nova-suggestion-refresh"))});}
+ // Suppression de l’ancien observateur qui réaffichait la suggestion après le début d’une discussion.
+
+  /* Commandes 16–18 : résumé évolutif des échanges anciens, règles de compréhension et d’identité */
+  window.novaDigestBlock=function(cur){
+   try{
+    const msgs=Array.isArray(cur?.msgs)?cur.msgs:[];
+    const WIN=24,older=msgs.slice(0,Math.max(0,msgs.length-WIN));
+    let digest="";
+    if(older.length){
+     const c=cur.digestCache;
+     if(c&&c.n===older.length&&typeof c.t==="string")digest=c.t;
+     else{
+      const KEY=/(décid|valid|choisi|on garde|on part|projet|préf[eè]r|je veux|ne (?:jamais|pas)|toujours|objectif|mission|s’appelle|s'appelle|appelle|règle|important|retenir|corrig)/i;
+      const pts=[];
+      older.slice(-80).forEach(m=>{const t=clean(m.text);if(!t)return;const who=m.role==="user"?"Utilisateur":"Nova";
+       const hits=t.split(/(?<=[.!?])\s+/).filter(x=>KEY.test(x)).slice(0,2);
+       if(hits.length)pts.push(who+" : "+hits.join(" ").slice(0,220));
+       else if(m.role==="user")pts.push("Utilisateur : "+t.slice(0,110))});
+      digest=pts.slice(-18).join("\n").slice(-1500);
+      cur.digestCache={n:older.length,t:digest};
+     }
+    }
+    const rules="\nCOMPRÉHENSION ET CONTINUITÉ : avant de répondre, identifie l’intention réelle du dernier message. Résous « ça », « celui-là », « notre projet », « cette fonction » à partir des derniers échanges ; si la référence reste ambiguë, pose une seule question courte. Quand l’utilisateur change de sujet, suis le nouveau sujet sans reprendre l’ancien. Quand il corrige quelque chose, applique la correction et abandonne l’ancienne version. Respecte les décisions déjà validées sans les remettre en question. Pour une demande complexe, garde toutes ses consignes (format, longueur, contraintes) et vérifie-les avant d’envoyer. Conserve ta personnalité, ton et humeur actuels.";
+    const identity="\nIDENTITÉ : quand on te demande qui tu es ou ce que tu sais faire, présente ta mission, sans liste de capacités ni formule figée : « Ma mission est de vous accompagner dans vos idées, vos réflexions et vos projets, en cherchant à comprendre vos besoins et à vous apporter une aide pertinente à chaque échange. » Laisse les capacités se découvrir naturellement au fil des échanges.";
+    const ctx=digest?"\nRÉSUMÉ DES ÉCHANGES PLUS ANCIENS (contexte à utiliser, à ne jamais réciter) :\n"+digest:"";
+    return rules+identity+ctx;
+   }catch(_){return ""}
+  };
+})();
+</script>
+
+<style id="nova-cmd-31-33">
+/* Commande 32 : icônes supérieures. Conteneurs légèrement arrondis, bordures gris foncé et icônes blanches en thème sombre. Thème clair et dimensions inchangés. */
+html body .top-left,html body .top-actions{border-radius:16px!important}
+html body:not(.theme-light) .top-left,html body:not(.theme-light) .top-actions{border:1px solid #3a3a3e!important}
+html body .top-left .rb,html body .top-actions .rb{border-radius:11px!important}
+html body:not(.theme-light) #bMenu svg,html body:not(.theme-light) #bNew svg,html body:not(.theme-light) #bIncognito svg,html body:not(.theme-light) #bCat svg{stroke:#fff!important;fill:none!important}
+html body:not(.theme-light) #bCat svg path{stroke:#fff!important;fill:#fff!important}
+
+/* Commande 33 : retour visuel des éléments interactifs. Transitions douces et légère pression, sans animer le texte ni les éléments passifs. */
+html body button:not(:disabled),html body [role="button"],html body [data-a]{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .16s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease!important}
+html body button:not(:disabled):active,html body [role="button"]:active,html body .nv-press{transform:scale(.965)!important;opacity:.86!important}
+@media (prefers-reduced-motion:reduce){html body button:not(:disabled):active,html body [role="button"]:active,html body .nv-press{transform:none!important}}
+
+/* Commande 31 : nouvelle feuille « + » */
+#nvPlusScrim{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;transition:opacity .24s ease;z-index:60}
+#nvPlusScrim.on{opacity:1}
+#nvPlus{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:min(80dvh,660px);overflow-y:auto;overscroll-behavior:contain;padding:8px 16px max(18px,env(safe-area-inset-bottom));background:#1c1c1e;border:1px solid #2c2c2e;border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.55);color:#fff;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font:14px/1.4 Inter,system-ui,sans-serif}
+#nvPlus.on{transform:none}
+#nvPlus .nvp-grip{width:38px;height:5px;border-radius:3px;background:#3a3a3e;margin:2px auto 10px}
+#nvPlus .nvp-title{font-size:16px;font-weight:600;margin:0 2px 2px;color:#fff}
+#nvPlus .nvp-h{font-size:12px;color:#8e8e93;margin:16px 2px 8px;letter-spacing:.02em}
+#nvPlus .nvp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nvPlus .nvp-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;min-width:0;border-radius:16px;color:#fff;text-align:center;background:none}
+#nvPlus .nvp-i{width:54px;height:54px;border-radius:18px;background:#2a2a2d;border:1px solid #3a3a3e;display:grid;place-items:center;color:#fff}
+#nvPlus .nvp-i svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nvPlus .nvp-t.on .nvp-i{background:#fff;border-color:#fff;color:#000}
+#nvPlus .nvp-l{font-size:12.5px;font-weight:500;line-height:1.2;color:#fff}
+#nvPlus .nvp-s{font-size:11px;color:#8e8e93;line-height:1.2;margin-top:-3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.theme-light #nvPlus{background:#fff;border-color:#e2e2e2;color:#111}
+body.theme-light #nvPlus .nvp-title,body.theme-light #nvPlus .nvp-l{color:#111}
+body.theme-light #nvPlus .nvp-grip{background:#d4d4d8}
+body.theme-light #nvPlus .nvp-i{background:#f1f1f1;border-color:#e0e0e0;color:#111}
+body.theme-light #nvPlus .nvp-t.on .nvp-i{background:#171717;border-color:#171717;color:#fff}
+body.theme-light #nvPlus .nvp-s,body.theme-light #nvPlus .nvp-h{color:#6b6b72}
+</style>
+<script type="text/nova" id="nova-cmd-31-33-js">
+(()=>{
+ if(window.__novaCmd3133)return;window.__novaCmd3133=true;
+ const $=s=>document.querySelector(s);
+ const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+ const ICO={
+  photo:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  scan:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/>',
+  spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  brain:'<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 3 3 3 0 001 4 3 3 0 004 4h1V4zM15 4a3 3 0 013 3 3 3 0 012 3 3 3 0 01-1 4 3 3 0 01-4 4h-1V4z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
+  style:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  arch:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>'
+ };
+ const STY={"":"Normal",concis:"Concis",detaille:"Détaillé",pedago:"Pédagogique"};
+ const brainBtn=()=>$("#brain");
+ const brainOn=()=>!!brainBtn()?.classList.contains("on");
+ /* Le mode Cerveau n'est proposé que s'il est disponible : window.NOVA_BRAIN_AVAILABLE=false le masque. */
+ const brainAvailable=()=>window.NOVA_BRAIN_AVAILABLE!==false&&!!brainBtn();
+ const webOn=()=>!!window.NOVA_WEB_ON;
+ const styleKey=()=>(typeof S!=="undefined"&&S.respStyle)||"";
+ /* Génération d'image rapide : préfixe /image dans la zone de saisie, sans envoi automatique. */
+ const quickImage=()=>{const ta=$("#ta");if(!ta)return;const t=ta.value.replace(/^\s+/,"");ta.value=/^\/image\b/.test(t)?t:"/image "+t;ta.focus();const n=ta.value.length;try{ta.setSelectionRange(n,n)}catch(e){}ta.dispatchEvent(new Event("input",{bubbles:true}))};
+ const camIn=document.createElement("input");camIn.type="file";camIn.accept="image/*";camIn.setAttribute("capture","environment");camIn.hidden=true;
+ camIn.onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs)await window.addFile(f)};
+ document.body.append(camIn);
+
+ const groups=()=>[
+  {h:"Joindre",items:[
+   {a:"photo",l:"Photos",s:"Galerie",ico:ICO.photo,run:()=>$("#fileG")?.click()},
+   {a:"cam",l:"Caméra",s:"Photo directe",ico:ICO.cam,run:()=>camIn.click()},
+   {a:"file",l:"Fichiers",s:"Plusieurs à la fois",ico:ICO.file,run:()=>$("#fileD")?.click()},
+   {a:"scan",l:"Analyser",s:"Fichier ou image",ico:ICO.scan,run:()=>window.novaAnalyzer&&window.novaAnalyzer()}
+  ]},
+  {h:"Créer",items:[
+   {a:"img",l:"Image",s:"Lancer une génération",ico:ICO.spark,run:quickImage},
+   ...(brainAvailable()?[{a:"brain",l:"Cerveau",s:brainOn()?"Activé":"Réflexion approfondie",ico:ICO.brain,on:brainOn(),run:()=>typeof window.tglBrain==="function"?window.tglBrain():brainBtn().click()}]:[])
+  ]},
+  {h:"Options",items:[
+   {a:"web",l:"Recherche web",s:webOn()?"Activée":"Désactivée",ico:ICO.globe,on:webOn(),run:()=>{window.NOVA_WEB_ON=!window.NOVA_WEB_ON;toast(window.NOVA_WEB_ON?"Recherche web activée":"Recherche web désactivée")}},
+   {a:"style",l:"Style",s:STY[styleKey()]||"Normal",ico:ICO.style,run:()=>{const o=["","concis","detaille","pedago"];const n=o[(o.indexOf(styleKey())+1)%o.length];S.respStyle=n;save();toast("Style de réponse : "+STY[n])}},
+   {a:"arch",l:"Archivés",s:"Discussions",ico:ICO.arch,run:()=>archived()}
+  ]}
+ ];
+
+ let sheet=null,scrim=null,flat=[];
+ const closeSheet=instant=>{const s=sheet,c=scrim;sheet=null;scrim=null;flat=[];if(!s&&!c)return;if(instant){s&&s.remove();c&&c.remove();return}s&&s.classList.remove("on");c&&c.classList.remove("on");setTimeout(()=>{s&&s.remove();c&&c.remove()},300)};
+ const openSheet=()=>{
+  closeSheet(true);
+  const gs=groups();flat=gs.flatMap(g=>g.items);
+  scrim=document.createElement("div");scrim.id="nvPlusScrim";
+  sheet=document.createElement("div");sheet.id="nvPlus";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label","Ajouter à la discussion");
+  sheet.innerHTML='<div class="nvp-grip"></div><div class="nvp-title">Ajouter à la discussion</div>'+gs.map(g=>`<div class="nvp-h">${g.h}</div><div class="nvp-grid">${g.items.map(it=>`<button type="button" class="nvp-t${it.on?" on":""}" data-a="${it.a}"><span class="nvp-i">${svg(it.ico)}</span><span class="nvp-l">${it.l}</span><span class="nvp-s">${it.s||""}</span></button>`).join("")}</div>`).join("");
+  scrim.onclick=()=>closeSheet();
+  sheet.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const it=flat.find(x=>x.a===b.dataset.a);closeSheet(true);try{it&&it.run()}catch(err){console.error(err)}};
+  document.body.append(scrim,sheet);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{scrim&&scrim.classList.add("on");sheet&&sheet.classList.add("on")}));
+ };
+ /* Remplace l'ancien menu « + » : une seule interaction active, capturée avant le gestionnaire historique. */
+ document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("#bPlus");
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(sheet){closeSheet();return}
+  openSheet();
+ },true);
+ const oldPlus=$("#bPlus");if(oldPlus)oldPlus.onclick=null;
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet)closeSheet()});
+
+ /* Commande 33 : retour visuel immédiat au clic ou au toucher, uniquement sur les éléments interactifs. */
+ const PRESS='button:not([disabled]),[role="button"],[data-a]';
+ let pressEl=null,pressAt=0;
+ document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(PRESS);if(!el||el.disabled)return;pressEl=el;pressAt=Date.now();el.classList.add("nv-press")},{capture:true,passive:true});
+ const release=()=>{const el=pressEl;if(!el)return;pressEl=null;const wait=Math.max(0,110-(Date.now()-pressAt));setTimeout(()=>el.classList.remove("nv-press"),wait)};
+ ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,release,{capture:true,passive:true}));
+})();
+</script>
+<style id="nova-typo-css">
+/* Commande 14 : typographie des réponses. Polices conservées (variables de réglage), tailles, hauteurs de ligne et espacements harmonisés. */
+html body #msgs .a{font-size:16px;line-height:1.72;letter-spacing:.003em;margin:12px 0 18px}
+html body #msgs .a p{margin:.9em 0}
+html body #msgs .a p:first-child{margin-top:0}
+html body #msgs .a p:last-child{margin-bottom:0}
+html body #msgs .a h1,html body #msgs .a h2,html body #msgs .a h3,html body #msgs .a h4{font-family:var(--nova-title-font,inherit);font-weight:650;letter-spacing:-.01em;line-height:1.3;color:inherit}
+html body #msgs .a h1{font-size:1.45em;margin:1.4em 0 .5em}
+html body #msgs .a h2{font-size:1.25em;margin:1.3em 0 .45em}
+html body #msgs .a h3{font-size:1.1em;margin:1.2em 0 .4em}
+html body #msgs .a h4{font-size:1em;margin:1.1em 0 .35em}
+html body #msgs .a h1:first-child,html body #msgs .a h2:first-child,html body #msgs .a h3:first-child{margin-top:0}
+html body #msgs .a ul,html body #msgs .a ol{padding-left:1.35em;margin:.8em 0}
+html body #msgs .a li{margin:.38em 0;padding-left:.15em}
+html body #msgs .a li>p{margin:.25em 0}
+html body #msgs .a hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:1.5em 0}
+html body #msgs .a blockquote{margin:1em 0;padding:.2em 0 .2em 14px;border-left:3px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82)}
+html body #msgs .a code:not(pre code){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;padding:.15em .4em;border-radius:6px;background:rgba(255,255,255,.08)}
+html body #msgs .a table{margin:1em 0}
+html body #msgs .a td,html body #msgs .a th{font-size:14.5px;line-height:1.5;padding:10px 12px}
+html body #msgs .a .code{margin:12px 0}
+html body #msgs .a .code .h{padding:8px 12px;font-size:12.5px}
+html body #msgs .a .code pre{font-size:13.5px;line-height:1.6;padding:14px}
+html body.theme-light #msgs .a code:not(pre code){background:rgba(0,0,0,.06)}
+html body.theme-light #msgs .a blockquote{border-left-color:rgba(0,0,0,.18);color:rgba(0,0,0,.75)}
+html body.theme-light #msgs .a hr{border-top-color:rgba(0,0,0,.1)}
+/* Commande 15 : défilement. Espace réservé sous la zone de saisie et sous la barre supérieure. */
+html body #chat{padding-bottom:24px;scroll-padding-top:64px;scroll-padding-bottom:24px}
+</style>
+<script type="text/nova" id="nova-scroll-js">
+(()=>{
+ "use strict";
+ /* Commande 15 : défilement automatique. Le message envoyé reste visible, la réponse suit sa progression,
+    et le défilement s'arrête dès que la personne remonte lire les anciens messages. */
+ const chat=document.getElementById("chat"),msgs=document.getElementById("msgs");
+ if(!chat||!msgs||window.__novaFollowV2)return;window.__novaFollowV2=true;
+ const NEAR=40;
+ let away=false,userAt=0,lastTop=chat.scrollTop,raf=0;
+ const dist=()=>chat.scrollHeight-chat.scrollTop-chat.clientHeight;
+ const userMoved=()=>{userAt=Date.now()};
+ ["wheel","touchmove","pointerdown"].forEach(t=>chat.addEventListener(t,userMoved,{passive:true}));
+ chat.addEventListener("scroll",()=>{
+  const top=chat.scrollTop,up=top<lastTop-2;lastTop=top;
+  if(dist()<=NEAR){away=false;return}
+  if(up&&Date.now()-userAt<800)away=true;
+ },{passive:true});
+ const resume=()=>{away=false};
+ ["send","down"].forEach(id=>document.getElementById(id)?.addEventListener("click",resume,true));
+ document.getElementById("ta")?.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey)away=false},true);
+ const follow=()=>{
+  raf=0;
+  if(away)return;
+  const last=msgs.lastElementChild;
+  if(!last||last.classList.contains("u"))return;
+  /* Le défilement ne se déclenche que lorsque la réponse dépasse le bas de l'écran. */
+  if(last.getBoundingClientRect().bottom<=chat.getBoundingClientRect().bottom-24)return;
+  const prev=chat.style.scrollBehavior;chat.style.scrollBehavior="auto";
+  chat.scrollTop=chat.scrollHeight;
+  chat.style.scrollBehavior=prev;
+  lastTop=chat.scrollTop;
+ };
+ new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(follow)}).observe(msgs,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script src="upload.mise.js" defer></script>
+<style id="nova-screens-layout">
+/* ===== Paramètres : fond noir, cartes grises, icônes blanches, recherche en bas ===== */
+html body .ov.mt{background:#000!important}
+html body .ov.mt .top{display:flex!important;align-items:center;gap:10px;padding:12px 14px!important}
+html body .ov.mt .top .back,html body .ov.mt .top::after{flex:none;width:40px;height:40px;border-radius:50%;background:#2f2f2f!important;color:#fff!important;border:0!important;display:grid;place-items:center;box-shadow:none!important}
+html body .ov.mt .top::after{content:"i";font:600 17px Georgia,serif;order:3;margin-left:auto}
+html body .ov.mt .top h2{flex:1;text-align:center;font-size:17px!important;font-weight:600!important;color:#fff!important}
+html body .ov.mt .top h2 small{color:#8e8e8e!important}
+html body .ov.mt .body{padding-bottom:96px!important}
+html body .ov.mt .mt-h{color:#8e8e8e!important;font-size:13px!important;font-weight:500!important;margin:22px 16px 8px!important;display:block!important}
+html body .ov.mt .mt-h::before{display:none!important}
+html body .ov.mt .mt-card{background:#2f2f2f!important;border:0!important;border-radius:22px!important;padding:0!important;margin:0 0 6px!important;overflow:hidden;box-shadow:none!important}
+html body .ov.mt .mt-card .row{display:flex!important;align-items:center;justify-content:space-between;min-height:54px!important;padding:0 16px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important}
+html body .ov.mt .mt-card .row+.row{border-top:1px solid #444!important}
+html body .ov.mt .mt-card .row:active{background:#3a3a3a!important}
+html body .ov.mt .row-left{display:flex;align-items:center;gap:14px;min-width:0}
+html body .ov.mt .row-left svg,html body .ov.mt .row svg{width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important}
+html body .ov.mt .row span,html body .ov.mt .row-left span{color:#fff!important;font-size:16px!important}
+html body .ov.mt .row .chev{color:#8e8e8e!important;font-size:18px!important;margin-left:12px;white-space:nowrap}
+html body .ov.mt .mt-search{position:fixed!important;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))!important;margin:0!important;height:50px!important;z-index:20;background:#2f2f2f!important;border:0!important;border-radius:99px!important;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+html body .ov.mt .mt-search input{color:#fff!important}
+html body .ov.mt .mt-search input::placeholder{color:#8e8e8e}
+
+/* ===== Bibliothèque : fond noir, en-tête centré, grille 2 colonnes, recherche en bas ===== */
+html body .ov.gx{background:#000!important}
+html body .ov.gx .gx-top{padding:12px 14px!important}
+html body .ov.gx .gx-top h2{text-align:center;font-size:17px!important;font-weight:600!important}
+html body .ov.gx .gx-top .gx-round{background:#2f2f2f!important}
+html body .ov.gx .gx-top:not(:has(.gx-round+.gx-round))::after{content:"+  ⋮";flex:none;height:40px;padding:0 14px;border-radius:99px;background:#2f2f2f;color:#fff;display:grid;place-items:center;font-size:18px;letter-spacing:2px}
+html body .ov.gx .gx-body{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-content:start;padding-bottom:100px!important}
+html body .ov.gx .gx-cat{flex-direction:column;align-items:stretch;gap:0;padding:0!important;margin:0!important;border-radius:18px!important;background:#1c1c1e!important;overflow:hidden;color:#fff!important}
+html body .ov.gx .gx-cat .gx-ico{width:100%;height:112px;border-radius:0;background:#2a2a2a;display:grid;place-items:center;color:#fff}
+html body .ov.gx .gx-cat .gx-ico svg{width:38px!important;height:38px!important;stroke:#fff!important}
+html body .ov.gx .gx-cat>span:nth-child(2){display:block;width:100%;padding:12px 14px 14px;border-top:1px solid #333}
+html body .ov.gx .gx-cat b{color:#fff!important;font-weight:700}
+html body .ov.gx .gx-cat small{color:#8e8e8e!important}
+html body .ov.gx .gx-cat i{display:none}
+html body .ov.lib-search{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;height:50px;padding:0 18px;border-radius:99px;background:#2f2f2f;box-shadow:0 8px 24px rgba(0,0,0,.55);max-width:732px;margin:0 auto}
+html body .ov.lib-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:15px system-ui,sans-serif}
+html body .ov.lib-search input::placeholder{color:#8e8e8e}
+html body .ov.lib-search svg{width:18px;height:18px;flex:none;fill:none;stroke:#8e8e8e;stroke-width:2;stroke-linecap:round}
+</style>
+<script id="nova-screens-layout-js">
+/* Ajoute seulement une barre de recherche filtrant les cartes de la Bibliothèque (rien n'est retiré) */
+(function(){
+  try{
+    const add=o=>{
+      if(!o||o.querySelector(".lib-search"))return;
+      const bar=document.createElement("label");bar.className="lib-search";
+      bar.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Rechercher dans l\'espace" aria-label="Rechercher dans l\'espace">';
+      const inp=bar.querySelector("input");
+      inp.addEventListener("input",()=>{const q=inp.value.trim().toLowerCase();o.querySelectorAll(".gx-cat").forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?"":"none"})});
+      o.appendChild(bar);
+    };
+    const scan=()=>document.querySelectorAll(".ov.gx").forEach(o=>{const h=o.querySelector(".gx-top h2");if(h&&/^Biblioth[eè]que$/.test(h.textContent.trim())&&o.querySelector(".gx-cat"))add(o)});
+    new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+    scan();
+  }catch(e){console.warn("nova screens layout",e)}
+})();
+</script>
+<style id="nova-borne-hide-css">
+/* Suggestion rapide : visible uniquement dans une discussion normale, zone de saisie vide, Nova n'écrit pas, aucun menu ouvert */
+#nvBorne.nb-hide{display:none!important}
+</style>
+<script id="nova-borne-hide-js">
+(function(){
+  "use strict";
+  const $=s=>document.querySelector(s);
+  const visible=el=>{if(!el)return false;const cs=getComputedStyle(el);return cs.display!=="none"&&cs.visibility!=="hidden"&&el.getBoundingClientRect().height>0};
+  const menuOpen=()=>{
+    const side=$("#nvSide");if(side&&side.classList.contains("on"))return true;
+    const scrim=$("#scrim");if(scrim&&scrim.classList.contains("on"))return true;
+    return [...document.querySelectorAll(".ov")].some(visible);
+  };
+  const incognito=()=>visible($("#incognitoView"));
+  const generating=()=>{const s=$("#send");return !!s&&/Arrêter/.test(s.getAttribute("aria-label")||"")};
+  const typing=()=>{const t=$("#ta");return !!t&&t.value.trim().length>0};
+  const check=()=>{
+    const b=$("#nvBorne");if(!b)return;
+    const messageRoot=$("#msgs");const conversationStarted=!!(messageRoot&&messageRoot.children.length>0);const hide=typing()||generating()||conversationStarted||menuOpen()||incognito();
+    if(b.classList.contains("nb-hide")!==hide)b.classList.toggle("nb-hide",hide);
+    if(!hide&&b.hidden&&$("#ta"))$("#ta").dispatchEvent(new Event("input",{bubbles:true}));
+  };
+  const boot=()=>{
+    check();
+    const ta=$("#ta");
+    if(ta)["input","keyup","focus","blur"].forEach(ev=>ta.addEventListener(ev,()=>setTimeout(check,0)));
+    new MutationObserver(check).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","aria-label","disabled","hidden"]});
+    setInterval(check,400);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+<style id="nova-star-blue">
+/* Icône catalogue (étoile) : bleu lumineux, dans les deux thèmes */
+html body:not(.theme-light) #bCat svg,html body.theme-light #bCat svg{filter:drop-shadow(0 0 6px rgba(59,130,246,.85)) drop-shadow(0 0 14px rgba(56,189,248,.5))!important}
+html body:not(.theme-light) #bCat svg,html body:not(.theme-light) #bCat svg path{fill:#3b82f6!important;stroke:#60a5fa!important}
+html body.theme-light #bCat svg,html body.theme-light #bCat svg path{fill:#2563eb!important;stroke:#3b82f6!important}
+</style>
+
+<style id="nova-commands-4-9-fixes">
+/* Commande 7 — bandeau supérieur fixe et opaque : les boutons restent aux mêmes coordonnées. */
+html body #app::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(50px + env(safe-area-inset-top));z-index:4;pointer-events:none;background:rgba(20,20,22,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+html body.theme-light #app::before{background:rgba(242,242,244,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html body #app>#bMenu,html body #app>.top-actions{z-index:5}
+/* Les messages continuent de défiler sous ce bandeau ; la marge haute déjà existante est conservée. */
+html body #chat{scroll-padding-top:68px}
+/* Commande 6 — le moteur de suggestion existant occupe l’ancien emplacement, sans bulle flottante. */
+html body #quickSuggestions{display:none!important;padding:0!important;margin:0!important;overflow:visible!important}
+html body #quickSuggestions:has(#nvBorne:not([hidden])){display:block!important}
+html body #quickSuggestions #nvBorne{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;display:block!important;width:max-content;max-width:min(100%,360px);margin:0 4px 8px!important;z-index:1;border-radius:18px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body #quickSuggestions #nvBorne[hidden],html body #quickSuggestions #nvBorne.nb-hide{display:none!important}
+html body #quickSuggestions #nvBorne .nvb-card{min-height:40px;white-space:normal}
+/* Le système ne doit pas réserver d’espace dans les menus, paramètres ou conversations déjà commencées. */
+html body #quickSuggestions:empty{display:none!important}
+</style>
 </body>
 </html>
