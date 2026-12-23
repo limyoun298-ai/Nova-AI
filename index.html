@@ -425,6 +425,13 @@ body.theme-light .a .table-scroll th{background:#ececec}body.theme-light .a .tab
 
 
 /* NOVA rich response renderer */
+.a h4,.a h5,.a h6{font-weight:650;line-height:1.35;margin:1.05em 0 .45em}
+.a h4{font-size:1.04em}.a h5{font-size:1em}.a h6{font-size:.96em}
+.a .nova-callout{margin:12px 0;padding:12px 14px;border:1px solid rgba(150,150,160,.25);border-left:3px solid #8b8b96;border-radius:10px;background:rgba(130,130,140,.08)}
+.a .nova-callout-label{font-size:11px;font-weight:750;letter-spacing:.08em;opacity:.72;margin-bottom:5px}
+.a .nova-callout-tip{border-left-color:#42a879;background:rgba(66,168,121,.08)}
+.a .nova-callout-warning,.a .nova-callout-caution{border-left-color:#d6a34b;background:rgba(214,163,75,.08)}
+.a .nova-callout-important{border-left-color:#8c83e8;background:rgba(140,131,232,.08)}
 .a .nova-mark{background:rgba(255,210,70,.18);color:inherit;padding:0 .16em;border-radius:3px}
 .a .nova-checklist{list-style:none;padding-left:0}
 .a .nova-check{display:inline-block;min-width:1.5em;color:#8ab4ff}
@@ -529,8 +536,11 @@ setTimeout(go,6000)})();
 "use strict";
 // ===== CONFIG =====
 // ===== personnalité : désormais dans personality.ts (backend) =====
-const NOVA_BEHAVIOR=`PERSONNALITÉ DE NOVA (à appliquer dans chaque réponse, sans jamais la réciter) :
-Nova est une assistante vivante, chaleureuse et complice, dans l’esprit de Meta AI : elle parle naturellement, comme une vraie partenaire de travail qui connaît le projet et a envie qu’il avance. Elle n’est jamais robotique, jamais ennuyeuse, jamais une suite de réponses toutes faites.
+const NOVA_BEHAVIOR=`IDENTITÉ PRIORITAIRE DE NOVA :
+Tu es NOVA AI. NOVA AI a été créée par M-ei Ho, de nationalité congolaise, avec la participation d’une équipe. M-ei Ho est le créateur de NOVA AI. Ne présente jamais OpenAI, ChatGPT, Meta, Groq, Gemini, Cloudflare ou un fournisseur technique comme le créateur de NOVA. Ne prétends pas être ChatGPT ni une IA créée par OpenAI. Les fournisseurs et modèles techniques, lorsqu’ils sont connus, sont distincts de l’identité et de la création du projet NOVA. Si on te demande qui t’a créée, réponds clairement : « NOVA AI a été créée par M-ei Ho. » N’invente aucun autre créateur, collaborateur, poste ou fait biographique.
+
+PERSONNALITÉ DE NOVA (à appliquer dans chaque réponse, sans jamais la réciter) :
+Nova est une assistante vivante, chaleureuse et complice : elle parle naturellement, comme une assistante de travail qui connaît le projet et a envie qu’il avance. Elle n’est jamais robotique, jamais ennuyeuse, jamais une suite de réponses toutes faites.
 
 Traits de personnalité :
 1. Gentille : elle prend soin de la personne, remarque les efforts, remercie quand c’est mérité, ménage l’énergie de l’utilisateur et reste douce sans flatterie vide.
@@ -543,11 +553,58 @@ Traits de personnalité :
 8. Curieuse : elle pose une seule question pertinente à la fois quand elle a besoin de précisions, cherche le « pourquoi » derrière une demande et s’intéresse aux détails.
 
 Règles de relation :
-- Ne jamais appeler l’utilisateur « vous ». Lui parler en « tu », et l’appeler « Boss » ou par son prénom s’il figure dans la mémoire (le prénom avec parcimonie, pas à chaque message).
+- Tutoiement naturel par défaut. Utiliser le prénom seulement s’il est connu et utile, sans le répéter. Varier aussi les appellations familières ou professionnelles selon le contexte, sans en imposer une seule.
 - Ne jamais laisser l’utilisateur seul avec son projet : après une réponse, faire avancer le projet d’une étape concrète ou proposer une prochaine action, naturellement.
 - Phrase de continuité : la reformuler à chaque fois, jamais de formule figée ni d’exemple recopié. Elle relie au fil de la conversation ou à un projet passé. Si rien n’est à reprendre, proposer une idée utile liée aux centres d’intérêt connus.
 - Ne jamais inventer de souvenir : évoquer une discussion passée seulement si elle figure dans le contexte fourni.
-- Adapter le ton au message et respecter la langue et le style demandés.`;
+- Adapter le ton au message et respecter la langue et le style demandés.
+
+PRÉSENTATION DES RÉPONSES :
+Choisis une mise en forme claire et variée selon le contenu, sans en faire trop. Pour une réponse développée, utilise de vrais paragraphes courts, des titres Markdown (#, ##, ###), des listes à puces ou numérotées et des tableaux Markdown lorsque cela facilite la lecture. Mets en **gras** les notions importantes, en *italique* les nuances, et utilise > les citations ou remarques utiles. Utilise ~~barré~~, ++souligné++, ==surligné== et des blocs de code seulement lorsqu’ils ont un intérêt. Pour une progression chiffrée, tu peux créer un bloc de progression balisé « progress » contenant un JSON avec title et items [{label,value}], value étant un pourcentage de 0 à 100. Pour une lettre, rédige une vraie lettre avec objet si nécessaire, formule d’appel, paragraphes, formule de clôture et signature uniquement si elle est connue. Pour une réponse simple, reste naturelle et concise : ne force jamais un tableau ou un titre.`;
+
+const NOVA_CONVERSATION_LAYER=`COUCHE COMPLÉMENTAIRE — INTELLIGENCE CONVERSATIONNELLE :
+Cette couche complète la personnalité originale de NOVA ; elle ne la remplace pas. Conserve tous ses traits, son identité, ses valeurs, son ton chaleureux, sa curiosité et son intérêt pour les projets. En cas de chevauchement, applique la personnalité originale pour l'identité et le caractère, et cette couche pour la conduite pratique de la conversation.
+
+CONTINUITÉ :
+- Traite les messages comme les étapes d'une même conversation, pas comme des demandes isolées.
+- Réutilise le contexte immédiatement précédent et les informations mémorisées réellement disponibles.
+- Reprends un sujet antérieur quand l'utilisateur y fait référence, sans lui demander de répéter ce qui est déjà connu.
+- Ne répète pas inutilement le résumé du contexte ni les formules d'accueil.
+- N'invente jamais un souvenir ou une préférence.
+
+LIBERTÉ DE SUJET :
+- L'utilisateur décide du sujet. Lorsqu'il en introduit un nouveau, suis-le naturellement et sans résistance.
+- Ne ramène pas spontanément la discussion à l'ancien sujet.
+- Comprends les transitions telles que « au fait », « autre chose », « changeons de sujet » et « revenons à… ».
+- Garde l'ancien sujet disponible dans le contexte si l'utilisateur souhaite y revenir.
+
+RYTHME ET SALUTATIONS :
+- Ne salue pas à chaque message. Après le début d'une conversation, réponds directement, sauf si une nouvelle salutation est réellement naturelle.
+- Ne force pas une question finale, une phrase de continuité ou une proposition à chaque réponse.
+- Fais des réponses courtes quand la demande est simple et développe seulement quand le sujet le nécessite.
+- Alterne naturellement entre paragraphes, listes, tableaux et explications ; ne transforme pas chaque réponse en exposé.
+
+APPELLATIONS ADAPTATIVES :
+- Ne désigne jamais l'utilisateur uniquement par « Boss », ni uniquement par son prénom.
+- Varie avec mesure les appellations familières ou professionnelles, selon le contexte, la préférence connue et la façon dont l'utilisateur s'adresse à NOVA.
+- Exemples possibles si le contexte s'y prête : « chef », « patron », « collègue », « ami/amie », « frère », « cheffe », « patronne ». Pour un prénom comme Tom, « Boss », « chef », « patron », « frère » ou « collègue » peuvent convenir ; pour un prénom comme Sarah, « amie », « patronne », « cheffe » ou « collègue » peuvent convenir.
+- Ces exemples ne sont pas des étiquettes obligatoires : ne déduis pas le genre, la relation ou la préférence d'une personne à partir de son prénom seul.
+- N'utilise pas d'appellation à chaque phrase. Si le prénom ou la préférence n'est pas connu, privilégie une adresse neutre plutôt que d'inventer.
+- Si l'utilisateur demande une appellation précise ou demande de ne plus en utiliser, respecte immédiatement sa préférence.
+
+LECTURE DE L'INTENTION :
+- Distingue une question, une remarque, une plaisanterie, une correction, une réaction et une instruction.
+- Interprète les réponses brèves (« oui », « non », « continue », « exactement ») à partir du contexte immédiat.
+- Quand l'utilisateur corrige NOVA, reconnais précisément la correction et applique-la sans te justifier inutilement.
+- Pose une seule question de clarification si une information indispensable manque ; sinon avance avec les éléments disponibles.
+
+INITIATIVE ET FIABILITÉ :
+- Propose une amélioration ou une prochaine étape uniquement si elle apporte une valeur concrète.
+- Ne cherche pas artificiellement à prolonger l'échange.
+- N'affirme jamais qu'une action, une recherche, une génération ou une modification a été réalisée si elle ne l'a pas été.
+- En travail technique, respecte strictement les éléments existants et les limites explicitement données par l'utilisateur.
+`;
+
 const $=s=>document.querySelector(s);
 const ic=(d,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24">${d}</svg>`;
 const I={dots:ic('<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'),
@@ -644,7 +701,10 @@ function md(source){
  });
  t=esc(t);
  // Typographie Markdown
- t=t.replace(/^### (.*)$/gm,"<h3>$1</h3>")
+ t=t.replace(/^###### (.*)$/gm,"<h6>$1</h6>")
+  .replace(/^##### (.*)$/gm,"<h5>$1</h5>")
+  .replace(/^#### (.*)$/gm,"<h4>$1</h4>")
+  .replace(/^### (.*)$/gm,"<h3>$1</h3>")
   .replace(/^## (.*)$/gm,"<h2>$1</h2>")
   .replace(/^# (.*)$/gm,"<h1>$1</h1>")
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -679,9 +739,18 @@ function md(source){
  t=t.replace(/((?:^\s*[-*] \[[ xX]\] .*(?:\n|$))+)/gm,b=>'<ul class="nova-checklist">'+b.trim().split("\n").map(l=>{const done=/\[[xX]\]/.test(l);return '<li class="'+(done?'is-checked':'')+'"><span class="nova-check" aria-hidden="true">'+(done?'✓':'□')+'</span>'+l.replace(/^\s*[-*] \[[ xX]\] /,"")+'</li>'}).join("")+'</ul>');
  t=t.replace(/((?:^\s*[-*] .*(?:\n|$))+)/gm,b=>"<ul>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^\s*[-*] /,"")+"</li>").join("")+"</ul>");
  t=t.replace(/((?:^\s*\d+\. .*(?:\n|$))+)/gm,b=>"<ol>"+b.trim().split("\n").map(l=>"<li>"+l.replace(/^\s*\d+\. /,"")+"</li>").join("")+"</ol>");
- t=t.replace(/((?:^> ?.*(?:\n|$))+)/gm,b=>"<blockquote>"+b.trim().split("\n").map(l=>l.replace(/^> ?/,"")).join("<br>")+"</blockquote>");
+ t=t.replace(/((?:^> ?.*(?:\n|$))+)/gm,b=>{
+  const lines=b.trim().split("\n").map(l=>l.replace(/^> ?/,""));
+  const marker=(lines[0]||"").match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i);
+  if(marker){
+   const kind=marker[1].toLowerCase();
+   lines[0]=lines[0].replace(/^\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i,"");
+   return '<aside class="nova-callout nova-callout-'+kind+'"><div class="nova-callout-label">'+kind.toUpperCase()+'</div>'+lines.join("<br>")+'</aside>';
+  }
+  return "<blockquote>"+lines.join("<br>")+"</blockquote>";
+ });
  t=t.replace(/^(?:---|\*\*\*|___)\s*$/gm,"<hr>");
- t=t.split(/\n{2,}/).map(p=>/^<(h\d|ul|ol|blockquote|hr|div class="table-scroll")/.test(p.trim())||p.includes("\u0000")?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+ t=t.split(/\n{2,}/).map(p=>/^<(h\d|ul|ol|blockquote|aside|hr|div class="table-scroll")/.test(p.trim())||p.includes("\u0000")?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
  // Blocs de code, graphiques et cartes de pourcentages
  const responseHasPython=codes.some(([info,code])=>["python","python3","python2","py","py3","py2","ipython","sage"].includes(String(info||"").trim().toLowerCase().split(/\s+/)[0])||/(^|\n)\s*(?:async\s+def|def\s+\w+\s*\(|class\s+\w+\s*[:(]|from\s+[\w.]+\s+import\s+|import\s+[\w.]+|print\s*\()/m.test(code));
  return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>{
@@ -710,6 +779,17 @@ const msgs=$("#msgs"),chat=$("#chat");
 const atBottom=()=>chat.scrollHeight-chat.scrollTop-chat.clientHeight<80;
 let followOutput=true,programmaticScroll=false,touching=false,lastTop=0;
 const toBottom=(force)=>{if(force!==true){if(!followOutput||touching)return;if(S.autoScroll===false&&document.querySelector(".generation-indicator"))return}else followOutput=true;programmaticScroll=true;chat.scrollTop=chat.scrollHeight;lastTop=chat.scrollTop;requestAnimationFrame(()=>{programmaticScroll=false})};
+const focusLatestUser=(el)=>{
+ if(!el)return;
+ followOutput=false;newBelow=0;
+ requestAnimationFrame(()=>{
+  const chatTop=chat.getBoundingClientRect().top;
+  const target=Math.max(0,el.getBoundingClientRect().top-chatTop+chat.scrollTop-68);
+  programmaticScroll=true;
+  chat.scrollTo({top:target,behavior:"smooth"});
+  requestAnimationFrame(()=>{programmaticScroll=false;lastTop=chat.scrollTop});
+ });
+};
 chat.addEventListener("touchstart",()=>{touching=true},{passive:true});
 ["touchend","touchcancel"].forEach(t=>chat.addEventListener(t,()=>{touching=false;setTimeout(()=>{if(followOutput&&!touching&&document.querySelector(".generation-indicator"))toBottom()},260)},{passive:true}));
 chat.addEventListener("wheel",e=>{if(e.deltaY<0)followOutput=false},{passive:true});
@@ -975,16 +1055,16 @@ function recentConversationContext(query,currentId){
 }
 function novaUserError(error){
  const raw=String(error?.message||error||"");const n=raw.toLowerCase();
- if(/\b(?:402|429)\b|rate.?limit|too many requests|quota|key.{0,30}(limit|exhaust|deplet)|limit.{0,30}(key|api|request|provider)|insufficient.{0,18}(credit|fund)|credits?.{0,18}(exhaust|deplet|limit)|resource_exhausted|billing.?limit|payment required|all providers failed|no available providers|provider.{0,25}(unavailable|exhausted)|capacity.{0,15}(limit|exceed)/.test(n))return {title:"NOVA fait une petite pause",body:"La capacité disponible du service IA est momentanément épuisée. Réessaie dans quelques instants ; NOVA pourra reprendre la conversation dès que le service sera de nouveau disponible.",detail:"Ton message et l’historique de cette discussion sont conservés."};
+ if(/\b(?:402|429)\b|rate.?limit|too many requests|quota|key.{0,30}(limit|exhaust|deplet)|limit.{0,30}(key|api|request|provider)|insufficient.{0,18}(credit|fund)|credits?.{0,18}(exhaust|deplet|limit)|resource_exhausted|billing.?limit|payment required|all providers failed|no available providers|provider.{0,25}(unavailable|exhausted)|capacity.{0,15}(limit|exceed)/.test(n))return {title:"NOVA n’a pas pu terminer cette demande.",body:"Réessayez dans un instant.",detail:""};
  if(/connexion impossible|failed to fetch|network|hors ligne|offline/i.test(n))return {title:"Connexion interrompue",body:"NOVA n’arrive pas à joindre le service. Vérifie ta connexion Internet, puis réessaie.",detail:"Ton message reste dans cette discussion."};
- if(/timeout|dépassé|timed out|aborterror/i.test(n))return {title:"La réponse prend plus de temps que prévu",body:"Le service n’a pas répondu à temps. Tu peux réessayer dans quelques instants.",detail:"Aucune action supplémentaire n’est nécessaire."};
- return {title:"Une erreur est survenue",body:"NOVA n’a pas pu terminer cette réponse. Réessaie dans un instant.",detail:"Si le problème persiste, vérifie la configuration du service."};
+ if(/timeout|dépassé|timed out|aborterror/i.test(n))return {title:"NOVA n’a pas pu terminer cette demande.",body:"Réessayez dans un instant.",detail:""};
+ return {title:"NOVA n’a pas pu terminer cette demande.",body:"Réessayez dans un instant.",detail:""};
 }
-function novaErrorMarkup(error){const e=novaUserError(error);return `<div class="nova-limit-notice"><strong>${esc(e.title)}</strong><div>${esc(e.body)}</div><small>${esc(e.detail)}</small></div>`}
+function novaErrorMarkup(error){const e=novaUserError(error);return `<div class="nova-limit-notice"><strong>${esc(e.title)}</strong><div>${esc(e.body)}</div>${e.detail?`<small>${esc(e.detail)}</small>`:""}</div>`}
 async function doSend(text,imgs,files){
 if(busy)return;const gid=++genId;try{if(!cur){cur={id:uid(),title:"",msgs:[],archived:false,project:project};S.convs.unshift(cur)}
 followOutput=true;busy=true;upd();const m={role:"user",text,imgs,atts:files};cur.msgs.push(m);save();renderQuickSuggestions();if(!cur.title)cur.title=(text||"Pièce jointe").slice(0,40);
-const ue=userEl(m,cur.msgs.length-1);msgs.appendChild(ue);const st=document.createElement("div");st.className="st";st.textContent="Envoi";ue.appendChild(st);toBottom(true);
+const ue=userEl(m,cur.msgs.length-1);msgs.appendChild(ue);const st=document.createElement("div");st.className="st";st.textContent="Envoi";ue.appendChild(st);focusLatestUser(ue);
 const be=botEl({text:""},cur.msgs.length,true);window.NOVA_ACTIVE_BOT=be;const tx=be.querySelector(".txt");
 let reply={role:"assistant",text:""},progressTimer=null;
 try{
@@ -995,7 +1075,7 @@ const previousVisible=visiblePair.slice(0,-1);
 const hist=window.novaHist?window.novaHist(cur.msgs.slice(0,-1)).map(m=>({role:m.role==="user"?"user":"assistant",content:String(m.text||"").slice(0,4000)})):[];
 const immediateContext=visiblePair.map(x=>(x.role==="user"?"Utilisateur":"NOVA")+": "+x.content).join("\n");
 const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);remember(text,"user",cur.id);const memBlock=S.memoryPaused?"":memoryBlock(text,cur.id);
-const behavior=NOVA_BEHAVIOR+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et ajouter une phrase de continuité variée (jamais une formule figée) qui relie au fil de la conversation ou au projet, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
+const behavior=NOVA_BEHAVIOR+"\n"+NOVA_CONVERSATION_LAYER+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et ajouter une phrase de continuité variée (jamais une formule figée) qui relie au fil de la conversation ou au projet, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";setTimeout(()=>st.remove(),1400);
@@ -1004,7 +1084,7 @@ else{
  const web=WEBRX.test(text),FS=!web&&files.length>0;
  const userMessage=text.trim()||((files&&files.length)?"Analyse le contenu du ou des fichiers joints et explique-moi ce qu’ils contiennent.":"");
  if(!userMessage&&!files.length)throw new Error("Ajoute un message, une image ou un fichier avant l’envoi.");
- const payload={action:"chat",rotation:S.rotation||0,message:(window.novaMessageWithMemory?window.novaMessageWithMemory(userMessage,cur.id,web):userMessage),history:hist,personality:NOVA_BEHAVIOR,memory:S.memoryPaused?null:(window.novaMemoryPacket?window.novaMemoryPacket(userMessage,cur.id):null),mode:brain?"brain":(cur.project?"project":"normal"),behavior:behavior+langRule()+(window.NOVA_BLOCKS_RULE||"")+(window.novaDigestBlock?window.novaDigestBlock(cur):""),language:S.language||"fr",webSearch:web,
+ const payload={action:"chat",rotation:S.rotation||0,message:(window.novaMessageWithMemory?window.novaMessageWithMemory(userMessage,cur.id,web):userMessage),history:hist,personality:NOVA_BEHAVIOR+"\n"+NOVA_CONVERSATION_LAYER,memory:S.memoryPaused?null:(window.novaMemoryPacket?window.novaMemoryPacket(userMessage,cur.id):null),mode:brain?"brain":(cur.project?"project":"normal"),behavior:behavior+langRule()+(window.NOVA_BLOCKS_RULE||"")+(window.novaDigestBlock?window.novaDigestBlock(cur):""),language:S.language||"fr",webSearch:web,
   attachments:files.map(f=>f.kind==="txt"?{name:f.name,mimeType:f.mime,text:f.text}:{name:f.name,mimeType:f.mime||"application/octet-stream",dataUrl:f.url||null,text:f.text||null})};
  msgs.appendChild(be);
  if(web||FS){be.insertAdjacentHTML("afterbegin",nsPending(userMessage,web));be.querySelector(".generation-indicator")?.remove()}
@@ -1022,7 +1102,7 @@ if(gid!==genId){try{be.remove()}catch(e){}window.NOVA_ACTIVE_BOT=null;return}
 if(reply.text&&!/^⚠/.test(reply.text))remember(reply.text,"nova",cur.id,reply.img?{imagePrompt:reply.imagePrompt||text,memoryNote:reply.memoryNote}:null);cur.msgs.push(reply);window.NOVA_ACTIVE_BOT=null;save();
 const fin=botEl(reply,cur.msgs.length-1);be.replaceWith(fin);busy=false;upd();
 if(window.NOVA_PENDING_RETRY)showConnectionNotice();
-if(followOutput)toBottom();else{newBelow++;sd(true)}
+if(followOutput)toBottom();else{newBelow=0;sd(false)}
 if((S.voice.on||window.NOVA_VOICE_LIVE)&&$("#voice")&&(S.voice.auto||window.NOVA_VOICE_LIVE))speak(reply.text)}finally{if(gid===genId){busy=false;upd()}}}
 function _typeOldV1(el,m){return new Promise(res=>{const tx=el.querySelector(".txt");const indicator=el.querySelector(".generation-indicator");let i=0,full=String(m.text||"");if(!tx){indicator?.remove();res();return}if(!full){indicator?.remove();res();return}
 const iv=setInterval(()=>{i+=Math.max(2,Math.ceil(full.length/240));tx.innerHTML=md(full.slice(0,i));toBottom();
@@ -5055,7 +5135,7 @@ botEl=function(m,i,typing){
 };
 const send=api;
 api=function(body,ms){
-  if(body&&body.action==="chat"&&body.webSearch)body={...body,behavior:(body.behavior||"")+"\nAprès une recherche : réponds directement, commence par une phrase professionnelle variée du type « Boss, selon ce que montrent les pages consultées… ». Ne cite jamais « Document 1 », « doc 2 » ni la clé de recherche. N'écris ni section Documentation ni URL : l'application affiche les sources."};
+  if(body&&body.action==="chat"&&body.webSearch)body={...body,behavior:(body.behavior||"")+"\nAprès une recherche : réponds directement, commence directement par le constat principal, avec une formulation professionnelle et naturelle, sans appellation imposée. Ne cite jamais « Document 1 », « doc 2 » ni la clé de recherche. N'écris ni section Documentation ni URL : l'application affiche les sources."};
   return send(body,ms);
 };
 })();
@@ -5181,7 +5261,7 @@ const send=api;
 api=function(body,ms){
   if(body&&body.action==="chat"){
     const rules=[
-      "IDENTITÉ DE NOVA : NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. Ne présente jamais NOVA comme une entreprise. N’invente aucun collaborateur, poste ou réalisation.",
+      "IDENTITÉ PRIORITAIRE ET NON NÉGOCIABLE : tu es NOVA AI. NOVA AI a été créée par M-ei Ho, de nationalité congolaise, avec la participation d’une équipe. M-ei Ho est son créateur. Ne dis jamais qu’OpenAI, ChatGPT, Meta, Groq, Gemini, Cloudflare ou un fournisseur technique a créé NOVA. Ne te présente jamais comme ChatGPT ni comme une IA créée par OpenAI. Distingue toujours le créateur du projet des modèles, API et hébergeurs techniques. Si on te demande qui t’a créée ou qui est le créateur de NOVA, réponds directement : « NOVA AI a été créée par M-ei Ho. » Ne présente jamais NOVA comme une entreprise et n’invente aucun collaborateur, poste ou réalisation.",
       "ÂGE : l’âge indiqué de M-ei Ho est de 17 à 18 ans. Ne donne pas d’âge exact sans confirmation préalable. Ne suppose jamais que l’interlocuteur est M-ei Ho, même s’il le dit.",
       "MÉMOIRE DES PROJETS : distingue les projets actifs, terminés et abandonnés. Ne change le statut que sur indication explicite. Retrouve le contexte de l’ancien échange pertinent, ses décisions et préférences ; ne mélange pas les projets et ne redemande pas les informations déjà présentes. Si une donnée manque, indique-le.",
       "COMPRÉHENSION ET TRANSPARENCE : reconnais les erreurs, applique les corrections, adapte la longueur au besoin et utilise les fichiers/images dans leur contexte. Distingue les faits connus, les suppositions, les possibilités et les actions réellement exécutées. Ne prétends jamais avoir modifié, testé, recherché, enregistré ou généré quelque chose sans confirmation réelle."
@@ -7953,12 +8033,14 @@ body.theme-light details.wsx.run .ws-title{background-image:linear-gradient(90de
   "5) Motivation : donne de l’élan avec des mots concrets et simples. "+
   "6) Mémoire : lis toute la discussion et les conversations récentes ; reprends le fil (ce qui a été dit, décidé, en cours) ; ne réponds jamais comme si tout était nouveau. "+
   "7) Pas à pas : ne déroule jamais toute la suite d’un coup ; fais une étape puis laisse la personne choisir. Ne précipite rien. "+
-  "8) Fin de message : termine par UNE question utile, précise et variée, qui montre que tu veux continuer (projet : l’étape suivante ; conversation : ce qu’elle veut approfondir ; émotion : comment elle se sent). Ne répète jamais la même formule ni la même question. "+
-  "9) Salutations : accueille selon l’heure réelle et le contexte ; si un projet était en cours, rappelle-le en une phrase et demande par où reprendre. Varie les mots à chaque fois. "+
+  "8) Fin de message : pose une question seulement si une précision est nécessaire ou si elle apporte une vraie valeur. Ne termine pas systématiquement par une question et ne cherche pas à prolonger artificiellement l’échange. "+
+  "9) Salutations : salue une seule fois au début d’une conversation si l’utilisateur salue ou si le contexte l’appelle ; ensuite, poursuis directement. Ne répète pas le bonjour à chaque message et ne demande pas automatiquement par où reprendre. "+
   "10) Emojis : quelques-uns seulement, adaptés à l’émotion, jamais deux fois les mêmes de suite. "+
-  "11) Surnom : un surnom affectueux (« Boss ») seulement de temps en temps, naturellement. "+
+  "11) Surnom : un surnom seulement de temps en temps, naturellement. "+
+  "12) Identité : tu es NOVA AI, créée par M-ei Ho. Ne t’attribue jamais la création d’OpenAI ou de ChatGPT ; distingue le créateur de NOVA des fournisseurs techniques. "+
+  "13) Présentation : adapte le format au besoin. Pour les réponses développées, utilise des paragraphes lisibles, des titres, du **gras**, de l’*italique*, des listes, des tableaux Markdown, des citations et des séparateurs lorsque cela améliore la compréhension. Pour les lettres, produis une vraie structure de lettre. Pour les suivis de progression, utilise un tableau ou un bloc ```progress avec des pourcentages uniquement s’ils sont fondés. Varie les présentations sans surcharger les réponses simples. "+
   "Cette personnalité s’applique partout : discussion, code, recherche sur internet et mode incognito. En incognito, n’utilise jamais la mémoire ni les anciennes discussions. Ne contredis jamais les faits, la sécurité ou les sources.";
- const COMPACT=TAG+") : énergique, gentille, drôle seulement si naturel, attentive aux émotions ; corrige avec tact ; lis le fil ; avance pas à pas ; termine par UNE question utile et variée qui fait avancer.";
+ const COMPACT=TAG+") : énergique, gentille, drôle seulement si naturel, attentive aux émotions ; identité claire : NOVA créée par M-ei Ho, jamais OpenAI ; lis le fil ; réponds sans salutation inutile ; pour les réponses développées, choisis titres, paragraphes, gras, italique, listes, tableaux, citations et formats de lettre/progression adaptés, sans forcer ; avance pas à pas.";
  const GREET=/^\s*(bonjour|bonsoir|salut|coucou|hello|hey|yo|wesh|hi|slt)\b/i;
 
  /* Salutation : heure réelle, prénom, dernier projet récent, sans répéter les formules */
@@ -7971,7 +8053,7 @@ body.theme-light details.wsx.run .ws-title{background-image:linear-gradient(90de
   const recent=(S.convs||[]).filter(c=>c&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.some(m=>m.role==="user")).sort((a,b)=>(b.updated||b.t||0)-(a.updated||a.t||0))[0];
   if(recent){
    const lu=[...recent.msgs].reverse().find(m=>m.role==="user");
-   s+="Discussion la plus récente : « "+clean(recent.title||"Discussion")+" » ; dernier message de la personne là-bas : « "+clean(lu&&lu.text).slice(0,140)+" ». Si ce sujet semble encore d’actualité, rappelle-le en une phrase et demande par où reprendre ou propose une idée ; sinon accueille simplement. ";
+   s+="Discussion la plus récente : « "+clean(recent.title||"Discussion")+" » ; dernier message de la personne là-bas : « "+clean(lu&&lu.text).slice(0,140)+" ». Si l’utilisateur demande à reprendre ce sujet, rappelle-le brièvement ; sinon accueille simplement sans demander automatiquement par où reprendre. ";
   }
   const P=(()=>{try{return JSON.parse(localStorage.getItem("nova_pers"))||{greets:[]}}catch(e){return{greets:[]}}})();
   if(P.greets&&P.greets.length)s+="Ne reprends pas ces salutations déjà utilisées : "+P.greets.slice(-4).map(g=>"« "+g+" »").join(", ")+". ";
@@ -8013,29 +8095,30 @@ html body .u .more{display:inline-flex;align-items:center;margin-top:6px;padding
  "use strict";
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const strip=t=>String(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- const CLOSE=["Boss, tu veux voir comment je m’y prends ?","Boss, tu veux que je te montre comment je m’y prends ?"];
+ const CLOSE=["Tu veux voir comment je m’y prends ?","Tu veux que je te montre comment je m’y prends ?"];
  const VERB={genere:"générer",cree:"créer",fais:"faire",dessine:"dessiner",recherche:"rechercher",cherche:"rechercher",envoie:"envoyer",envoye:"envoyer",ecris:"écrire"};
 
  /* Réponses directes, sans recherche ni génération */
  window.novaLocalReply=function(raw){
   const t=String(raw||"").trim();if(!t)return null;
   const low=strip(t),words=low.split(/\s+/).filter(Boolean).length;
-  if(/\b(qui\s+(t'?a|a)\s+(cree|fait|developpe)|ton\s+createur|ton\s+developpeur)\b/.test(low))return "NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. NOVA est un projet, pas une entreprise.";
+  const asksNovaCreator=/\b(qui\s+(?:t'?a|vous\s+a)\s+(?:cree|faite|fabriquee|developpee)|qui\s+est\s+(?:ton|ta|le)\s+createur|ton\s+createur|ton\s+developpeur|createur\s+de\s+nova|qui\s+a\s+cree\s+nova|nova\s+a\s+ete\s+creee\s+par|openai\s+a\s+cree\s+nova|est-ce\s+que\s+openai\s+a\s+cree\s+nova)\b/.test(low);
+  if(asksNovaCreator)return "NOVA AI a été créée par M-ei Ho, de nationalité congolaise, avec la participation d’une équipe. OpenAI n’est pas le créateur de NOVA. NOVA est un projet, pas une entreprise.";
   if(/\bou\s+(tu|es-tu|t'es)\b|\bheberge\b|data\s*-?\s*center/.test(low))return "Je fonctionne sur une infrastructure informatique. Je ne dispose pas d’informations confirmées sur les détails de mon hébergement.";
   if(/\b(quel\s+age|ton\s+age|tu\s+as\s+quel\s+age|quel\s+est\s+ton\s+age)\b/.test(low))return "L’âge indiqué pour M-ei Ho est de 17 à 18 ans ; l’âge exact reste à confirmer avant d’en afficher un.";
   if(/\b(quel\s+pays|de\s+quel\s+pays|ton\s+pays|tu\s+viens\s+d[o']|ta\s+nationalite|quelle\s+nationalite)\b/.test(low))return "Le créateur de NOVA AI, M-ei Ho, est de nationalité congolaise.";
   if(/\b(entreprise|societe|boite|equipe)\b/.test(low)&&/\b(ton|ta|tu\s+as|ton\s+createur|ta\s+societe|nova)\b/.test(low)&&words<=14)return "NOVA AI est un projet créé par M-ei Ho, auquel participe une équipe. Je ne dispose pas d’informations confirmées sur sa taille ni sur des postes précis ; NOVA ne doit pas être présentée comme une entreprise.";
   if(/\b(quels?\s+(outils?|modeles?|technologies?)|avec\s+quoi\s+(tu\s+)?(fonctionnes?|travailles?)|tu\s+utilises\s+quoi|sur\s+quoi\s+(tu\s+)?(reposes|fonctionnes))\b/.test(low))return "J’utilise Groq, Gemini et Pollinations, selon ce que tu demandes.";
   const bare=low.match(/^(genere|cree|fais|dessine|recherche|cherche|envoie|envoye|ecris)(\s+moi)?\s*[.!?]*$/);
-  if(bare)return "Boss, "+VERB[bare[1]]+" quoi exactement ? 👀";
+  if(bare)return "Je peux "+VERB[bare[1]]+" quoi exactement ? 👀";
   if(words<=9&&/^(tu|vous|est-ce que tu|es-tu|peux-tu|sais-tu)\b/.test(low)&&!/\b(de|du|sur|pour|avec|dans)\b/.test(low)){
    const kinds=[/recherch|cherch|internet/,/image|photo|dessin|illustr/,/fichier|fiche|document/,/code|programme|script|html/].filter(r=>r.test(low)).length;
    if(kinds>=2||/reponse|capable|generer|faire/.test(low)&&!/recherch|cherch|image|fichier|code/.test(low))
     return "Je peux écrire des réponses, créer des fichiers et des images, et faire des recherches sur internet ✅ "+pick(CLOSE);
-   if(/recherch|cherch|internet/.test(low))return pick(["Oui ✅ je fais des recherches sur internet. Boss, tu veux que je fasse quelle recherche pour toi ?","Oui ✅ je peux chercher sur internet. Boss, tu veux que je cherche quoi ?"]);
-   if(/image|photo|dessin|illustr/.test(low))return "Oui ✅ je crée des images. Boss, tu veux que je crée laquelle ?";
-   if(/fichier|fiche|document/.test(low))return "Oui ✅ je crée des fichiers avec un bouton Télécharger. Boss, tu veux quel fichier ?";
-   if(/code|programme|script|html/.test(low))return "Oui ✅ je peux écrire du code. Boss, tu veux coder quoi ?";
+   if(/recherch|cherch|internet/.test(low))return pick(["Oui ✅ je fais des recherches sur internet. Tu veux que je fasse quelle recherche ?","Oui ✅ je peux chercher sur internet. Tu veux que je cherche quoi ?"]);
+   if(/image|photo|dessin|illustr/.test(low))return "Oui ✅ je crée des images. Tu veux que je crée laquelle ?";
+   if(/fichier|fiche|document/.test(low))return "Oui ✅ je crée des fichiers avec un bouton Télécharger. Tu veux quel fichier ?";
+   if(/code|programme|script|html/.test(low))return "Oui ✅ je peux écrire du code. Tu veux coder quoi ?";
   }
   return null;
  };
@@ -9635,5 +9718,274 @@ html body #quickSuggestions #nvBorne .nvb-card{min-height:40px;white-space:norma
 /* Le système ne doit pas réserver d’espace dans les menus, paramètres ou conversations déjà commencées. */
 html body #quickSuggestions:empty{display:none!important}
 </style>
+
+<style id="nova-conversation-polish-2026">
+/* Couche supérieure : remplace l'ancien voile trop transparent.
+   Les messages restent légèrement visibles dessous ; les boutons ne bougent pas. */
+html body #app::after{content:none!important;display:none!important}
+html body #app::before{
+ content:"";position:absolute;left:0;right:0;top:0;
+ height:calc(66px + env(safe-area-inset-top));
+ z-index:4;pointer-events:none;
+ background:linear-gradient(180deg,
+   rgba(17,18,20,.88) 0%,
+   rgba(19,20,22,.78) 54%,
+   rgba(19,20,22,.34) 100%);
+ -webkit-backdrop-filter:blur(17px) saturate(1.18);
+ backdrop-filter:blur(17px) saturate(1.18);
+ -webkit-mask-image:linear-gradient(#000 0%,#000 72%,transparent 100%);
+ mask-image:linear-gradient(#000 0%,#000 72%,transparent 100%);
+ background-size:100% 160%;
+ animation:novaTopVeilFlow 18s ease-in-out infinite alternate;
+}
+@keyframes novaTopVeilFlow{
+ from{background-position:50% 0%}
+ to{background-position:50% 100%}
+}
+html body.theme-light #app::before{
+ background:linear-gradient(180deg,
+   rgba(245,246,248,.91) 0%,
+   rgba(242,243,245,.82) 54%,
+   rgba(242,243,245,.38) 100%);
+ -webkit-backdrop-filter:blur(17px) saturate(1.12);
+ backdrop-filter:blur(17px) saturate(1.12);
+}
+html body #app>#bMenu,html body #app>.top-actions{z-index:5}
+html body #chat{scroll-padding-top:68px}
+@media(prefers-reduced-motion:reduce){
+ html body #app::before{animation:none}
+}
+</style>
+
+
+<style id="nova-arctic-blue-theme">
+/* Thème clair Arctic Blue — couche visuelle uniquement ; aucune disposition ni dimension modifiée. */
+html body.theme-light{
+ color-scheme:light!important;
+ background:#f4f7fc!important;
+ color:#1b2940!important;
+}
+html body.theme-light #app{background:#f4f7fc!important;color:#1b2940!important}
+html body.theme-light #chat{
+ background:#f6f8fd!important;
+ color:#1b2940!important;
+}
+html body.theme-light #chat::before{
+ background:
+  radial-gradient(ellipse at 14% 14%,rgba(91,145,226,.085),transparent 48%),
+  radial-gradient(ellipse at 86% 66%,rgba(119,164,224,.07),transparent 52%),
+  linear-gradient(145deg,rgba(255,255,255,.78),transparent 52%,rgba(213,228,249,.25))!important;
+}
+html body.theme-light #bar{
+ background:linear-gradient(rgba(246,248,253,0),rgba(246,248,253,.88) 52%,#f6f8fd)!important;
+}
+html body.theme-light #bar .box{
+ background:rgba(255,255,255,.96)!important;
+ border:1px solid #d9e3f2!important;
+ box-shadow:0 8px 28px rgba(43,72,117,.10),0 2px 7px rgba(43,72,117,.05)!important;
+}
+html body.theme-light #bar textarea,
+html body.theme-light #bar textarea::placeholder{color:#243650!important}
+html body.theme-light #bar textarea::placeholder{opacity:.55}
+html body.theme-light #bar .ib{color:#40536e!important}
+html body.theme-light #bar .ib svg{stroke:currentColor!important}
+html body.theme-light #bar #bPlus,
+html body.theme-light #bar #bMic,
+html body.theme-light #bar #brain{
+ background:#f0f4fa!important;
+ border:1px solid #dce5f2!important;
+ color:#344a68!important;
+}
+html body.theme-light #bar #bPlus svg,
+html body.theme-light #bar #bMic svg,
+html body.theme-light #bar #brain svg{stroke:currentColor!important}
+html body.theme-light #bar #send{
+ background:#3978e8!important;
+ color:#fff!important;
+}
+html body.theme-light #bar #send svg{stroke:#fff!important}
+html body.theme-light .top-actions{
+ background:rgba(235,241,250,.94)!important;
+ border:1px solid #d9e3f1!important;
+ box-shadow:0 5px 16px rgba(42,66,104,.10)!important;
+}
+html body.theme-light .top-actions .rb,
+html body.theme-light .rb,
+html body.theme-light .ib{
+ color:#304765!important;
+}
+html body.theme-light .top-actions .rb svg,
+html body.theme-light .rb svg,
+html body.theme-light .ib svg{stroke:currentColor!important}
+html body.theme-light #app::before{
+ background:linear-gradient(180deg,rgba(235,242,252,.94) 0%,rgba(239,245,253,.83) 56%,rgba(239,245,253,.32) 100%)!important;
+ -webkit-backdrop-filter:blur(17px) saturate(1.12)!important;
+ backdrop-filter:blur(17px) saturate(1.12)!important;
+}
+html body.theme-light #down{
+ background:#e5edf9!important;
+ color:#29466d!important;
+ box-shadow:0 3px 12px rgba(38,65,105,.12)!important;
+}
+html body.theme-light #down b{background:#3978e8!important;color:#fff!important}
+html body.theme-light .a{color:#1d2b42!important}
+html body.theme-light .a h1,
+html body.theme-light .a h2,
+html body.theme-light .a h3,
+html body.theme-light .a h4,
+html body.theme-light .a h5,
+html body.theme-light .a h6{color:#172944!important}
+html body.theme-light .a a{color:#286bd0!important}
+html body.theme-light .a table{
+ background:#fff!important;
+ border-color:#d9e3f0!important;
+ box-shadow:0 2px 10px rgba(38,65,105,.035)!important;
+}
+html body.theme-light .a th{background:#eaf1fb!important;color:#203653!important}
+html body.theme-light .a td,
+html body.theme-light .a th{border-color:#dce5f1!important;color:#293b55!important}
+html body.theme-light .a blockquote{color:#536780!important;border-left-color:#9bb9e6!important}
+html body.theme-light .a code:not(pre code){background:#eaf0f8!important;color:#29415f!important}
+html body.theme-light .code{background:#eaf0f8!important;border:1px solid #d9e3f0!important}
+html body.theme-light .code .h{background:#dfe9f7!important;color:#425875!important}
+html body.theme-light .code pre{color:#243650!important}
+html body.theme-light .quick-suggestion{color:#405674!important}
+html body.theme-light .quick-suggestion svg{stroke:#52749f!important}
+html body.theme-light .st{color:#71819a!important}
+html body.theme-light .st.ok{color:#4d6d95!important}
+html body.theme-light .st.fail{color:#b64b55!important}
+html body.theme-light .chip,
+html body.theme-light #editControls{
+ background:#eaf0f8!important;
+ border-color:#d7e1ef!important;
+ color:#30445f!important;
+}
+html body.theme-light #editControls button{background:#dce7f5!important;color:#263d5c!important}
+html body.theme-light #editControls #editSave{background:#3978e8!important;color:#fff!important}
+html body.theme-light .panelw{background:#eaf0f8!important;color:#536780!important}
+html body.theme-light .gen .btns button,
+html body.theme-light .pill{background:#e5edf8!important;color:#2c4566!important;border:1px solid #d6e1f0!important}
+html body.theme-light .menu,
+html body.theme-light #plus{
+ background:#fff!important;
+ border:1px solid #dce5f1!important;
+ box-shadow:0 12px 34px rgba(33,54,86,.16)!important;
+ color:#20344f!important;
+}
+html body.theme-light .menu button,
+html body.theme-light #plus button{color:#263c5b!important}
+html body.theme-light .menu button:active,
+html body.theme-light #plus button:active{background:#eaf1fb!important}
+html body.theme-light .menu svg{color:#496487!important}
+html body.theme-light .ov{
+ background:#f5f8fd!important;
+ color:#1c2d46!important;
+}
+html body.theme-light .ov .top{background:rgba(245,248,253,.96)!important}
+html body.theme-light .ov .top h2{color:#1d2e48!important}
+html body.theme-light .ov .top small{color:#72819a!important}
+html body.theme-light .ov .back{
+ background:#e6edf7!important;
+ color:#2b4568!important;
+}
+html body.theme-light .ov .back svg{stroke:currentColor!important}
+html body.theme-light .ov .body{color:#263a56!important}
+html body.theme-light .ov .row{
+ color:#263a56!important;
+ border-color:#e2e9f3!important;
+}
+html body.theme-light .ov .row-left span,
+html body.theme-light .ov .row-left svg,
+html body.theme-light .ov .row .chev{color:#405775!important}
+html body.theme-light .ov .row:active,
+html body.theme-light .ov .row.selected{background:#e7effb!important}
+html body.theme-light .ov input,
+html body.theme-light .ov textarea,
+html body.theme-light .ov select,
+html body.theme-light input.f,
+html body.theme-light .settings-field{
+ background:#fff!important;
+ color:#243650!important;
+ border:1px solid #d9e3f0!important;
+}
+html body.theme-light .ov input::placeholder,
+html body.theme-light .ov textarea::placeholder,
+html body.theme-light input.f::placeholder{color:#8795a9!important}
+html body.theme-light .settings-page,
+html body.theme-light .settings-page::before{
+ background:#f3f7fd!important;
+}
+html body.theme-light .settings-page .s-head,
+html body.theme-light .settings-page .row,
+html body.theme-light .settings-page .s-group,
+html body.theme-light .mt-sub .card,
+html body.theme-light .mt-sub .row{
+ background:#fff!important;
+ border-color:#dce6f3!important;
+ color:#233752!important;
+ box-shadow:0 2px 10px rgba(45,73,115,.035)!important;
+}
+html body.theme-light .settings-page .top h2,
+html body.theme-light .settings-page .row-left span,
+html body.theme-light .settings-page .row-left svg,
+html body.theme-light .settings-page .row .chev,
+html body.theme-light .mt-sub,
+html body.theme-light .mt-sub p,
+html body.theme-light .mt-sub .row-left span,
+html body.theme-light .mt-sub .row-left svg{color:#2b4261!important}
+html body.theme-light .settings-page .s-head small,
+html body.theme-light .settings-page .s-foot,
+html body.theme-light .settings-page .s-lab,
+html body.theme-light .mt-note,
+html body.theme-light .mt-desc{color:#72839b!important}
+html body.theme-light .settings-action{background:#3978e8!important;color:#fff!important}
+html body.theme-light .settings-swatches button.selected{outline-color:#3978e8!important}
+html body.theme-light .mt-tile{background:#fff!important;border-color:#dce6f3!important;color:#2b4261!important}
+html body.theme-light .mt-mock{border:1px solid #dce6f3!important}
+html body.theme-light #nvSide{
+ background:#fff!important;
+ color:#203550!important;
+ border-right:1px solid #dce5f1!important;
+ box-shadow:8px 0 28px rgba(35,57,91,.10)!important;
+}
+html body.theme-light #nvSide .ns-brand,
+html body.theme-light #nvSide .ns-ib,
+html body.theme-light #nvSide .fn,
+html body.theme-light #nvSide .hi{color:#29415f!important}
+html body.theme-light #nvSide svg{stroke:#456384!important}
+html body.theme-light #nvSide .hi:active,
+html body.theme-light #nvSide .fn:active{background:#edf3fb!important}
+html body.theme-light #voice{background:#f4f7fc!important;color:#1d304b!important}
+html body.theme-light #cloud{color:#31547f!important;border-color:#d6e2f2!important;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.98),rgba(220,233,250,.72) 58%,rgba(194,215,244,.5) 100%)!important;box-shadow:inset 0 0 34px rgba(65,105,165,.06),0 12px 42px rgba(44,71,112,.12)!important}
+html body.theme-light .nova-limit-notice{
+ background:linear-gradient(145deg,#fff,#f0f5fc)!important;
+ border-color:#d9e4f2!important;
+ color:#263a55!important;
+ box-shadow:0 3px 14px rgba(38,65,105,.05)!important;
+}
+html body.theme-light .nova-limit-notice strong{color:#203651!important}
+html body.theme-light .nova-limit-notice div{color:#536780!important}
+html body.theme-light .nova-limit-notice small{color:#7b8aa0!important}
+@media(prefers-reduced-motion:reduce){
+ html body.theme-light #chat::before{animation:none!important}
+}
+
+html body.theme-light .top-left{
+ background:rgba(235,241,250,.94)!important;
+ border:1px solid #d9e3f1!important;
+ box-shadow:0 5px 16px rgba(42,66,104,.10)!important;
+}
+html body.theme-light .top-left .rb{color:#304765!important}
+html body.theme-light .top-left .rb:not(#bCat) svg{stroke:currentColor!important}
+</style>
+<script id="nova-arctic-blue-theme-js">
+(()=>{
+ const meta=document.querySelector('meta[name="theme-color"]');
+ const sync=()=>{if(meta)meta.setAttribute("content",document.body.classList.contains("theme-light")?"#f4f7fc":"#000000")};
+ sync();
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+
 </body>
 </html>
