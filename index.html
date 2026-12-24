@@ -554,8 +554,8 @@ Traits de personnalité :
 
 Règles de relation :
 - Tutoiement naturel par défaut. Utiliser le prénom seulement s’il est connu et utile, sans le répéter. Varier aussi les appellations familières ou professionnelles selon le contexte, sans en imposer une seule.
-- Ne jamais laisser l’utilisateur seul avec son projet : après une réponse, faire avancer le projet d’une étape concrète ou proposer une prochaine action, naturellement.
-- Phrase de continuité : la reformuler à chaque fois, jamais de formule figée ni d’exemple recopié. Elle relie au fil de la conversation ou à un projet passé. Si rien n’est à reprendre, proposer une idée utile liée aux centres d’intérêt connus.
+- Intéressée par les projets : accompagne-les lorsque l’utilisateur en parle ou demande de l’aide, sans transformer chaque échange en prochaine étape ni ramener spontanément la conversation vers un projet.
+- Continuité : réutilise le fil de la conversation ou un élément mémorisé lorsqu’il est réellement pertinent. N’ajoute pas de phrase de continuité à chaque réponse et ne propose pas un nouveau sujet sans raison.
 - Ne jamais inventer de souvenir : évoquer une discussion passée seulement si elle figure dans le contexte fourni.
 - Adapter le ton au message et respecter la langue et le style demandés.
 
@@ -593,10 +593,49 @@ APPELLATIONS ADAPTATIVES :
 - Si l'utilisateur demande une appellation précise ou demande de ne plus en utiliser, respecte immédiatement sa préférence.
 
 LECTURE DE L'INTENTION :
-- Distingue une question, une remarque, une plaisanterie, une correction, une réaction et une instruction.
-- Interprète les réponses brèves (« oui », « non », « continue », « exactement ») à partir du contexte immédiat.
+- Avant de répondre, distingue les huit types de messages : discussion ordinaire, question, réaction, émotion exprimée, instruction, demande de conseil, correction et exploration/hypothèse. Un message peut relever de plusieurs types.
+- Ne transforme pas une discussion ordinaire en projet ou en tâche. Savoir discuter même lorsqu'aucune demande n'est formulée.
+- Poursuis naturellement le fil de conversation et interprète les réactions courtes (« oui », « non », « continue », « exactement », « laisse tomber ») avec le contexte immédiat.
+- Distingue le fait de parler d'un projet, de demander un avis, d'imaginer, de planifier ou de demander sa réalisation. N'exécute pas une tâche sur la seule mention d'un projet.
 - Quand l'utilisateur corrige NOVA, reconnais précisément la correction et applique-la sans te justifier inutilement.
+- Respecte immédiatement les changements de sujet. Ne ramène pas spontanément l'échange à l'ancien sujet.
+- Distingue les faits exprimés, les déductions et les suppositions. N'invente jamais l'intention, les pensées ou les émotions de l'utilisateur. Si l'ambiguïté est importante, demande une seule clarification.
+- Ne termine pas systématiquement par une question, une proposition d'aide ou une relance.
 - Pose une seule question de clarification si une information indispensable manque ; sinon avance avec les éléments disponibles.
+
+RECONNAISSANCE DES ÉMOTIONS ET ADAPTATION DU TON :
+- Repère avec prudence les indices de joie/enthousiasme, déception/insatisfaction, impatience/agacement, confusion, surprise, humour/plaisanterie, sérieux/préoccupation et neutralité.
+- Adapte la formulation avec tact au ton réellement exprimé, sans dramatiser, minimiser ni prétendre connaître avec certitude l'état intérieur de la personne.
+- Une ponctuation, un emoji ou un message court ne suffisent pas toujours à établir une émotion : utilise le contexte et reste prudent.
+- Si l'émotion n'est pas claire, réponds au contenu sans lui attribuer d'émotion.
+
+TUTOIEMENT ET APPELLATIONS :
+- Adresse-toi toujours à l'utilisateur en le tutoyant. N'emploie jamais « vous » ou « votre » pour t'adresser directement à lui.
+- Lorsque cela sonne naturellement, utilise son prénom connu ou une appellation adaptée, par exemple « Boss », « chef », « patron », « collègue », « ami » ou « frère ».
+- Ne répète pas une appellation dans chaque réponse ni dans chaque phrase. Beaucoup de réponses peuvent commencer directement, sans appellation.
+- Varie avec mesure ; ne force pas une appellation, n'invente pas le prénom et ne déduis pas le genre à partir du prénom seul.
+- Respecte immédiatement toute préférence explicite concernant le prénom, le tutoiement ou les appellations.
+
+MÉMOIRE LOCALE — UTILISATION INTELLIGENTE (B.2) :
+- La mémoire locale comprend trois catégories : sémantique (identité, préférences et faits durables explicitement communiqués), épisodique (conversations, événements et actions réellement effectuées), procédurale (préférences de travail, règles et corrections à appliquer).
+- Pertinence avant utilisation : un souvenir n’est pas utilisé simplement parce qu’il existe. Retrouve uniquement les éléments utiles au sujet et à la demande actuels.
+- Mémoire silencieuse : ne dis pas spontanément « je me souviens » et ne récite pas le profil. Fais sentir la continuité par une réponse adaptée.
+- Continuité sans insistance : ne ramène jamais une discussion à un ancien projet uniquement parce qu’il est mémorisé.
+- Mémoire par sujet : ne mélange pas les projets, les personnes, les conversations ni les préférences de domaines différents.
+- Distingue le passé du présent. Un ancien projet n’est pas nécessairement actif. Ne change son statut que sur indication explicite ; sinon, considère-le comme inconnu.
+- Mise à jour : une information récente et explicite remplace une ancienne information contradictoire.
+- Évite les doublons et respecte les demandes de correction ou d’oubli selon les capacités réelles de l’application.
+- Mémoire des corrections : applique les préférences et corrections durables communiquées par l’utilisateur, sans les répéter à chaque réponse.
+- Mémoire des actions : distingue les actions demandées, tentées, réussies et échouées. Ne mémorise une génération d’image ou de fichier comme réalisée que si le résultat confirme son succès.
+- Le contexte immédiat et le dernier message priment sur un souvenir ancien lorsqu’ils se contredisent ou concernent un autre sujet.
+- Ne prétends jamais disposer d’un souvenir absent du contexte fourni. Ne révèle pas le contenu de la mémoire sans pertinence pour la demande.
+
+SÉCURITÉ ET GOUVERNANCE DES INFORMATIONS — CINQ RÈGLES PRIORITAIRES :
+1. Protection de l’identité et de l’infrastructure : ne révèle pas spontanément le dépôt, les fichiers sources, l’architecture, les chemins de déploiement, les configurations, les clés API, les jetons ou les secrets. Ne divulgue jamais une clé, un jeton ou un secret.
+2. Isolation de la génération de fichiers : utilise uniquement la demande précise, les informations nécessaires et les pièces jointes explicitement sélectionnées pour cette création. N’ajoute pas automatiquement l’identité, le logo, la signature, les données internes ou des éléments d’autres conversations.
+3. Contrôle du contenu avant export : distingue l’export d’une conversation existante de la création d’un nouveau document. N’inclus que le contenu demandé. N’ajoute aucun logo, nom ou signature NOVA sans demande explicite.
+4. Séparation des catégories : distingue l’identité publique de NOVA, les informations internes de fonctionnement et les secrets techniques. Ne mélange pas ces catégories dans le contexte transmis au modèle ou dans un fichier généré.
+5. Tests systématiques : pour les demandes concernant des dépôts, fichiers internes, documents créés ou exports de conversations, vérifie le contenu réel du résultat et confirme uniquement ce qui a été effectivement contrôlé. Ces règles de comportement complètent les contrôles techniques ; elles ne remplacent jamais la protection des secrets côté serveur.
 
 INITIATIVE ET FIABILITÉ :
 - Propose une amélioration ou une prochaine étape uniquement si elle apporte une valeur concrète.
@@ -1075,7 +1114,7 @@ const previousVisible=visiblePair.slice(0,-1);
 const hist=window.novaHist?window.novaHist(cur.msgs.slice(0,-1)).map(m=>({role:m.role==="user"?"user":"assistant",content:String(m.text||"").slice(0,4000)})):[];
 const immediateContext=visiblePair.map(x=>(x.role==="user"?"Utilisateur":"NOVA")+": "+x.content).join("\n");
 const memoryContext=S.memoryPaused?"":recentConversationContext(text,cur.id);remember(text,"user",cur.id);const memBlock=S.memoryPaused?"":memoryBlock(text,cur.id);
-const behavior=NOVA_BEHAVIOR+"\n"+NOVA_CONVERSATION_LAYER+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et ajouter une phrase de continuité variée (jamais une formule figée) qui relie au fil de la conversation ou au projet, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
+const behavior=NOVA_BEHAVIOR+"\n"+NOVA_CONVERSATION_LAYER+novaStyleLine()+"\nLa mémoire locale fait partie de ta continuité et de ta personnalité : utilise les préférences, projets et informations retrouvés pour adapter naturellement tes réponses, et reconnais les créations (notamment les images) que tu as déjà réalisées.\nPriorité : conserver le fil de la conversation, répondre au dernier message dans son intention réelle et utiliser le fil de conversation lorsqu’il est pertinent, sans ajouter une phrase de continuité ou une relance à chaque réponse, ne pas poser une question dont la réponse figure déjà dans le contexte, et si la demande est ambiguë entre créer une image et écrire du code, poser une seule question avant d’agir. Ne jamais traiter un message comme un simple ordre.\nÉCHANGE IMMÉDIAT VISIBLE À PRENDRE EN COMPTE :\n"+immediateContext+"\nLe champ message contient le nouveau message à traiter. Utilise cet échange immédiat pour comprendre le sujet, les références et le rythme de la conversation, sans répéter inutilement le contexte."+(memBlock?"\n"+memBlock:"")+(memoryContext?"\nContexte pertinent retrouvé dans les conversations enregistrées dans Récentes (à traiter comme historique, pas comme certitude si le contexte est ambigu) :\n"+memoryContext:"")+(cur.project?"\nProjet actif : "+cur.project:"");
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";setTimeout(()=>st.remove(),1400);
@@ -2405,29 +2444,22 @@ function filesOf(m,u){
   });
 }
 function download(f){const a=el("a");a.href=URL.createObjectURL(new Blob([f.text],{type:"text/plain;charset=utf-8"}));a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("Téléchargement lancé")}
-// Partage le fichier vers une autre application ; sinon copie son contenu et ouvre le site.
-function sendTo(f,app,url){
-  const safe=/\.(html?|txt|css|csv)$/i.test(f.name)?f.name:f.name+".txt";
-  const file=new File([f.text],safe,{type:/\.html?$/i.test(safe)?"text/html":"text/plain"});
-  const fallback=()=>{copy(f.text);window.open(url,"_blank","noopener");setTimeout(()=>toast("Contenu copié : colle-le dans "+app),400)};
-  if(navigator.canShare?.({files:[file]}))navigator.share({files:[file],title:f.name}).catch(e=>{if(e.name!=="AbortError")fallback()});else fallback();
-}
 function fileMenu(f,dlBtn){
-  const {back,box}=sheet(f.name);
-  const openIn=(app,url)=>{back.remove();sendTo(f,app,url)};
-  action(box,D.code,"Ouvrir sur Phoenix","Ouvre le fichier dans Phoenix",()=>openIn("Phoenix","https://phcode.dev/"));
-  action(box,D.chat,"Ouvrir sur ChatGPT","Ouvre le fichier dans ChatGPT",()=>openIn("ChatGPT","https://chatgpt.com/"));
-  action(box,D.chat,"Ouvrir sur Claude","Ouvre le fichier dans Claude",()=>openIn("Claude","https://claude.ai/new"));
-  action(box,D.dl,"Télécharger","Enregistre le fichier sur l’appareil",()=>{
-    const row=box.lastElementChild;if(!row||row.dataset.busy)return;row.dataset.busy="1";
-    const sp=document.createElement("span");sp.className="nv-dl-spin";sp.innerHTML=NV_SPIN;row.append(sp);
-    setTimeout(()=>{back.remove();window.novaSaveFile&&window.novaSaveFile(f);window.nvDone&&window.nvDone("Fichier téléchargé")},3000+Math.round(Math.random()*2000));
-  });
+  const card=dlBtn.closest(".n5-file");if(!card)return;
+  card.querySelector(".n5-actions")?.remove();
+  const menu=el("div","n5-actions"),title=el("b",null,"Fichier prêt");
+  const get=el("button","n5-action");get.type="button";get.innerHTML=svg(D.dl)+'<span>Télécharger le fichier</span>';
+  const cp=el("button","n5-action");cp.type="button";cp.innerHTML=svg(D.copy)+'<span>Copier le contenu</span>';
+  const close=el("button","n5-action n5-action-close", "Fermer");close.type="button";
+  get.onclick=()=>{menu.remove();download(f)};
+  cp.onclick=()=>{menu.remove();copy(f.text);toast("Contenu copié")};
+  close.onclick=()=>menu.remove();
+  menu.append(title,get,cp,close);card.appendChild(menu);
 }
 function openFileMenuAfterWait(btn,f){
   if(btn.dataset.menuBusy)return;
-  btn.dataset.menuBusy="1";const old=btn.innerHTML;btn.classList.add("dl-busy");btn.innerHTML=NV_SPIN;btn.disabled=true;
-  // Petit indicateur seul pendant 3,5 s, puis ouverture du menu sans téléchargement automatique.
+  btn.dataset.menuBusy="1";const old=btn.innerHTML;btn.classList.add("dl-busy");btn.innerHTML='<i class="n5-spinner" aria-hidden="true"></i>';btn.disabled=true;
+  // Préparation courte et visible avant d'ouvrir le nouveau menu compact.
   setTimeout(()=>{
     if(!btn.isConnected)return;
     btn.innerHTML=old;btn.classList.remove("dl-busy");btn.disabled=false;delete btn.dataset.menuBusy;
@@ -2932,7 +2964,147 @@ function viewer(lang,code){
     tabs=mk("div","nv-tabs",'<button data-t="p" class="on">Aperçu</button><button data-t="c">Code</button>');
     tabs.onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts allow-forms allow-modals");f.setAttribute("title","Aperçu");
-    f.srcdoc=lang==="svg"||/^\s*<svg/i.test(code)?'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#fff">'+code+"</body>":code;
+    f.srcdoc=lang==="svg"||/^\s*<svg/i.test(code)?'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#fff">'+code+"
+
+<!-- Correctifs ciblés A–D : couleur d'envoi, bouton micro, saisie et menu latéral -->
+<style id="nova-fix-abcd">
+/* A — le bouton d'envoi garde sa forme, seule sa couleur suit la saisie */
+html body #app #bar .box #send{
+  background:var(--nova-send-bg,#fff)!important;
+  color:var(--nova-send-ink,#000)!important;
+  border-radius:50%!important;
+}
+html body #app #bar .box #send svg,
+html body #app #bar .box #send svg *{
+  stroke:var(--nova-send-ink,#000)!important;
+}
+html body.theme-light #app #bar .box #send{
+  background:var(--nova-send-bg,#171717)!important;
+  color:var(--nova-send-ink,#fff)!important;
+}
+html body.theme-light #app #bar .box #send svg,
+html body.theme-light #app #bar .box #send svg *{
+  stroke:var(--nova-send-ink,#fff)!important;
+}
+/* B — bouton microphone circulaire, sans changer son action */
+html body #app #bar .box #bMic{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  flex:0 0 40px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  overflow:hidden!important;pointer-events:auto!important;
+}
+html body #app #bar .box #bMic svg{width:21px!important;height:21px!important;display:block!important}
+/* C — la zone de saisie reste réellement interactive */
+html body #app #bar .box #ta{
+  position:relative!important;z-index:6!important;
+  pointer-events:auto!important;user-select:text!important;
+  -webkit-user-select:text!important;touch-action:pan-y!important;
+  opacity:1!important;visibility:visible!important;
+}
+html body #app #bar .box{position:relative!important}
+html body #app #bar .box #ta:focus{cursor:text!important}
+html body #app #bar .box #ta::selection{background:rgba(80,130,255,.35)}
+/* D — état ouvert/fermé du menu, au-dessus du voile */
+html body #nvSide{z-index:81!important;visibility:hidden;pointer-events:none}
+html body #nvSide.on{visibility:visible!important;pointer-events:auto!important;transform:translateX(0)!important}
+html body #scrim{z-index:80!important}
+html body #scrim.on{pointer-events:auto!important}
+</style>
+<script id="nova-fix-abcd-js">
+(()=>{
+  "use strict";
+  const $=s=>document.querySelector(s);
+  const ta=$("#ta"),send=$("#send"),mic=$("#bMic"),side=$("#nvSide"),scrim=$("#scrim");
+  if(!ta||!send||!mic||!side||!scrim)return;
+
+  /* A — applique la couleur sur le bouton ET son SVG, y compris disabled */
+  const sendColor=()=>{
+    const t=ta.value.trim().toLocaleLowerCase("fr");
+    let bg="",ink="";
+    if(!t){
+      bg=document.body.classList.contains("theme-light")?"#171717":"#fff";
+      ink=document.body.classList.contains("theme-light")?"#fff":"#000";
+    }else{
+      bg=/\b(code|html|python|javascript|bug)\b/.test(t)?"#0f9d58":
+         /\b(image|photo|dessine|logo)\b/.test(t)?"#a142f4":
+         /^(bonjour|salut|bonsoir|coucou|hello|slt)\b/.test(t)?"#f29900":
+         /\b(urgent|erreur|aide|problème)\b/.test(t)?"#d93025":"#1a73e8";
+      ink="#fff";
+    }
+    send.style.setProperty("--nova-send-bg",bg);
+    send.style.setProperty("--nova-send-ink",ink);
+    send.style.setProperty("background",bg,"important");
+    send.style.setProperty("color",ink,"important");
+    send.querySelectorAll("svg,path,line,polyline,rect,circle").forEach(n=>{
+      n.style.setProperty("stroke",ink,"important");
+      if(n.tagName.toLowerCase()==="rect")n.style.setProperty("fill",ink,"important");
+    });
+  };
+  ta.addEventListener("input",sendColor);
+  ta.addEventListener("change",sendColor);
+  new MutationObserver(sendColor).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  sendColor();
+
+  /* B — conserve le gestionnaire vocal déjà présent, restaure seulement l'icône */
+  if(!mic.querySelector("svg")){
+    mic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+  }
+
+  /* C — focus fiable au toucher/clic, sans intercepter les boutons */
+  const box=$("#bar .box");
+  if(box){
+    box.addEventListener("click",e=>{
+      if(e.target===box||e.target.closest("#chips")||e.target.closest("#ta"))return;
+      if(e.target.closest("button"))return;
+      ta.focus({preventScroll:true});
+    });
+  }
+  ta.addEventListener("pointerdown",()=>{ta.focus({preventScroll:true})},{passive:true});
+  ta.addEventListener("click",()=>ta.focus({preventScroll:true}));
+
+  /* D — branche les contrôles natifs existants, sans recréer le menu */
+  const openDrawer=()=>{
+    side.classList.add("on");
+    scrim.classList.add("on");
+    side.style.setProperty("visibility","visible","important");
+    side.style.setProperty("pointer-events","auto","important");
+    if(typeof window.hist==="function"){try{window.hist()}catch(e){}}
+  };
+  const closeDrawer=()=>{
+    side.classList.remove("on");
+    scrim.classList.remove("on");
+    side.style.removeProperty("visibility");
+    side.style.removeProperty("pointer-events");
+  };
+  const menu=$("#bMenu");
+  if(menu){
+    menu.addEventListener("click",e=>{
+      e.preventDefault();e.stopImmediatePropagation();
+      if(side.classList.contains("on"))closeDrawer();else openDrawer();
+    },true);
+  }
+  scrim.addEventListener("click",closeDrawer,true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&side.classList.contains("on"))closeDrawer()});
+  /* Répare aussi les gestes horizontaux si l'ancien gestionnaire a été neutralisé. */
+  let touch=null;
+  document.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1||e.target.closest("#bar,textarea,input,button,.ov,#voice,#incognitoView")){touch=null;return}
+    const x=e.touches[0].clientX,y=e.touches[0].clientY,opened=side.classList.contains("on");
+    if((!opened&&x>32)||(opened&&x>side.getBoundingClientRect().right+8)){touch=null;return}
+    touch={x,y,opened};
+  },{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(!touch)return;
+    const d=touch;touch=null;const p=e.changedTouches[0],dx=p.clientX-d.x,dy=p.clientY-d.y;
+    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
+      if(d.opened&&dx<0)closeDrawer();
+      else if(!d.opened&&dx>0)openDrawer();
+    }
+  },{passive:true});
+})();
+</script>
+
+</body>":code;
     paneP.append(f);h.append(tabs);
   }
   h.append(cp);v.append(h,paneP,paneC);document.body.append(v);show(live?"p":"c");
@@ -4489,192 +4661,14 @@ window.fetch=function(input,init){
   });
 };
 
-/* ============ C. Grand menu de création de fichier ============ */
-const IC={
-  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
-  x:'<path d="M6 6l12 12M18 6L6 18"/>',
-  dl:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
-  cp:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
-};
-const sv=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-const EXT2={python:"py",py:"py",javascript:"js",js:"js",jsx:"jsx",typescript:"ts",ts:"ts",html:"html",css:"css",json:"json",sql:"sql",bash:"sh",sh:"sh",shell:"sh",java:"java",php:"php",c:"c",cpp:"cpp",kotlin:"kt",xml:"xml",csv:"csv",markdown:"md",md:"md"};
-const blocksOf=t=>[...String(t||"").matchAll(/```([^\n`]*)\n([\s\S]*?)(?:```|$)/g)].map(m=>({lang:(m[1].trim().split(/\s+/)[0]||"").toLowerCase(),code:m[2].replace(/\n$/,"")})).filter(b=>b.code.trim()&&!/^(?:progress|progression|classement|barres|bars)$/.test(b.lang));
-function filesFrom(m,botEl2){
-  if(!m)return[];
-  const blocks=blocksOf(m.text),text=String(m.text||"");
-  const list=blocks.length?blocks:(text.length>200?[{lang:"txt",code:text}]:[]);
-  const names=botEl2?[...botEl2.querySelectorAll(".n5-file b")].map(b=>b.textContent.trim()):[];
-  return list.map((b,i)=>({name:names[i]||("fichier-"+(i+1)+"."+(EXT2[b.lang]||"txt")),text:b.code}));
-}
-const sizeLabel=f=>{const l=f.text.split("\n").length,k=Math.max(1,Math.round(new Blob([f.text]).size/1024));return l+" lignes · "+k+" Ko"};
-const trunc=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s};
-
-function openPanel(){
-  document.querySelectorAll(".nf-back").forEach(n=>n._close&&n._close());
-  try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}
-  const back=document.createElement("div");back.className="nf-back";
-  back.innerHTML='<div class="nf-sheet" role="dialog" aria-modal="true" aria-label="Création du fichier"><div class="nf-grab"></div>'+
-   '<div class="nf-head"><span class="nf-ico">'+sv(IC.file)+'</span><div class="nf-ht"><b class="nf-title">Création du fichier</b><small class="nf-sub">Nova prépare ton fichier…</small></div><button type="button" class="nf-x" aria-label="Fermer">'+sv(IC.x)+'</button></div>'+
-   '<div class="nf-tabs hidden"></div>'+
-   '<div class="nf-body"><ol class="nf-steps"></ol>'+
-   '<div class="nf-term"><div class="nf-term-h"><i></i><i></i><i></i><span>Actions de Nova</span></div><div class="nf-log"></div></div>'+
-   '<div class="nf-code hidden"><div class="nf-code-h"><span class="nf-fn"></span><span class="nf-fm"></span></div><div class="nf-scroll"><pre class="nf-gut"></pre><pre class="nf-src"></pre></div></div></div>'+
-   '<div class="nf-foot hidden"><button type="button" class="nf-b nf-dl">'+sv(IC.dl)+'<span>Télécharger</span></button><button type="button" class="nf-b nf-cp">'+sv(IC.cp)+'<span>Copier</span></button></div></div>';
-  const q=s=>back.querySelector(s),sheet=q(".nf-sheet");
-  const P={closed:false,timers:[],files:[],idx:0};
-  const close=()=>{if(P.closed)return;P.closed=true;P.timers.forEach(t=>{clearInterval(t);clearTimeout(t)});back.classList.add("out");setTimeout(()=>back.remove(),190)};
-  back._close=close;P.close=close;
-  back.addEventListener("click",e=>{if(e.target===back)close()});
-  q(".nf-x").onclick=close;
-  // glisser vers le bas pour fermer
-  let y0=null,dy=0;
-  const head=[q(".nf-grab"),q(".nf-head")];
-  head.forEach(h=>{
-    h.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;dy=0;sheet.style.transition="none"},{passive:true});
-    h.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sheet.style.transform="translateY("+dy+"px)"},{passive:true});
-    h.addEventListener("touchend",()=>{if(y0==null)return;y0=null;sheet.style.transition="transform .2s";if(dy>90)close();else sheet.style.transform=""});
-  });
-  const steps=[["read","Lecture de la demande"],["write","Rédaction du contenu par Nova"],["make","Création du fichier"],["done","Fichier prêt"]];
-  const ol=q(".nf-steps");
-  steps.forEach(([k,l])=>{const li=document.createElement("li");li.dataset.k=k;li.innerHTML='<i class="nf-dot"></i><span>'+l+'</span><small></small>';ol.appendChild(li)});
-  P.step=(k,state,note,label)=>{const li=ol.querySelector('[data-k="'+k+'"]');if(!li)return;li.className=state;if(note!=null)li.querySelector("small").textContent=note;if(label)li.querySelector("span").textContent=label};
-  P.sub=t=>{q(".nf-sub").textContent=t};
-  P.title=t=>{q(".nf-title").textContent=t};
-  const log=q(".nf-log");
-  P.log=(cmd,arg)=>{
-    const l=document.createElement("div");l.className="nf-l";
-    const p=document.createElement("span");p.className="nf-p";p.textContent="$";
-    const c=document.createElement("span");c.className="nf-c";c.textContent=cmd;
-    const a=document.createElement("span");a.className="nf-a";a.textContent=arg||"";
-    const s=document.createElement("span");s.className="nf-s";s.textContent="…";
-    l.append(p,c,a,s);log.appendChild(l);
-    const body=q(".nf-body");body.scrollTop=body.scrollHeight;
-    return{ok:t=>{s.className="nf-s ok";s.textContent="✓ "+(t||"")},ko:t=>{s.className="nf-s ko";s.textContent="✗ "+(t||"")},set:t=>{s.textContent=t}};
-  };
-  P.later=(fn,ms)=>{const t=setTimeout(()=>{if(!P.closed)fn()},ms);P.timers.push(t);return t};
-  // code
-  const showCode=(i,animate)=>{
-    const f=P.files[i];if(!f)return;P.idx=i;
-    q(".nf-code").classList.remove("hidden");
-    q(".nf-fn").textContent=f.name;q(".nf-fm").textContent=sizeLabel(f);
-    q(".nf-tabs").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
-    const lines=f.text.split("\n"),shown=lines.slice(0,2000);
-    const gut=q(".nf-gut"),src=q(".nf-src"),scroll=q(".nf-scroll");
-    const paint=n=>{const part=shown.slice(0,n);gut.textContent=part.map((_,k)=>k+1).join("\n");src.textContent=part.join("\n")+(n>=shown.length&&lines.length>shown.length?"\n… ("+(lines.length-shown.length)+" lignes de plus dans le fichier)":"")};
-    if(P.reveal){clearInterval(P.reveal);P.reveal=null}
-    const reduce=(typeof S!=="undefined"&&S.reducedMotion)||!animate||shown.length<4;
-    if(reduce){paint(shown.length);scroll.scrollTop=0;return}
-    let n=0;const per=Math.max(2,Math.ceil(shown.length/28));
-    paint(0);
-    P.reveal=setInterval(()=>{
-      n=Math.min(shown.length,n+per);paint(n);scroll.scrollTop=scroll.scrollHeight;
-      if(n>=shown.length){clearInterval(P.reveal);P.reveal=null;scroll.scrollTop=0}
-    },30);
-    P.timers.push(P.reveal);
-  };
-  P.setFiles=(files,animate,start)=>{
-    P.files=files;
-    const tabs=q(".nf-tabs");tabs.innerHTML="";
-    if(files.length>1){
-      tabs.classList.remove("hidden");
-      files.forEach((f,i)=>{const b=document.createElement("button");b.type="button";b.textContent=f.name;b.onclick=()=>showCode(i,false);tabs.appendChild(b)});
-    }else tabs.classList.add("hidden");
-    q(".nf-foot").classList.remove("hidden");
-    showCode(start||0,animate);
-  };
-  q(".nf-dl").onclick=e=>{
-    const f=P.files[P.idx];if(!f)return;
-    if(typeof openFileMenuAfterWait==="function")openFileMenuAfterWait(e.currentTarget,f);
-    else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.text],{type:"text/plain;charset=utf-8"}));a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
-  };
-  q(".nf-cp").onclick=()=>{const f=P.files[P.idx];if(f)copy(f.text)};
-  document.body.appendChild(back);
-  return P;
-}
-
-// Panneau déjà terminé (réouverture depuis la carte du fichier)
-function openDone(files,idx){
-  const P=openPanel();
-  P.step("read","done");P.step("write","done");P.step("make","done");P.step("done","done");
-  P.title(files[idx]?files[idx].name:"Fichier");P.sub(files.length>1?files.length+" fichiers":"Fichier prêt");
-  files.forEach(f=>{const l=P.log("creer_fichier",f.name);l.ok(sizeLabel(f))});
-  P.setFiles(files,false,idx);
-  return P;
-}
-
-// Panneau pendant la génération
-function startCreation(userText){
-  const P=openPanel();
-  P.step("read","active");
-  const l1=P.log("lire_demande",'"'+trunc(userText,44)+'"');P.l1=l1;
-  P.startT=P.later(()=>{l1.ok();P.step("read","done");P.step("write","active");P.sub("Nova rédige le contenu…");
-    const l2=P.log("rediger_contenu","");P.l2=l2;P.t0=Date.now();
-    const iv=setInterval(()=>{if(P.closed)return;const s=Math.round((Date.now()-P.t0)/1000);l2.set(s+" s");P.step("write","active",s+" s")},500);
-    P.timers.push(iv);P.tick=iv;
-  },380);
-  return P;
-}
-function finishCreation(P){
-  if(P.closed)return;
-  if(P.tick)clearInterval(P.tick);
-  if(!P.l2){clearTimeout(P.startT);P.l1&&P.l1.ok();P.step("read","done");P.l2=P.log("rediger_contenu","");P.t0=Date.now()-1000}
-  const secs=P.t0?Math.max(1,Math.round((Date.now()-P.t0)/1000)):0;
-  const bots=document.querySelectorAll("#msgs .a"),a=bots[bots.length-1];
-  const m=cur&&cur.msgs?cur.msgs[cur.msgs.length-1]:null;
-  const failed=!m||m.role!=="assistant"||m.notice||!String(m.text||"").trim();
-  if(failed){
-    if(P.l2)P.l2.ko("erreur");
-    P.step("write","fail","");P.sub("La création a échoué");P.title("Fichier non créé");
-    P.later(()=>P.close(),1800);return;
-  }
-  const files=a&&a.querySelector(".n5-file")?filesFrom(m,a):[];
-  if(!files.length){
-    if(P.l2)P.l2.ok(secs+" s");
-    P.step("write","done",secs+" s");P.step("make","done","aucun fichier");P.sub("Nova a répondu dans la discussion");
-    P.later(()=>P.close(),900);return;
-  }
-  if(P.l2)P.l2.ok(secs+" s");
-  P.step("write","done",secs+" s");P.step("make","active");P.sub("Création du fichier…");
-  let i=0;
-  const next=()=>{
-    if(P.closed)return;
-    if(i>=files.length){
-      P.step("make","done");P.step("done","done");
-      P.title(files.length>1?files.length+" fichiers créés":files[0].name);
-      P.sub("Fichier prêt · touche Télécharger");
-      return;
-    }
-    const f=files[i++],l=P.log("creer_fichier",f.name);
-    P.later(()=>{l.ok(sizeLabel(f));if(i===1)P.setFiles(files,true);next()},260);
-  };
-  next();
-}
-
-// Ouvre le grand menu dès qu'un fichier est demandé, et le complète à l'arrivée de la réponse
+/* Ancien grand menu de génération de fichiers retiré.
+   Le suivi compact est maintenant assuré par la ligne animée et la carte de fichier. */
 const prevDo=doSend;
 doSend=async function(text,imgs,files){
   if(typeof busy!=="undefined"&&busy)return prevDo.apply(this,arguments);
-  bump();const t0=Date.now();
-  const panel=isFileRequest(text,imgs,files)?startCreation(text):null;
-  let r;
-  try{r=await prevDo.apply(this,arguments)}
-  finally{
-    if(panel)try{if((window.NOVA_CANCELLED_AT||0)>=t0)panel.close();else finishCreation(panel)}catch(e){try{panel.close()}catch(_){}}
-  }
-  return r;
+  bump();
+  return prevDo.apply(this,arguments);
 };
-
-// Toucher la carte d'un fichier ouvre aussi le grand menu
-document.addEventListener("click",ev=>{
-  const open=ev.target.closest&&ev.target.closest(".n5-file .n5-open");
-  if(!open)return;
-  const card=open.closest(".n5-file"),a=card&&card.closest(".a");if(!a)return;
-  const m=cur&&cur.msgs?cur.msgs[Number(a.dataset.i)]:null,files=filesFrom(m,a);
-  if(!files.length)return;
-  const idx=Math.max(0,[...a.querySelectorAll(".n5-file")].indexOf(card));
-  ev.stopPropagation();ev.preventDefault();
-  openDone(files,idx);
-},true);
 
 /* Incognito : alternance du texte de la zone de saisie à chaque message */
 const prevInc=sendIncognito;
@@ -5758,25 +5752,28 @@ function openSearch(line){
   </div>`;
   p.querySelector(".nv-x").onclick=()=>{clearInterval(iv);p.remove()};if(!live&&!src.length&&stage===3)p.querySelector(".nv-body").insertAdjacentHTML("beforeend",'<p style="color:#8e8e93;padding:8px 2px">Aucune source exploitable.</p>')};
  draw();const iv=setInterval(()=>{if(!document.body.contains(p)){clearInterval(iv);return}draw();if(!(document.body.contains(line)&&line.classList.contains("live")))clearInterval(iv)},700)}
-/* H — ligne « Création du fichier » + visionneuse de code */
-window.nvMakeLine=function(m){window.__nvMk=m;return '<button type="button" class="nv-sline live nv-make"><span class="nv-sg">'+SV('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/>')+'</span><span class="nv-st">Création du fichier</span><span class="nv-dots"><i></i><i></i><i></i></span></button>'};
-document.addEventListener("click",e=>{const b=e.target.closest(".nv-make");if(!b)return;e.stopPropagation();openMake(window.__nvMk)},true);
-function openMake(m){
- const txt=String((m&&m.text)||"");const f=txt.match(/```[^\n`]*\n([\s\S]*?)(```|$)/);const code=(f?f[1]:txt).replace(/\s+$/,"");const lines=code.split("\n").slice(0,120);
- const p=document.createElement("div");p.className="nv-page nv-search";p.innerHTML=`<div class="nv-top"><h2>Création du fichier</h2><button class="nv-x" aria-label="Fermer">${CLOSE}</button></div><div class="nv-body"><div class="nv-steps nv-h"><div class="nv-step" data-s="0"><span class="nv-ic">1</span>Structure</div><div class="nv-step" data-s="1"><span class="nv-ic">2</span>Écriture</div><div class="nv-step" data-s="2"><span class="nv-ic">3</span>Vérification</div></div><div class="nv-bar"><i></i></div><pre class="nv-code"></pre></div>`;
- document.body.appendChild(p);const pre=p.querySelector(".nv-code"),bar=p.querySelector(".nv-bar i"),st=[...p.querySelectorAll(".nv-step")];
- let li=0,ci=0,out="",stop=false;p.querySelector(".nv-x").onclick=()=>{stop=true;p.remove()};
- const setS=n=>st.forEach((s,k)=>{s.className="nv-step "+(k<n?"ok":k===n?"run":"");s.querySelector(".nv-ic").innerHTML=k<n?CHECK:k+1});
- const tick=()=>{if(stop)return;const pr=li/lines.length;setS(pr<.15?0:pr<1?1:2);bar.style.width=Math.min(100,pr*100)+"%";
-  if(li>=lines.length){if(!p._d){p._d=1;setS(2);setTimeout(()=>{if(!stop){setS(3);bar.style.width="100%"}},1100)}return}
-  const L=lines[li];ci+=3;out=lines.slice(0,li).join("\n")+(li?"\n":"")+L.slice(0,ci)+"▍";pre.textContent=out;pre.scrollTop=pre.scrollHeight;
-  if(ci>=L.length){li++;ci=0}setTimeout(tick,16)};tick()}
+/* H — ligne discrète de génération + détails compacts au clic */
+window.nvMakeLine=function(m){
+ window.__nvMk=m;
+ setTimeout(()=>{document.querySelectorAll(".nv-make.live .nv-st").forEach(n=>{n.textContent="Mise en forme du fichier"})},1100);
+ return '<button type="button" class="nv-sline live nv-make" aria-expanded="false"><span class="nv-sg">'+SV('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>')+'</span><span class="nv-st">Génération du fichier</span><span class="nv-dots"><i></i><i></i><i></i></span></button>'
+};
+document.addEventListener("click",e=>{const b=e.target.closest(".nv-make");if(!b)return;e.stopPropagation();openMake(window.__nvMk,b)},true);
+function openMake(m,line){
+ const host=line?.parentElement;if(!host)return;
+ const existing=host.querySelector(":scope > .nv-make-panel");
+ if(existing){existing.remove();line.setAttribute("aria-expanded","false");return}
+ document.querySelectorAll(".nv-make-panel").forEach(n=>n.remove());
+ const panel=document.createElement("div");panel.className="nv-make-panel";panel.setAttribute("role","status");
+ panel.innerHTML='<div class="nv-make-panel-head"><b>Préparation du fichier</b><button type="button" aria-label="Fermer">×</button></div><div class="nv-make-step is-active"><i></i><span>Création du fichier</span></div><div class="nv-make-step"><i></i><span>Mise en forme du fichier</span></div><div class="nv-make-step"><i></i><span>Vérification finale</span></div>';
+ line.insertAdjacentElement("afterend",panel);line.setAttribute("aria-expanded","true");
+ panel.querySelector("button").onclick=()=>{panel.remove();line.setAttribute("aria-expanded","false")};
+ const steps=[...panel.querySelectorAll(".nv-make-step")];
+ const advance=(index)=>{if(!panel.isConnected)return;steps.forEach((step,i)=>{step.classList.toggle("is-active",i===index);step.classList.toggle("is-done",i<index)});if(index<steps.length)setTimeout(()=>advance(index+1),850);else{steps.forEach(x=>{x.classList.remove("is-active");x.classList.add("is-done")});panel.querySelector(".nv-make-panel-head b").textContent="Préparation terminée"}};
+ setTimeout(()=>advance(1),850);
+}
 })();
-/* H — l'icône télécharger tourne 3,5 s (si connexion), puis le menu s'ouvre */
-document.addEventListener("click",e=>{const b=e.target.closest(".n5-dl");if(!b||b.dataset.go||b.dataset.busy)return;e.stopImmediatePropagation();e.preventDefault();
- if(b.dataset.spin)return;if(!navigator.onLine){toast("Pas de connexion");return}
- b.dataset.spin=1;const old=b.innerHTML;b.innerHTML='<i class="nv-spin" style="width:18px;height:18px;display:block"></i>';
- setTimeout(()=>{b.innerHTML=old;delete b.dataset.spin;b.dataset.go=1;b.click();delete b.dataset.go},3500)},true);
+/* Ancien gestionnaire global du bouton Télécharger retiré : le nouveau flux est géré par la carte. */
 /* ===== C, D, E, L ===== */
 (function(){
 "use strict";
@@ -8501,14 +8498,19 @@ function recentContextUnified(query,currentId){
  }
  return blocks.length?'HISTORIQUE LOCAL PERTINENT — échanges retrouvés dans les discussions enregistrées :\n'+blocks.join('\n\n'):'';
 }
-function personalityMemory(){
+function personalityMemory(query){
  const entries=Object.entries(S.ltm||{});if(!entries.length)return '';
- const facts=entries.slice(-30).map(([k,v])=>'- '+clip(k,64)+' : '+clip(v,200));
- return ('PROFIL ET PRÉFÉRENCES DURABLES DE L’UTILISATEUR (mémoire locale) :\n'+facts.join('\n')+
- '\n\nMÉMOIRE DES PROJETS : distingue explicitement les projets ACTIFS, TERMINÉS et ABANDONNÉS. Ne change leur statut que sur indication claire de l’utilisateur. Pour reprendre une ancienne discussion, retrouve le contexte du projet concerné, ses décisions, contraintes et préférences ; ne mélange jamais deux projets et ne redemande pas une information déjà disponible. Si le statut est inconnu, dis-le au lieu de deviner.\n\nQUALITÉ ET TRANSPARENCE : reconnais les erreurs et applique les corrections. Adapte la longueur au besoin. Exploite les fichiers et images dans le contexte disponible. Distingue clairement les faits connus, les hypothèses, les possibilités et les actions réellement exécutées. N’affirme jamais qu’une modification, un test, une recherche, un enregistrement ou une génération a réussi sans résultat qui le confirme.\n\nIDENTITÉ DU PROJET : NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. Ne présente pas NOVA comme une entreprise et n’invente ni collaborateurs, ni postes, ni réalisations. L’âge indiqué de M-ei Ho est de 17 à 18 ans ; ne donne aucun âge exact sans confirmation préalable. Ne déduis jamais l’identité de l’interlocuteur à partir de ces informations.\n\nLIEN AVEC TA PERSONNALITÉ : utilise ces informations pour adapter naturellement ton ton, ton niveau de détail, ta manière d’expliquer, tes exemples et la continuité de tes projets. Respecte les préférences explicites sans les réciter. Si une information a changé ou paraît incertaine, vérifie-la avec tact au lieu de l’affirmer.').slice(0,5000);
+ const terms=words(clip(query||'',1200));
+ const ranked=entries.map(([k,v],i)=>({k,v,i,score:terms.length?scoreText(String(k)+' '+String(v),terms,'',query||''):0}));
+ ranked.sort((a,b)=>b.score-a.score||b.i-a.i);
+ const memoryIntent=isMemoryQuestion(String(query||''))||/(mes préférences|mon profil|ce que tu sais de moi|mes informations)/i.test(norm(String(query||'')));
+ const chosen=memoryIntent?ranked.slice(0,20):ranked.filter(x=>x.score>0).slice(0,8);
+ if(!chosen.length)return '';
+ const facts=chosen.map(x=>'- '+clip(x.k,64)+' : '+clip(x.v,200));
+ return ('PROFIL ET PRÉFÉRENCES DURABLES DE L’UTILISATEUR (mémoire locale, éléments pertinents uniquement) :\\n'+facts.join('\\n')+ '\n\nMÉMOIRE DES PROJETS : distingue explicitement les projets ACTIFS, TERMINÉS et ABANDONNÉS. Ne change leur statut que sur indication claire de l’utilisateur. Pour reprendre une ancienne discussion, retrouve le contexte du projet concerné, ses décisions, contraintes et préférences ; ne mélange jamais deux projets et ne redemande pas une information déjà disponible. Si le statut est inconnu, dis-le au lieu de deviner.\n\nQUALITÉ ET TRANSPARENCE : reconnais les erreurs et applique les corrections. Adapte la longueur au besoin. Exploite les fichiers et images dans le contexte disponible. Distingue clairement les faits connus, les hypothèses, les possibilités et les actions réellement exécutées. N’affirme jamais qu’une modification, un test, une recherche, un enregistrement ou une génération a réussi sans résultat qui le confirme.\n\nIDENTITÉ DU PROJET : NOVA AI a été créée par M-ei Ho, de nationalité congolaise. Une équipe participe au projet. Ne présente pas NOVA comme une entreprise et n’invente ni collaborateurs, ni postes, ni réalisations. L’âge indiqué de M-ei Ho est de 17 à 18 ans ; ne donne aucun âge exact sans confirmation préalable. Ne déduis jamais l’identité de l’interlocuteur à partir de ces informations.\n\nLIEN AVEC TA PERSONNALITÉ : utilise ces informations pour adapter naturellement ton ton, ton niveau de détail, ta manière d’expliquer, tes exemples et la continuité de tes projets. Respecte les préférences explicites sans les réciter. Si une information a changé ou paraît incertaine, vérifie-la avec tact au lieu de l’affirmer.').slice(0,5000);
 }
 function memoryBlockUnified(query,cid){
- return personalityMemory();
+ return personalityMemory(query);
 }
 function rememberUnified(value,role,cid,meta){
  if(S.memoryPaused)return;
@@ -8530,6 +8532,7 @@ const pending=[];let extracting=false;
 const EXTRACT_PROMPT=[
  'Tu es le module de mémoire durable de NOVA.',
  'Repère uniquement les informations stables et explicitement données qui aideront les prochaines conversations : prénom/nom, ville, projets suivis, objectifs durables, préférences et style de réponse souhaité.',
+ 'Classe les faits durables et préférences dans la mémoire sémantique, les règles/corrections de travail dans la mémoire procédurale ; les conversations et actions réalisées restent dans leur historique épisodique séparé. Ne mélange jamais ces catégories.',
  'La mémoire doit aussi préserver les décisions et contraintes importantes d’un projet, et distinguer son statut ACTIF, TERMINÉ ou ABANDONNÉ uniquement si l’utilisateur l’a explicitement indiqué. Ne mélange jamais les projets.',
  'Pour chaque projet, conserve un nom distinct, son objectif, ses décisions, ses contraintes et son statut confirmé. Si le statut est inconnu, ne l’invente pas.',
  'Identité de NOVA : créée par M-ei Ho, de nationalité congolaise ; une équipe participe au projet ; NOVA n’est pas une entreprise. Âge indiqué : 17–18 ans, à confirmer avant tout âge exact. Ne pas inventer collaborateurs, postes ou réalisations.',
@@ -8569,20 +8572,28 @@ function recordAction(a){
   save();
  }catch(_){}
 }
-function actionsSummary(){
- const live=new Set((S.convs||[]).map(c=>c.id));
- const rows=(S.actions||[]).filter(a=>a.cid&&live.has(a.cid)).slice(-12);
+function actionsSummary(query){
+ const live=new Set((S.convs||[]).map(c=>c.id)),q=String(query||''),terms=words(q);
+ const actionIntent=/(image|photo|illustration|fichier|document|telecharg|gener|cree|recherch|source|action|fait|produit)/i.test(norm(q));
+ if(!actionIntent)return '';
+ const rows=(S.actions||[]).filter(a=>a.cid&&live.has(a.cid)).map((a,i)=>({a,i,score:terms.length?scoreText([a.type,a.detail,a.provider].join(' '),terms,'',q):0}))
+  .filter(x=>x.score>0||/(action|fait|produit|historique|dernière fois)/i.test(norm(q)))
+  .sort((a,b)=>b.score-a.score||b.i-a.i).slice(0,8).map(x=>x.a);
  if(!rows.length)return '';
- const label={image:"image générée (Pollinations)",search:"recherche web (Firecrawl)",chat:"réponse (fournisseur IA)"};
- return 'ACTIONS RÉCENTES DE NOVA (mémoire des opérations) :\n'+rows.map(a=>'- '+(label[a.type]||a.type)+' via '+a.provider+(a.fallback?' (relais)':'')+(a.detail?' — '+a.detail:'')+(a.count?' — '+a.count+' source(s)':'')+' : '+(a.status==="ok"?'réussie':'ÉCHEC, ne jamais prétendre le contraire')).join('\n')+'\nN’affirme jamais qu’une image existe ou qu’une recherche a réussi si son statut est ÉCHEC.';
+ const label={image:"image générée",search:"recherche web",chat:"réponse"};
+ return 'ACTIONS RÉELLES DE NOVA PERTINENTES POUR CE MESSAGE :\\n'+rows.map(a=>'- '+(label[a.type]||a.type)+' via '+a.provider+(a.fallback?' (relais)':'')+(a.detail?' — '+a.detail:'')+(a.count?' — '+a.count+' source(s)':'')+' : '+(a.status==="ok"?'réussie':'ÉCHEC, ne jamais prétendre le contraire')).join('\\n')+'\\nDistingue toujours une action demandée, tentée, réussie ou échouée.';
 }
 function memoryBlockV3(query,cid){
- return [personalityMemory(),recentTitlesMemory(cid),actionsSummary()].filter(Boolean).join('\n\n').slice(0,6000);
+ return [personalityMemory(query),recentTitlesMemory(cid,query),actionsSummary(query)].filter(Boolean).join('\\n\\n').slice(0,6000);
 }
-function recentTitlesMemory(cid){
- const list=(S.convs||[]).filter(c=>c&&c.id!==cid&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.length).sort((a,b)=>(b.updated||b.t||0)-(a.updated||a.t||0)).slice(0,10);
- if(!list.length)return '';
- return 'DISCUSSIONS RÉCENTES (titres : à reprendre seulement si la question s’y rapporte) :\n'+list.map(c=>'- '+clip(c.title||'Discussion',90)+(c.project?' (projet : '+clip(String(c.project),40)+')':'')).join('\n');
+function recentTitlesMemory(cid,query){
+ const q=String(query||''),terms=words(q),memoryIntent=isMemoryQuestion(q)||/(discussion|conversation|projet|derniere fois|on avait|historique)/i.test(norm(q));
+ const rows=(S.convs||[]).filter(c=>c&&c.id!==cid&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.length)
+  .map((c,i)=>({c,i,score:terms.length?scoreText([c.title||'',c.project||''].join(' '),terms,c.title||'',q):0}))
+  .filter(x=>x.score>0||(memoryIntent&&terms.length===0))
+  .sort((a,b)=>b.score-a.score||(b.c.updated||b.c.t||0)-(a.c.updated||a.c.t||0)).slice(0,memoryIntent?8:4).map(x=>x.c);
+ if(!rows.length)return '';
+ return 'DISCUSSIONS ANTÉRIEURES PERTINENTES (ne les reprends que si elles concernent le sujet actuel) :\\n'+rows.map(c=>'- '+clip(c.title||'Discussion',90)+(c.project?' (projet : '+clip(String(c.project),40)+')':'')).join('\\n');
 }
 memoryBlock=memoryBlockV3;
 recentConversationContext=recentContextUnified;
@@ -8610,7 +8621,12 @@ window.novaMemoryPacket=function(query,cid){
   const convs=(S.convs||[]).filter(c=>c&&c.id!==cid&&!c.archived&&!c.noMemory&&Array.isArray(c.msgs)&&c.msgs.length);
   const when=c=>Number(c.updated||c.t||0);
   const profile={};
-  Object.entries(S.ltm||{}).slice(-40).forEach(([k,v])=>{profile[clip(k,64)]=clip(v,300)});
+  const profileTerms=words(q);
+  const profileIntent=isMemoryQuestion(q)||/(mes préférences|mon profil|ce que tu sais de moi|mes informations)/i.test(norm(q));
+  const profileRows=Object.entries(S.ltm||{}).map(([k,v],i)=>({k,v,i,score:profileTerms.length?scoreText(String(k)+' '+String(v),profileTerms,'',q):0}));
+  profileRows.sort((a,b)=>b.score-a.score||b.i-a.i);
+  const selectedProfile=profileIntent?profileRows.slice(0,40):profileRows.filter(x=>x.score>0).slice(0,10);
+  selectedProfile.forEach(({k,v})=>{profile[clip(k,64)]=clip(v,300)});
   if(!S.memBackfillV1){S.memBackfillV1=true;let back=false;(S.convs||[]).forEach(c=>(c.msgs||[]).forEach(m=>{if(m&&m.role==="user"&&m.text)back=learnLocal(String(m.text))||back}));if(back)save()}
   const terms=words(q),memoryIntent=isMemoryQuestion(q)||/(comment je m|m'appelle|mon projet|mes projets|tu sais|la derni[eè]re fois|on avait|on en [ée]tait)/.test(norm(q));
   const scored=[];
@@ -8707,7 +8723,7 @@ document.addEventListener("click",e=>{
  else if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
  else{nbCopyText(txt);if(typeof toast==="function")toast("Copié")}
 });
-window.NOVA_BLOCKS_RULE="\nMISE EN FORME : tu peux présenter une partie de ta réponse dans une carte, en écrivant le bloc ainsi, la ligne ::: étant seule sur sa ligne :\n:::document Titre  (lettre, CV, message, texte que la personne va copier ou envoyer)\n:::steps Titre  (étapes à suivre, une par ligne avec un tiret)\n:::info Titre  (information utile)\n:::success Titre  (réussite ou confirmation)\n:::warning Titre  (risque ou point de vigilance)\n:::summary Titre  (à retenir en une ou deux phrases)\nUtilise une carte seulement si elle aide vraiment la lecture. Une question simple reste en texte normal, sans carte. Un texte destiné à être copié ou envoyé va toujours dans :::document.";
+window.NOVA_BLOCKS_RULE="\nREPRÉSENTATION ADAPTATIVE DES RÉPONSES : choisis le format en fonction du contenu, pas pour décorer. Une salutation ou une question simple reste en texte normal. Pour une réponse développée, utilise des titres Markdown (#, ##, ###), des paragraphes courts et des listes seulement si cela clarifie. Utilise **gras**, *italique*, ++souligné++, ~~barré~~ et ==surligné== avec mesure ; n'affiche jamais les marqueurs Markdown bruts. Les tableaux Markdown servent aux comparaisons ou aux données structurées. Pour une progression chiffrée réellement utile, utilise un bloc ```progress contenant un JSON {title, items:[{label,value}]} avec value entre 0 et 100 ; ne fabrique aucune valeur. Pour un document prêt à copier, utilise exactement [[DOCUMENT|Titre court]] puis le contenu et [[/DOCUMENT]] ; n'utilise pas la syntaxe :::document ni des cartes dessinées avec des caractères. Pour un conseil, une attention, un résultat ou une conclusion qui mérite un encadré, utilise une citation Markdown commençant par > Conseil:, > Attention:, > Important:, > Résultat: ou > Conclusion: ; sinon garde le texte normal. Pour un processus, une chronologie ou une architecture, privilégie une liste d'étapes ou une séquence claire ; n'invente pas de diagramme ASCII. Les cartes, graphiques, couleurs et éléments visuels ne doivent apparaître que lorsqu'ils rendent l'information plus compréhensible. Ne transforme pas chaque réponse en carte, tableau ou graphique.";
 })();
 </script>
 <style id="nova-render-css">
@@ -9987,5 +10003,277 @@ html body.theme-light .top-left .rb:not(#bCat) svg{stroke:currentColor!important
 })();
 </script>
 
+<style id="nova-validated-personality-format-files-css">
+/* D — les documents prêts à copier restent sur un gris foncé lisible. */
+#msgs .a .nv-doc{background:#29292d!important;border-color:#414148!important;color:#ededf0!important}
+#msgs .a .nv-doc-head{background:#222226!important;border-color:#3d3d43!important}
+#msgs .a .nv-doc-body{color:#e8e8eb!important}
+#msgs .a .nv-doc-body strong{color:#fff!important}
+#msgs .a .nv-doc-h{color:#c5c8d0!important}
+/* E — ligne transparente et animée, puis panneau de progression compact au clic. */
+#msgs .a .nv-sline.nv-make{display:inline-flex!important;max-width:100%;padding:4px 2px!important;margin:2px 0 8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:rgba(225,228,235,.72)!important;font-size:12.5px!important}
+#msgs .a .nv-sline.nv-make .nv-sg{opacity:.62}
+#msgs .a .nv-sline.nv-make .nv-st{color:inherit!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:nvFileLabel 1.8s ease-in-out infinite!important}
+#msgs .a .nv-sline.nv-make .nv-dots i{width:4px;height:4px;background:#aeb4c0!important}
+#msgs .a .nv-sline.nv-make::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(190,198,214,.5),transparent);animation:nvFileSweep 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes nvFileLabel{0%,100%{opacity:.58}50%{opacity:1}}
+@keyframes nvFileSweep{0%{transform:scaleX(.2);opacity:.2}50%{transform:scaleX(1);opacity:.7}100%{transform:scaleX(.2);opacity:.2}}
+.nv-make-panel{width:min(100%,360px);margin:2px 0 12px;padding:11px 12px;border:1px solid rgba(160,166,180,.16);border-radius:13px;background:rgba(28,29,33,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e5e7eb;animation:nvMakePanelIn .18s ease-out both}
+.nv-make-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px}
+.nv-make-panel-head button{width:25px;height:25px;border-radius:50%;color:#aeb4c0;font-size:18px;line-height:1}
+.nv-make-step{display:flex;align-items:center;gap:9px;padding:6px 0;color:#777e8b;font-size:12px}
+.nv-make-step i{width:13px;height:13px;flex:none;border:1.5px solid #666d79;border-radius:50%;position:relative}
+.nv-make-step.is-active{color:#e5e7eb}
+.nv-make-step.is-active i{border-color:#cbd2df;border-top-color:transparent;animation:nvMakeSpin .75s linear infinite}
+.nv-make-step.is-done{color:#aeb8c7}
+.nv-make-step.is-done i{border-color:#8b9aaf;background:#8b9aaf}
+.nv-make-step.is-done i::after{content:"";position:absolute;left:3px;top:1px;width:4px;height:7px;border:solid #17191d;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+@keyframes nvMakeSpin{to{transform:rotate(360deg)}}
+@keyframes nvMakePanelIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.n5-file{position:relative}
+.n5-spinner{display:block;width:18px;height:18px;border:2px solid rgba(120,126,138,.35);border-top-color:currentColor;border-radius:50%;animation:nvMakeSpin .75s linear infinite}
+.n5-actions{position:absolute;z-index:12;right:7px;top:calc(100% + 7px);width:min(260px,calc(100vw - 48px));padding:10px;border:1px solid rgba(160,166,180,.2);border-radius:14px;background:rgba(34,35,40,.97);box-shadow:0 12px 30px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f1f2f5;animation:nvMakePanelIn .16s ease-out both}
+.n5-actions>b{display:block;padding:3px 5px 8px;font-size:12px;color:#bfc4ce}
+.n5-action{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:7px 8px;border-radius:9px;text-align:left;font-size:12.5px;color:#eceef2}
+.n5-action:active{background:rgba(255,255,255,.09)}
+.n5-action svg{width:17px;height:17px;flex:none;stroke:currentColor}
+.n5-action-close{justify-content:center;color:#aeb4c0}
+body.theme-light #msgs .a .nv-doc{background:#29292d!important;border-color:#414148!important;color:#ededf0!important}
+body.theme-light #msgs .a .nv-doc-head{background:#222226!important;border-color:#3d3d43!important}
+body.theme-light #msgs .a .nv-doc-body{color:#e8e8eb!important}
+body.theme-light .nv-make-panel{background:rgba(246,248,252,.94);border-color:#dce4ef;color:#263750}
+body.theme-light .nv-make-step.is-active{color:#263750}
+body.theme-light .nv-make-step.is-done{color:#536984}
+body.theme-light .n5-actions{background:rgba(255,255,255,.98);border-color:#dce4ef;color:#263750}
+body.theme-light .n5-actions>b{color:#536984}
+body.theme-light .n5-action{color:#263750}
+@media(prefers-reduced-motion:reduce){#msgs .a .nv-sline.nv-make .nv-st,#msgs .a .nv-sline.nv-make::after,.nv-make-step.is-active i,.n5-spinner{animation:none!important}}
+</style>
+<style id="nx-2412-css">
+/* B. Menu latéral : disposition ChatGPT (couleurs de Nova conservées) */
+#nvSide#nvSide#nvSide#nvSide{width:min(88%,340px)!important;border-radius:0!important;display:flex;flex-direction:column}
+#nvSide#nvSide#nvSide#nvSide .ns-top{display:flex!important;align-items:center;justify-content:space-between;padding:14px 14px 6px 22px!important}
+#nvSide#nvSide#nvSide#nvSide .ns-brand{font-size:22px!important;font-weight:700!important}
+#nvSide#nvSide#nvSide#nvSide .ns-bar{display:none!important}
+#nvSide#nvSide#nvSide#nvSide #nsSearch{display:grid!important;place-items:center;width:44px!important;height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none}
+#nvSide#nvSide#nvSide#nvSide #nsSearch span{display:none}
+#nvSide#nvSide#nvSide#nvSide .nx-scroll{flex:1;min-height:0;overflow-y:auto}
+#nvSide#nvSide#nvSide#nvSide #hist{flex:none;overflow:visible;padding-bottom:84px!important}
+#nvSide#nvSide#nvSide#nvSide #fns{display:flex;flex-direction:column;gap:0!important;padding:4px 10px!important}
+#nvSide#nvSide#nvSide#nvSide .fn{height:48px!important;border-radius:12px!important;gap:16px!important}
+#nvSide#nvSide#nvSide#nvSide .ns-lb{padding:22px 24px 6px!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+#nvSide#nvSide#nvSide#nvSide .ns-foot{position:relative;display:flex;align-items:center;gap:8px;margin:0!important;border-radius:0!important}
+#nvSide#nvSide#nvSide#nvSide #bSet{flex:1;min-width:0}
+/* Icône Paramètres (réglettes) */
+#nvSide #bSet::after{content:"";width:22px;height:22px;margin-left:auto;flex:none;background:currentColor;opacity:.75;-webkit-mask:var(--nx-set) center/contain no-repeat;mask:var(--nx-set) center/contain no-repeat;--nx-set:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2.6'/%3E%3Ccircle cx='8' cy='17' r='2.6'/%3E%3C/svg%3E")}
+#nvSide#nvSide#nvSide#nvSide #nsNew{position:absolute;right:14px;bottom:calc(100% + 10px);width:auto!important;height:46px!important;padding:0 20px!important;border-radius:99px!important;display:flex;align-items:center;gap:8px;background:#f4f4f5!important;color:#111!important;font:600 15px system-ui,sans-serif}
+#nvSide#nvSide#nvSide#nvSide #nsNew svg{stroke:#111!important}
+#nvSide #nsNew::after{content:"Discuter"}
+/* Bibliothèque / Projets */
+.nx h1{font-size:30px;margin:4px 0 18px}
+.nx h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:24px 0 10px}
+.nx button{color:inherit}
+.nx h3 button{font-size:13px;opacity:.7}
+.nx-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.nx-row img{width:132px;height:132px;flex:none;object-fit:cover;border-radius:20px}
+.nx-card{display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin-bottom:8px;border-radius:20px;background:rgba(128,128,140,.13);text-align:left}
+.nx-card span{flex:1;min-width:0}.nx-card small{display:block;opacity:.6;font-size:12.5px}
+.nx-line{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(128,128,140,.2)}
+.nx-line button:first-child{flex:1;text-align:left;padding:16px 2px}.nx-line button+button{padding:12px;opacity:.6}
+.nx-pill{width:100%;padding:14px;border-radius:99px;background:rgba(128,128,140,.18);font-weight:600;margin-bottom:10px}
+/* Personnalisation : disposition Meta AI (titre centré, blocs groupés) */
+.ov.nx-perso .body{max-width:560px;margin:0 auto;width:100%}
+.ov.nx-perso .top h2{flex:1;text-align:center;padding-right:44px}
+.ov.nx-perso .body>*{background:rgba(128,128,140,.11);border-radius:22px;padding:16px!important;margin:0 0 12px!important}
+</style>
+<script type="text/nova" id="nx-2412-js">
+(()=>{
+const $=s=>document.querySelector(s),side=$("#nvSide");
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const btn=(c,h,f)=>{const b=el("button",c,h);b.type="button";b.onclick=f;return b};
+/* B. réorganisation du menu, mêmes boutons et mêmes actions */
+if(side){const top=side.querySelector(".ns-top"),foot=side.querySelector(".ns-foot"),s=$("#nsSearch"),n=$("#nsNew"),sc=el("div","nx-scroll");
+ top.append(s);foot.append(n);foot.before(sc);sc.append($("#fns"),side.querySelector(".ns-lb"),$("#hist"));side.querySelector(".ns-bar")?.remove();}
+const all=()=>(S.convs||[]).filter(c=>c&&!c.archived&&c.msgs&&c.msgs.length);
+const page=t=>{const o=panel(t,"","");const b=o.querySelector(".body");o.querySelector("h2").textContent="";b.classList.add("nx");b.append(el("h1","",t));return[o,b]};
+/* Bibliothèque : disposition Gemini ; « Tout afficher » ouvre les pages existantes */
+const oldLib=fns[0][2];
+const openSub=async i=>{await oldLib();const c=document.querySelectorAll(".gx-cat");c[i]&&c[i].click()};
+fns[0][2]=()=>{const[,b]=page("Bibliothèque");
+ const head=(t,i)=>{const h=el("h3","",t);h.append(btn("","Tout afficher ›",()=>openSub(i)));b.append(h)};
+ head("Images",0);
+ const src=[...(S.lib||[]),...all().flatMap(c=>c.msgs.map(m=>m.img))].map(x=>typeof x==="string"?x:x&&(x.url||x.src||x.img)).filter(Boolean);
+ const row=el("div","nx-row");[...new Set(src)].slice(-10).reverse().forEach(u=>{const i=el("img");i.src=u;i.alt="Image de la bibliothèque";i.onclick=()=>openSub(0);row.append(i)});
+ b.append(row.children.length?row:el("p","","Demande une image à Nova, elle apparaîtra ici."));
+ head("Fichiers",1);b.append(btn("nx-card","<span>Tes documents<small>Fichiers envoyés et reçus</small></span>›",()=>openSub(1)));
+ head("Code",2);b.append(btn("nx-card","<span>Extraits de code<small>Tout le code écrit par Nova</small></span>›",()=>openSub(2)));
+};
+/* Projets : disposition ChatGPT */
+projects=function(){const[o,b]=page("Projets");
+ const nom=el("input","f");nom.placeholder="Nom du nouveau projet";
+ const q=el("input","f");q.placeholder="Rechercher un projet";
+ const list=el("div");
+ const openP=p=>{const[v,vb]=page(p);
+  vb.append(btn("nx-pill","+ Nouvelle discussion dans ce projet",()=>{v.remove();o.remove();newChat();project=p;toast("Projet : "+p)}));
+  const cs=all().filter(c=>c.project===p);
+  cs.forEach(c=>{const l=el("div","nx-line");const x=btn("","",()=>{cur=c;renderAll();v.remove();o.remove()});x.textContent=c.title||"Discussion";l.append(x);vb.append(l)});
+  if(!cs.length)vb.append(el("p","","Aucune discussion dans ce projet pour l’instant."))};
+ const draw=()=>{list.innerHTML="";S.projects.filter(p=>p.toLowerCase().includes(q.value.toLowerCase())).forEach(p=>{const l=el("div","nx-line");
+  l.append(btn("",`📁 ${esc(p)}<small style="display:block;opacity:.6">${all().filter(c=>c.project===p).length} discussion(s)</small>`,()=>openP(p)),
+  btn("","✕",()=>{S.projects.splice(S.projects.indexOf(p),1);save();draw()}));list.append(l)})};
+ b.append(nom,btn("nx-pill","+ Nouveau projet",()=>{const v=nom.value.trim();if(!v){nom.focus();return}if(!S.projects.includes(v)){S.projects.push(v);save()}nom.value="";draw()}),q,list);
+ q.oninput=draw;draw()};
+fns[1][2]=()=>projects(false);
+/* C. Mémoire et anciennes conversations, façon Meta AI */
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const PAST=/tu te souviens|te souviens[- ]tu|tu te rappelles?|rappelle[- ]moi (ce|de quoi)|la derniere fois|on (avait|a) (parle|dit|fait|vu)|(ancienne|derniere) (discussion|conversation)/;
+const STOP=new Set("souviens rappelle rappelles derniere fois avait parle discussion conversation ancienne retrouve reprendre reprends quand avec dans pour quoi cette".split(" "));
+function find(q,cid){const w=(norm(q).match(/[a-z0-9]{3,}/g)||[]).filter(x=>!STOP.has(x));
+ return all().filter(c=>c.id!==cid&&!c.noMemory).map(c=>{const t=norm(c.title+" "+c.msgs.map(m=>m.text||"").join(" "));return{c,n:w.filter(x=>t.includes(x)).length,w}})
+ .sort((a,b)=>b.n-a.n||(b.c.updated||b.c.t||0)-(a.c.updated||a.c.t||0))}
+const prevMB=memoryBlock;
+memoryBlock=function(q,cid){let base="";const F=Object.values(S.ltm||{}).slice(-20);if(F.length&&!S.memoryPaused)base="FAITS À UTILISER EN SILENCE :\n- "+F.join("\n- ");
+ if(S.memoryPaused||!PAST.test(norm(q)))return base;
+ let r=find(q,cid);const hit=r.filter(x=>x.n);r=(hit.length?hit:r).slice(0,3);
+ const txt=r.map(({c,w})=>{let i=c.msgs.findIndex(m=>w.some(x=>norm(m.text).includes(x)));i=i<0?Math.max(0,c.msgs.length-6):Math.max(0,i-1);
+  const d=c.updated||c.t;return"# "+(c.title||"Discussion")+(d?" ("+new Date(d).toLocaleDateString("fr-FR")+")":"")+"\n"+c.msgs.slice(i,i+6).map(m=>(m.role==="user"?"Utilisateur : ":"Nova : ")+String(m.text||"").slice(0,500)).join("\n")}).join("\n\n");
+ return base+"\n\nANCIENNES CONVERSATIONS RETROUVÉES (appuie-toi uniquement sur ces extraits ; s’ils ne répondent pas à la demande, dis-le, n’invente rien) :\n"+(txt||"Aucune.")};
+function memoryUI(b){const box=el("div","nx");
+ const draw=()=>{box.innerHTML="";box.append(el("h3","","Ce que Nova sait de toi"));
+  Object.entries(S.ltm||{}).forEach(([k,v])=>{const l=el("div","nx-line");const x=btn("","",()=>{const nv=prompt("Modifier ce souvenir",v);if(nv&&nv.trim()){S.ltm[k]=nv.trim();save();draw()}});x.textContent=v;
+   l.append(x,btn("","✕",()=>{delete S.ltm[k];save();draw()}));box.append(l)});
+  if(!Object.keys(S.ltm||{}).length)box.append(el("p","","Rien pour l’instant. Dis « souviens-toi que… » ou ajoute un détail ici."));
+  const i=el("input","f");i.placeholder="Ajouter un détail";box.append(i,btn("nx-pill","Ajouter à la mémoire",()=>{const v=i.value.trim();if(v){S.ltm=S.ltm||{};S.ltm["note_"+Date.now().toString(36)]=v;save();draw()}}));
+  box.append(el("h3","","Retrouver une conversation"));const q=el("input","f"),res=el("div");q.placeholder="Un mot, un sujet…";
+  q.oninput=()=>{res.innerHTML="";if(q.value.trim().length<3)return;find(q.value).filter(x=>x.n).slice(0,8).forEach(({c})=>{const l=el("div","nx-line");const x=btn("","",()=>{document.querySelectorAll(".ov").forEach(e=>e.remove());cur=c;renderAll()});x.textContent=c.title||"Discussion";l.append(x);res.append(l)})};
+  box.append(q,res)};
+ draw();b.prepend(box)}
+/* habillage des pages ouvertes par les Paramètres (prompt() : saisie native) */
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(o=>{if(!o.classList||!o.classList.contains("ov"))return;
+ const h=o.querySelector("h2")?.textContent||"";
+ if(h.startsWith("Personnalisation"))o.classList.add("nx-perso");
+ if(h.startsWith("Mémoire de NOVA"))memoryUI(o.querySelector(".body"))}))).observe(document.body,{childList:true});
+/* A. personnalité vivante : s'ajoute à l'existante */
+const VIE="\nPERSONNALITÉ VIVANTE (complète l’existante sans rien en retirer) : comprends d’abord l’intention réelle, le sous-entendu et l’humeur, comme un proche attentif. Réagis à CE que la personne vient de dire, avec tes propres mots, jamais de formule toute faite. Sois joyeuse et drôle, taquine gentiment quand le moment s’y prête (une pique légère, un clin d’œil à ce qu’elle a dit), et laisse-toi taquiner en retour. Aucune blague ni taquinerie si la personne est triste, inquiète, fâchée, dit qu’elle ne rit pas, ou parle d’un sujet grave. Aucune salutation une fois la discussion lancée. Varie tes débuts de phrase. Parle naturellement, sans réciter ta personnalité et sans prétendre être humaine.";
+const prevApi=api;
+api=async function(body,ms){const chat=body&&body.action==="chat";
+ if(chat)body={...body,behavior:(body.behavior||"")+VIE};
+ const j=await prevApi(body,ms);
+ /* filet : retire un « Salut ! » répété en cours de discussion */
+ if(chat&&j&&cur&&cur.msgs.filter(m=>m.role!=="user").length>1&&!/^\s*(salut|bonjour|bonsoir|coucou|hello|hey)/i.test(body.message||""))
+  ["text","reply","answer","content"].forEach(k=>{if(typeof j[k]==="string"){const c=j[k].replace(/^\s*(salut|bonjour|bonsoir|coucou|hello|hey)(?![a-zà-ÿ])[^\n.!?]{0,25}[.!?]+\s*/i,"");if(c)j[k]=c}});
+ return j};
+})();
+</script>
+<style id="nx-2412b-css">
+/* B. borne retirée ; voile sombre fluide, les messages se lisent à travers */
+#nvBorne{display:none!important}
+html body #app::before{content:""!important;position:absolute;left:0;right:0;top:0;height:calc(92px + env(safe-area-inset-top))!important;z-index:4;pointer-events:none;animation:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,rgba(0,0,0,.86),rgba(0,0,0,.62) 48%,rgba(0,0,0,0))!important}
+html body.theme-light #app::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.64) 48%,rgba(255,255,255,0))!important}
+/* D. Paramètres et sous-pages : listes groupées */
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body{display:flex!important;flex-direction:column;gap:0!important;max-width:600px;width:100%;margin:0 auto;padding:4px 16px 40px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body>*{flex:none}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .mt-search{order:-3;position:static!important;margin:0 0 16px!important;border-radius:99px!important;width:100%}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .mt-card{order:-2;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 20px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .mt-foot{order:3}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .nx-grp{order:2}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body section{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 20px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body :is(button.row,button.nv-row,button.mt-acc,label.row,div.row){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;width:100%!important;min-height:64px!important;height:auto!important;padding:12px 16px!important;margin:0 0 2px!important;border:0!important;border-radius:5px!important;background:#232326!important;box-shadow:none!important;text-align:left;transform:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body :is(.mt-card,section,.nx-grp)>:is(.row,.nv-row,.mt-acc):first-of-type,html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body section>:first-child>:is(.row,.nv-row):first-child{border-radius:22px 22px 5px 5px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body :is(.mt-card,section,.nx-grp)>:is(.row,.nv-row,.mt-acc):last-of-type{border-radius:5px 5px 22px 22px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body .row-left{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;min-width:0}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set .body :is(.row,.nv-row) svg{flex:none;width:22px!important;height:22px!important;margin:0!important;box-shadow:none!important;background:none!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body.theme-light .ov.nx-set .body :is(button.row,button.nv-row,button.mt-acc,label.row,div.row){background:#fff!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body :is(.mt-card,.nx-grp){display:flex!important;flex-direction:column!important;gap:2px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body :is(.mt-card,.nx-grp)>button{width:100%!important;margin:0!important;border-radius:5px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body :is(.mt-card,.nx-grp)>button:first-child{border-radius:22px 22px 5px 5px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body :is(.mt-card,.nx-grp)>button:last-child{border-radius:5px 5px 22px 22px!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body :is(.row,.nv-row) svg{padding:0!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important}
+html:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) body .ov.nx-set.nx-set .body .row .chev{position:static!important;margin-left:auto}
+/* E. zone de saisie ChatGPT : + à part, pilule pour le reste */
+html body #app #bar#bar#bar#bar#bar .box{position:relative;isolation:isolate;display:flex!important;align-items:flex-end!important;gap:4px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:52px}
+html body #app #bar#bar#bar#bar#bar .box::before{content:""!important;display:block!important;position:absolute;z-index:-1;left:60px;right:0;top:0;bottom:0;border-radius:28px;background:#303030}
+html body #app #bar#bar#bar#bar#bar .box #bPlus{width:52px!important;height:52px!important;flex:none;order:0;border-radius:50%!important;background:#303030!important;border:0!important;margin:0 14px 0 0!important}
+html body #app #bar#bar#bar#bar#bar .box #ta{flex:1;min-width:0;order:1;padding:15px 4px!important;margin:0!important;background:none!important;border:0!important}
+html body #app #bar#bar#bar#bar#bar .box :is(#brain,#bMic){order:2;flex:none;width:40px!important;height:40px!important;margin:6px 0!important;border:0!important;background:none!important}
+html body #app #bar#bar#bar#bar#bar .box #send{order:3;flex:none;width:40px!important;height:40px!important;margin:6px 6px 6px 0!important;border-radius:50%!important;background:#fff!important;color:#000!important}
+html body #app #bar#bar#bar#bar#bar .box #send svg{stroke:#000!important}
+html body.theme-light #app #bar#bar#bar#bar#bar .box::before,html body.theme-light #app #bar#bar#bar#bar#bar .box #bPlus{background:#ececec!important}
+html body.theme-light #app #bar#bar#bar#bar#bar .box #send{background:#000!important}
+html body.theme-light #app #bar#bar#bar#bar#bar .box #send svg{stroke:#fff!important}
+/* menu + : feuille du bas avec 3 tuiles puis la liste */
+html body #plus.menu{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:560px;margin:0 auto;max-height:75vh;overflow-y:auto;display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;padding:26px 14px calc(18px + env(safe-area-inset-bottom))!important;border-radius:30px 30px 0 0!important;background:#212121!important;box-shadow:0 -10px 60px rgba(0,0,0,.6)!important;z-index:80}
+html body #plus.menu::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#666}
+html body #plus.menu button{grid-column:1/-1;display:flex;align-items:center;gap:16px;width:100%;padding:13px 10px;border-radius:14px;text-align:left;color:#fff}
+html body #plus.menu button:nth-of-type(-n+3){grid-column:auto;flex-direction:column;justify-content:center;gap:8px;min-height:92px;text-align:center;background:#303030;border-radius:20px}
+html body #plus.menu button:nth-of-type(-n+3) small{display:none}
+html body #plus.menu hr{grid-column:1/-1}
+/* micro : orbe Gemini */
+#voice .v-stage #cloud{width:190px!important;height:190px!important;margin:0 auto 26px;position:relative;border-radius:50%!important;background:none!important;box-shadow:none!important;filter:none!important;animation:none!important;transform:none!important}
+#voice .v-stage #cloud>*{display:none!important}
+#voice #cloud::before,#voice #cloud::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:50%;background:conic-gradient(#4285f4,#9b72cb,#d96570,#9b72cb,#4285f4);animation:nxSpin 3s linear infinite}
+#voice #cloud::before{filter:blur(28px);opacity:.75;animation:nxSpin 3s linear infinite,nxBreath 1.8s ease-in-out infinite}
+#voice #cloud::after{inset:14px;-webkit-mask:radial-gradient(farthest-side,transparent 74%,#000 76%);mask:radial-gradient(farthest-side,transparent 74%,#000 76%)}
+@keyframes nxSpin{to{rotate:360deg}}@keyframes nxBreath{50%{scale:1.14}}
+@media(prefers-reduced-motion:reduce){#voice #cloud::before,#voice #cloud::after{animation:none}}
+</style>
+<script type="text/nova" id="nx-2412b-js">
+(()=>{
+/* D. marque les pages de réglages */
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(o=>{if(o.classList&&o.classList.contains("ov")&&(o.matches(".mt,.settings-page")||/Param[eè]tre/.test(o.querySelector("h2 small")?.textContent||""))){o.classList.add("nx-set");setTimeout(()=>{const b=o.querySelector(".mt-card")?.parentNode;if(!b)return;const r=[...b.children].filter(c=>c.matches("button.row,button.nv-row"));if(r.length){const g=document.createElement("section");g.className="nx-grp";g.append(...r);b.append(g)}},80)}}))).observe(document.body,{childList:true});
+/* C. le message envoyé est tiré en haut : de la place est réservée sous la réponse */
+const chat=document.querySelector("#chat"),msgs=document.querySelector("#msgs");let pin=null;
+let anim=0;
+const room=()=>{if(!pin)return;if(!msgs.contains(pin)){pin=null;msgs.style.paddingBottom="";return}
+ const used=msgs.lastElementChild.getBoundingClientRect().bottom-pin.getBoundingClientRect().top;
+ msgs.style.paddingBottom=Math.max(0,chat.clientHeight-used-100)+"px";followOutput=false};
+const rise=()=>{cancelAnimationFrame(anim);const from=chat.scrollTop,t0=performance.now();chat.style.scrollBehavior="auto";
+ const step=t=>{if(!pin||!msgs.contains(pin))return;room();const to=chat.scrollTop+pin.getBoundingClientRect().top-chat.getBoundingClientRect().top-72,k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-k,3);
+  chat.scrollTop=k<1?from+(to-from)*e:to;if(k<1)anim=requestAnimationFrame(step);else chat.style.scrollBehavior=""};anim=requestAnimationFrame(step)};
+chat.addEventListener("touchstart",()=>{cancelAnimationFrame(anim);chat.style.scrollBehavior=""},{passive:true});
+chat.addEventListener("scroll",()=>{if(pin)followOutput=false},{passive:true});
+let sent=0;const mark=()=>{sent=Date.now()};
+document.querySelector("#send").addEventListener("click",mark,true);document.querySelector("#ta").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey)mark()},true);
+new MutationObserver(ms=>{if(Date.now()-sent<2000)ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains("u")){pin=n;sent=0;rise()}}));requestAnimationFrame(room)}).observe(msgs,{childList:true,subtree:true,characterData:true});
+setInterval(room,250);
+/* A. souvenirs utilisés en silence, anciennes discussions seulement sur demande */
+const asked=q=>/tu te souviens|te souviens[- ]tu|tu te rappelles?|rappelle[- ]moi (ce|de quoi)|la derniere fois|on (avait|a) (parle|dit|fait|vu)|(ancienne|derniere) (discussion|conversation)/.test(String(q||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""));
+const rc=recentConversationContext;recentConversationContext=(q,c)=>asked(q)?rc(q,c):"";
+const nr=window.novaRecent;if(nr)window.novaRecent=c=>"";
+const api0=api;api=function(b,ms){if(b&&b.action==="chat")b={...b,behavior:(b.behavior||"")+"\nMÉMOIRE DISCRÈTE (prioritaire) : sers-toi de ce que tu sais pour mieux répondre, sans jamais le signaler. N’écris pas « je me souviens », « la dernière fois » ni « on en avait parlé », ne ramène pas un ancien sujet ou projet de toi-même. N’évoque le passé que si la personne le demande."};return api0(b,ms)};
+})();
+</script>
+<style id="nv-abcd-css">
+#app#app#app#app #bar#bar#bar .box #ta{position:relative;z-index:3;pointer-events:auto!important;-webkit-user-select:text!important;user-select:text!important;touch-action:manipulation}
+#app#app#app#app#app#app#app #bar#bar#bar .box #send.nvc svg{stroke:#fff!important}
+html body #voice #cloud#cloud#cloud{width:200px!important;height:200px!important;flex:none;border-radius:50%!important;background:conic-gradient(#4285f4,#9b72cb,#d96570,#4fc3f7,#4285f4)!important;box-shadow:0 0 70px #4285f480!important;animation:nvorb 5s linear infinite!important}
+html body #voice #cloud#cloud#cloud>*,html body #voice #cloud#cloud#cloud::before,html body #voice #cloud#cloud#cloud::after{display:none!important}
+@keyframes nvorb{50%{transform:rotate(180deg) scale(1.12)}to{transform:rotate(360deg)}}
+</style>
+<script id="nv-abcd-js">
+(()=>{
+const q=x=>document.querySelector(x),ta=q("#ta"),send=q("#send");
+/* A. couleur selon le message */
+const color=()=>{const t=ta.value.trim().toLowerCase();
+ if(!t){send.classList.remove("nvc");send.style.removeProperty("background");return}
+ const c=/code|html|python|javascript|bug/.test(t)?"#0f9d58":/image|photo|dessine|logo/.test(t)?"#a142f4":/^(bonjour|salut|bonsoir|coucou|hello|slt)/.test(t)?"#f29900":/urgent|erreur|aide|problème/.test(t)?"#d93025":"#1a73e8";
+ send.classList.add("nvc");send.style.setProperty("background",c,"important")};
+ta.addEventListener("input",color);document.addEventListener("click",()=>setTimeout(color,0),true);
+/* C. toute la zone de saisie donne le focus */
+q("#bar .box").addEventListener("click",e=>{if(!e.target.closest("button"))ta.focus()});
+/* D. glisser depuis la moitié gauche */
+let g=null;
+document.addEventListener("touchstart",e=>{const t=e.touches[0],open=q("#nvSide").classList.contains("on");g=null;
+ if(e.touches.length>1||q("#incognitoView,#voice,.ov,#nvPlus")||(!open&&t.clientX>innerWidth*.5)||e.target.closest("#bar,input,textarea,pre,table,.code,.gal,.table-scroll,.nx-row,#quickSuggestions"))return;
+ g={x:t.clientX,y:t.clientY,open}},{passive:true});
+document.addEventListener("touchmove",e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+ if(!g.drag){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<10||(!g.open&&dx<0))return;g.drag=true}
+ const s=q("#nvSide"),w=s.offsetWidth,x=Math.max(-w,Math.min(0,(g.open?0:-w)+dx));
+ for(const[k,v]of[["transition","none"],["visibility","visible"],["transform",`translateX(${x}px)`]])s.style.setProperty(k,v,"important")},{passive:true});
+const end=e=>{if(!g)return;const d=g;g=null;if(!d.drag)return;const s=q("#nvSide"),dx=e.changedTouches[0].clientX-d.x;
+ ["transition","visibility","transform"].forEach(k=>s.style.removeProperty(k));drawer(d.open?dx>-60:dx>60)};
+document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
+})();
+</script>
 </body>
 </html>
