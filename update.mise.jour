@@ -36,4 +36,6 @@ $("go").onclick=async()=>{
  $("go").disabled=false;
 };
 if($("tok").value)read().then(d=>show(d.list)).catch(e=>say(e.message));
-</script></html>
+</script>
+salut👋🙋
+</html>
