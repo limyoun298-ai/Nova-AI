@@ -1094,7 +1094,7 @@ const behavior=NOVA_BEHAVIOR+"\n"+NOVA_CONVERSATION_LAYER+novaStyleLine()+"\nLa 
 if(IMGRX.test(text)&&!files.length){
  msgs.appendChild(be);be.querySelector(".generation-indicator")?.remove();be.querySelector(".txt")?.insertAdjacentHTML("afterend",nsImage());if(followOutput)toBottom();
  const j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);st.textContent="Envoyé";st.className="st ok";setTimeout(()=>st.remove(),1400);
- reply.img=j.image;recordAction({type:"image",provider:j.provider||"pollinations",status:"ok",cid:cur.id,detail:IMGRX.strip(text)||text});reply.text="Voici l'image.";reply.imagePrompt=IMGRX.strip(text)||text;reply.memoryNote="NOVA a généré une image à la demande de l’utilisateur : "+reply.imagePrompt;reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now(),prompt:reply.imagePrompt})}
+ reply.img=j.image;window.recordAction?.({type:"image",provider:j.provider||"pollinations",status:"ok",cid:cur.id,detail:IMGRX.strip(text)||text});reply.text="Voici l'image.";reply.imagePrompt=IMGRX.strip(text)||text;reply.memoryNote="NOVA a généré une image à la demande de l’utilisateur : "+reply.imagePrompt;reply.fresh=true;S.lib.unshift({img:j.image,t:Date.now(),prompt:reply.imagePrompt})}
 else{
  const web=WEBRX.test(text),FS=!web&&files.length>0;
  const userMessage=text.trim()||((files&&files.length)?"Analyse le contenu du ou des fichiers joints et explique-moi ce qu’ils contiennent.":"");
@@ -1103,7 +1103,7 @@ else{
   attachments:files.map(f=>f.kind==="txt"?{name:f.name,mimeType:f.mime,text:f.text}:{name:f.name,mimeType:f.mime||"application/octet-stream",dataUrl:f.url||null,text:f.text||null})};
  msgs.appendChild(be);
  if(web||FS){be.insertAdjacentHTML("afterbegin",nsPending(userMessage,web));be.querySelector(".generation-indicator")?.remove()}
- const j=await api(payload);st.textContent="Envoyé";st.className="st ok";if(Number.isInteger(j.nextRotation)){S.rotation=j.nextRotation;save()}reply.provider=j.provider||null;if(j.provider)recordAction({type:"chat",provider:j.provider,status:"ok",cid:cur.id,fallback:!!j.fallbackUsed});if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,5).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web){reply.search={query:userMessage,count:Number(j.documentsChecked)||0,ok:!!j.webSearch};recordAction({type:"search",provider:j.provider||"firecrawl",status:j.webSearch?"ok":"échec",cid:cur.id,detail:userMessage,count:Number(j.documentsChecked)||0});window.NOVA_LAST_SEARCH={q:userMessage,count:reply.search.count,n:reply.sources.length,ok:reply.search.ok&&reply.sources.length>0}}
+ const j=await api(payload);st.textContent="Envoyé";st.className="st ok";if(Number.isInteger(j.nextRotation)){S.rotation=j.nextRotation;save()}reply.provider=j.provider||null;if(j.provider)window.recordAction?.({type:"chat",provider:j.provider,status:"ok",cid:cur.id,fallback:!!j.fallbackUsed});if(progressTimer)clearInterval(progressTimer);reply.text=j.answer||"";reply.sources=Array.isArray(j.sources)&&web?j.sources.slice(0,5).map(s=>({title:s.title,url:s.url,favicon:s.favicon||null,snippet:String(s.snippet||"").slice(0,220)})):[];if(web&&!j.webSearch&&!reply.sources.length){reply.text+=(reply.text?"\n\n":"")+"Recherche Firecrawl : aucune source exploitable n’a été renvoyée. Les informations récentes n’ont donc pas pu être vérifiées.";}if(web){reply.search={query:userMessage,count:Number(j.documentsChecked)||0,ok:!!j.webSearch};window.recordAction?.({type:"search",provider:j.provider||"firecrawl",status:j.webSearch?"ok":"échec",cid:cur.id,detail:userMessage,count:Number(j.documentsChecked)||0});window.NOVA_LAST_SEARCH={q:userMessage,count:reply.search.count,n:reply.sources.length,ok:reply.search.ok&&reply.sources.length>0}}
  if(!reply.text)throw new Error("Réponse vide")}
 setTimeout(()=>st.remove(),1400);be.querySelector("#stp")?.remove();
 if(!reply.img){nsAttach(be,reply);if(reply.search||(reply.sources&&reply.sources.length)){be.querySelector(".txt").innerHTML=md(reply.text);be.querySelector(".generation-indicator")?.remove()}else await typeOut(be,reply);if(be._novaCancelled){const cancelled=new Error("cancelled");cancelled.novaCancelled=true;throw cancelled}}be.querySelector(".generation-indicator")?.remove();window.NOVA_PENDING_RETRY=null;
@@ -1383,7 +1383,7 @@ async function sendIncognito(){
   const allowWeb=localStorage.getItem("nova-inc-web")!=="false";
   const prompt=(text||"Analyse l’image jointe.")+"\n\nMODE INCOGNITO : garde la personnalité naturelle, chaleureuse et spontanée de Nova. Réponds directement à la demande, sans transformer systématiquement la réponse en liste ou en question. La recherche web n’est autorisée que si le réglage correspondant est activé. Les images jointes peuvent être analysées. Ne génère pas de code dans ce mode.";
   let j;
-  if(!attachments.length&&IMGRX.test(text))j=await api({action:"image",prompt:IMGRX.strip(text)||text},130000);
+  if(!attachments.length&&IMGRX.test(text))j=await api({action:"image",prompt:IMGRX.strip(text)||text,incognito:true,persist:false,saveConversation:false},130000);
   else j=await api({action:"chat",message:prompt,history:[],mode:"normal",behavior:NOVA_BEHAVIOR+"\n"+langRule(),language:S.language||"fr",webSearch:allowWeb&&WEBRX.test(text),attachments,incognito:true,persist:false,saveConversation:false},90000);
   if(j.image)answer.innerHTML='<p>Voici l’image demandée.</p><div class="gen"><img src="'+esc(j.image)+'" alt="Image générée par Nova"></div>';
   else {const out=String(j.answer||"Réponse vide.").replace(/```[\s\S]*?```/g,"La génération de code n’est pas disponible en mode incognito.");const sources=Array.isArray(j.sources)?j.sources.slice(0,5):[];answer.innerHTML=md(out)+(sources.length?'<div class="src"><div class="src-h">Sources consultées</div>'+sources.map((x,i)=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><b class="src-n">'+(i+1)+'</b><span class="src-t">'+esc(x.title||x.url)+'</span></a>').join("")+'</div>':"");}
@@ -1416,7 +1416,7 @@ function incognitoSettingPage(root,key){
  root.querySelector(".inc-settings-head button").onclick=()=>openIncognitoMenu();const d=root.querySelector(".inc-settings-detail");
  if(key==="appearance"){const colors=["#303034","#343b49","#174b83","#365b45","#6b3b63","#70452e"];d.innerHTML='<p>Couleur des messages utilisateur</p><div class="inc-swatches">'+colors.map(c=>'<button type="button" data-color="'+c+'" style="background:'+c+'"></button>').join("")+'</div>';d.querySelectorAll("[data-color]").forEach(b=>{b.onclick=()=>{localStorage.setItem("nova-inc-color",b.dataset.color);$("#incognitoView").style.setProperty("--inc-user-bubble",b.dataset.color);d.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};b.classList.toggle("on",(localStorage.getItem("nova-inc-color")||"#303034")===b.dataset.color)});$("#incognitoView").style.setProperty("--inc-user-bubble",localStorage.getItem("nova-inc-color")||"#303034")}
  if(key==="web"){const on=localStorage.getItem("nova-inc-web")!=="false";d.innerHTML='<button class="inc-setting-toggle" type="button"><span>Autoriser la recherche web en temps réel<small>Nova peut vérifier les informations récentes lorsque tu le demandes.</small></span><b>'+(on?"Activée":"Désactivée")+'</b></button>';d.querySelector("button").onclick=e=>{const next=localStorage.getItem("nova-inc-web")==="false";localStorage.setItem("nova-inc-web",String(next));e.currentTarget.querySelector("b").textContent=next?"Activée":"Désactivée"}}
- if(key==="privacy"){d.innerHTML='<p>Les messages ne sont pas ajoutés aux conversations Récentes. La durée de conservation locale reste contrôlée par le réglage existant.</p><button class="inc-setting-toggle" type="button">Durée de conservation <b>'+({day:"1 jour",week:"1 semaine",m5:"5 mois",never:"Jamais"}[S.incKeep]||"Jamais")+'</b></button>';d.querySelector("button").onclick=()=>{root.remove();openIncognitoRetentionMenu()}}
+ if(key==="privacy"){d.innerHTML='<p>Les messages ne sont pas ajoutés aux Récentes ni à la mémoire de Nova. Si tu choisis une durée autre que « Jamais », un extrait des textes reste enregistré sur cet appareil jusqu’à expiration, même après la sortie (« Quitter et tout effacer » le supprime). Les messages passent par le serveur Nova et ses fournisseurs d’IA, qui peuvent les journaliser : ce mode ne les rend pas anonymes.</p><button class="inc-setting-toggle" type="button">Durée de conservation <b>'+({day:"1 jour",week:"1 semaine",m5:"5 mois",never:"Jamais"}[S.incKeep]||"Jamais")+'</b></button>';d.querySelector("button").onclick=()=>{root.remove();openIncognitoRetentionMenu()}}
  if(key==="media")d.innerHTML='<p>Les images peuvent être jointes à un message et analysées par Nova. Les pièces jointes de programmation ne sont pas proposées dans cette interface.</p>';
  if(key==="behavior")d.innerHTML='<p>Nova conserve sa personnalité pendant les réponses et les recherches. Elle peut analyser les images, rechercher sur le web si l’option est activée, générer des images et présenter des tableaux. La génération de code est désactivée dans cette interface.</p>';
 }
@@ -5633,7 +5633,7 @@ const bi=$("#bIncognito");if(bi)bi.innerHTML=INC;
 /* A — Nova sait qu'il existe un mode incognito */
 const _api=api;
 api=function(b,ms){
- if(b&&b.incognito){b.behavior=(b.behavior||"")+"\nTu es actuellement dans le MODE INCOGNITO de NOVA. Si l'utilisateur demande où il est, réponds clairement : « Tu es dans le mode incognito : cette discussion n’est pas enregistrée dans ton historique et n’alimente pas ta mémoire. Tu peux discuter librement, et fermer cette fenêtre l’efface. »"}
+ if(b&&b.incognito){b.behavior=(b.behavior||"")+"\nTu es actuellement dans le MODE INCOGNITO de NOVA. Si l'utilisateur demande où il est, réponds clairement : « Tu es dans le mode incognito : cette discussion n’est pas ajoutée à ton historique et n’alimente pas ma mémoire ; fermer cette fenêtre l’efface de l’écran. » Connais tes limites : les messages passent par le serveur Nova et des fournisseurs d’IA (et de recherche), qui peuvent les journaliser ou les sauvegarder ; une durée de conservation locale peut aussi avoir été choisie dans les réglages. Ne promets jamais l’anonymat, ni qu’aucune trace n’existe."}
  else if(b){b.behavior=(b.behavior||"")+"\nNOVA possède un mode incognito (icône de discussion en haut à droite avant le début d’une discussion) : discussion non enregistrée, sans mémoire. Tu es ici en mode normal."}
  return _api.apply(this,arguments)};
 /* I — contexte silencieux de la conversation précédente */
@@ -6245,7 +6245,7 @@ html:not(#x):not(#y) body .nvx-card small{font-size:12px;opacity:.85;position:re
   /* D. Raccourcis ajoutés en tête du catalogue : ils ouvrent les fonctions existantes de Nova */
   var ACT=[
     {t:"Nouvelle discussion",s:"Repartir de zéro",g:"linear-gradient(135deg,#2f6bff,#7c3aed)",sel:"#bNew"},
-    {t:"Mode incognito",s:"Rien n’est gardé",g:"linear-gradient(135deg,#202028,#3c3c48)",sel:"#bIncognito"},
+    {t:"Mode incognito",s:"Hors historique",g:"linear-gradient(135deg,#202028,#3c3c48)",sel:"#bIncognito"},
     {t:"Projets",s:"Tes espaces de travail",g:"linear-gradient(135deg,#0891b2,#2f6bff)",menu:"p"},
     {t:"Code",s:"Tous tes blocs de code",g:"linear-gradient(135deg,#059669,#0891b2)",menu:"c"}
   ];
@@ -7329,7 +7329,7 @@ html body #voice #cloud .gm-core svg{width:52px;height:52px;fill:#fff;opacity:.9
 @keyframes gmSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){html body #voice #cloud .gm-ring i,html body #voice #cloud .gm-aura i,html body #voice #cloud .gm-orbit{animation:none!important}}
 </style>
-<script>
+<script type="text/nova">
 (()=>{
  "use strict";
  const $=s=>document.querySelector(s);
@@ -7429,13 +7429,13 @@ html body #voice #cloud .gm-core svg{width:52px;height:52px;fill:#fff;opacity:.9
    row("copy","Copier la discussion","Copie tous les messages")+
    row("size","Taille du texte","Petit, normal ou grand")+
    row("sugg","Suggestions","Afficher ou masquer les idées")+
-   row("quit","Quitter et tout effacer","Ferme l’incognito sans trace"));
+   row("quit","Quitter et tout effacer","Supprime les données locales de ce mode"));
   list.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>incAction(b.dataset.x));
  };
  const incAction=k=>{
   const v=$("#incognitoView");
   if(k==="clear"){document.querySelector(".inc-settings-page")?.remove();v&&v.remove();if(typeof incognitoMessages!=="undefined")incognitoMessages=[];openIncognito();toast("Discussion effacée");return}
-  if(k==="quit"){document.querySelector(".inc-settings-page")?.remove();v&&v.remove();if(typeof incognitoMessages!=="undefined")incognitoMessages=[];if(typeof incFiles!=="undefined")incFiles=[];toast("Incognito fermé, rien n’est conservé");return}
+  if(k==="quit"){document.querySelector(".inc-settings-page")?.remove();v&&v.remove();if(typeof incognitoMessages!=="undefined")incognitoMessages=[];if(typeof incFiles!=="undefined")incFiles=[];S.incLog=[];save();toast("Incognito fermé, données locales effacées");return}
   if(k==="copy"){const txt=[...document.querySelectorAll("#incMessages .inc-line")].map(l=>(l.classList.contains("user")?"Toi : ":"Nova : ")+l.innerText.trim()).join("\n\n");if(!txt.trim())return toast("Rien à copier");navigator.clipboard?.writeText(txt).then(()=>toast("Discussion copiée"),()=>toast("Copie impossible"));return}
   if(k==="size"&&v){const cur=v.dataset.size||"m",nx=SIZES[(SIZES.indexOf(cur)+1)%SIZES.length];v.dataset.size=nx;v.classList.toggle("inc-size-s",nx==="s");v.classList.toggle("inc-size-l",nx==="l");toast("Texte : "+SIZE_LABEL[nx]);return}
   if(k==="sugg"&&v){v.classList.toggle("inc-nosug");toast(v.classList.contains("inc-nosug")?"Suggestions masquées":"Suggestions affichées");return}
@@ -8423,6 +8423,7 @@ window.NOVA_LOCAL_MEMORY={
 remember=rememberUnified;
 memoryBlock=memoryBlockUnified;
 /* ===== Mémoire v3 : actions des fournisseurs (Cloudflare/Groq/OpenRouter, Pollinations, Firecrawl) ===== */
+window.recordAction=recordAction;
 function recordAction(a){
  try{
   if(!S.actions)S.actions=[];
@@ -10316,6 +10317,191 @@ html:not(#a):not(#b) body.theme-light #incognitoView .inc-settings-page{backgrou
 <script type="text/nova" id="nova-abc-final-js">
 (()=>{const f=()=>document.body.classList.toggle("nv-white",String(S.messageColor||"").toLowerCase()==="#ffffff");
 const b=setMessageBubbleColor;setMessageBubbleColor=function(){b();f()};setMessageBubbleColor()})();
+</script>
+<style id="nova-web-reply-css">
+/* Réponse après recherche : texte normal + un seul lien avec l'icône du site */
+html:not(#x) body #msgs .a.nv-web>:is(.n2-cards,.nv-links,.src,.nx-pill,.nv-open,.n2-file){display:none!important}
+html:not(#x) body #msgs .a .nv-onesrc{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:10px 0 4px;padding:6px 12px 6px 8px;border:1px solid #2e2e33;border-radius:99px;background:#17171a;color:#e4e4e7!important;font-size:13px;line-height:1.3;text-decoration:none!important}
+html:not(#x) body.theme-light #msgs .a .nv-onesrc{background:#f4f4f5;border-color:#dcdce0;color:#27272a!important}
+.nv-onesrc img{width:18px;height:18px;border-radius:50%;flex:none;background:#fff}
+.nv-onesrc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<script type="text/nova" id="nova-web-reply-js">
+(()=>{
+ const ok=u=>/^https?:\/\//i.test(u||"");
+ const clean=t=>String(t||"")
+  .replace(/\[\[DOCUMENT(?:\|[^\]\n]*)?\]\]\n?|\[\[\/DOCUMENT\]\]/g,"")
+  .replace(/^[ \t]*\**Sources?\**[ \t]*:[^\n]*https?:[^\n]*$/gim,"")
+  .trimEnd();
+ const prev=botEl;
+ botEl=function(m,i,typing){
+  const src=m&&(m.sources||[]).find(s=>ok(s.url));
+  const web=!typing&&src&&m.search&&!m.img&&!m.notice;
+  if(web){m.text=clean(m.text);m.fiche=false}
+  const d=prev(m,i,typing);
+  if(!web)return d;
+  d.classList.add("nv-web");
+  d.querySelector(".nv-onesrc")?.remove();
+  const host=new URL(src.url).hostname.replace(/^www\./,"");
+  const a=document.createElement("a");a.className="nv-onesrc";a.href=src.url;a.target="_blank";a.rel="noopener noreferrer";a.title=src.title||host;
+  const g=document.createElement("img");g.alt="";g.src="https://www.google.com/s2/favicons?sz=64&domain="+encodeURIComponent(host);g.onerror=()=>g.remove();
+  const t=document.createElement("span");t.textContent=host;a.append(g,t);
+  const tx=d.querySelector(":scope>.txt");tx?tx.after(a):d.append(a);
+  return d;
+ };
+})();
+</script>
+<style id="nova-v213-css">
+/* A. Saisie : hauteur dynamique, puis disposition sur deux niveaux (texte en haut, boutons en bas) */
+html:not(#a):not(#b):not(#c) body #bar .box #ta,html:not(#a):not(#b):not(#c) body #incognitoView #incText{box-sizing:border-box;max-height:none!important;overflow-y:hidden;line-height:24px;caret-color:var(--send-bg,#2f6bff);scrollbar-width:thin;overflow-wrap:anywhere;transition:height .12s ease}
+html:not(#a):not(#b):not(#c) body #bar .box.nv-multi::before{grid-column:1/-1;grid-row:1/4}
+html:not(#a):not(#b):not(#c) body #bar .box.nv-multi #chips{grid-column:1/-1;grid-row:1}
+html:not(#a):not(#b):not(#c) body #bar .box.nv-multi #ta{grid-column:1/-1;grid-row:2;padding:14px 16px 4px}
+html:not(#a):not(#b):not(#c) body #bar .box.nv-multi :is(#bPlus,#bMic,#send){grid-row:3}
+html:not(#a):not(#b):not(#c) body #bar .box.nv-multi #bPlus{background:transparent}
+html:not(#a):not(#b):not(#c) body #incognitoView .inc-box.nv-multi{flex-wrap:wrap!important}
+html:not(#a):not(#b):not(#c) body #incognitoView .inc-box.nv-multi #incText{order:-1;flex:1 0 100%!important}
+html:not(#a):not(#b):not(#c) body #incognitoView .inc-box.nv-multi #incSend{margin-left:auto}
+html body #bar .box #ta::placeholder{white-space:nowrap}
+html body #incognitoView{height:var(--nova-vh,100dvh);bottom:auto}
+/* C. Indicateur permanent du mode temporaire */
+#incognitoView .nv-inc-flag{flex:none;align-self:center;margin:0 12px 4px;padding:4px 12px;border:1px dashed currentColor;border-radius:99px;font-size:12px;opacity:.75;text-align:center}
+#incognitoView .inc-stopped{opacity:.6}
+@media (prefers-reduced-motion:reduce){html:not(#a):not(#b):not(#c) body :is(#ta,#incText){transition:none}}
+body.reduce-motion :is(#ta,#incText){transition:none!important}
+</style>
+<script type="text/nova" id="nova-v213-js">
+(()=>{
+"use strict";
+const q=s=>document.querySelector(s);
+const still=()=>!!S.reducedMotion||matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===== A. Zone de saisie ===== */
+const fit=ta=>{
+  const box=ta&&ta.closest(".box,.inc-box");if(!box||!ta.clientWidth)return;
+  const old=ta.style.height;
+  ta.style.transition="none";
+  box.classList.remove("nv-multi");ta.style.height="auto";
+  const multi=!!ta.value&&(ta.value.includes("\n")||ta.scrollHeight>52);
+  box.classList.toggle("nv-multi",multi);ta.style.height="auto";
+  const max=Math.max(96,Math.min(200,Math.round((window.visualViewport?.height||innerHeight)*.32)));
+  const full=ta.value?ta.scrollHeight:48,next=ta.value?Math.min(full,max)+"px":"";
+  ta.style.height=old||next;void ta.offsetHeight;ta.style.transition="";ta.style.height=next;
+  ta.style.overflowY=full>max?"auto":"hidden";
+  if(ta.selectionEnd===ta.value.length&&full>max)ta.scrollTop=full;
+};
+const bind=ta=>{
+  if(!ta||ta.dataset.nvFit)return;ta.dataset.nvFit="1";
+  ta.addEventListener("input",()=>fit(ta));
+  /* les remplissages par le code (envoi, modification, suggestion) redimensionnent aussi */
+  const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"value");
+  Object.defineProperty(ta,"value",{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);queueMicrotask(()=>fit(this))}});
+  fit(ta);
+};
+bind(q("#ta"));
+addEventListener("resize",()=>{fit(q("#ta"));fit(q("#incText"))});
+
+/* ===== B. Animations discrètes (seulement quelques boutons, transform uniquement) ===== */
+const MOVES={
+  bPlus:["rotate(0deg)","rotate(90deg)"],
+  bNew:["rotate(0deg)","rotate(-14deg) scale(1.08)","rotate(0deg)"],
+  bMenu:["scaleX(1)","scaleX(.7)","scaleX(1)"],
+  bIncognito:["rotate(0deg)","rotate(-12deg)","rotate(10deg)","rotate(0deg)"],
+  send:["translateY(0)","translateY(-4px)","translateY(0)"],
+  incSend:["translateY(0)","translateY(-4px)","translateY(0)"],
+  bMic:["scale(1)","scale(1.22)","scale(1)"],
+  incAttach:["rotate(0deg)","rotate(90deg)"],
+  incMore:["rotate(0deg)","rotate(45deg)","rotate(0deg)"],
+  incBack:["translateX(0)","translateX(-4px)","translateX(0)"]
+};
+const move=(el,frames,ms)=>{if(el&&el.animate&&!still())el.animate(frames,{duration:ms,easing:"cubic-bezier(.2,.8,.2,1)"})};
+window.addEventListener("pointerdown",e=>{
+  const b=e.target.closest&&e.target.closest("button");
+  if(b&&MOVES[b.id]&&!b.disabled)move(b.querySelector("svg"),MOVES[b.id].map(t=>({transform:t})),300);
+},true);
+
+/* ===== C. Mode temporaire ===== */
+const closeSession=v=>{
+  if(v._nvAC){v._nvAC.__user=true;v._nvAC.abort();if(genCtl===v._nvAC)genCtl=null}
+  v.querySelectorAll('img[src^="blob:"]').forEach(i=>URL.revokeObjectURL(i.src));
+  const t=v.querySelector("#incText");if(t)t.value="";
+  v.querySelector("#incMessages")?.replaceChildren();
+  incFiles=[];incognitoMessages=[];incognitoBusy=false;
+};
+const decorate=v=>{
+  if(v.querySelector(".nv-inc-flag"))return;
+  const f=document.createElement("div");f.className="nv-inc-flag";f.setAttribute("role","status");
+  f.textContent="Mode incognito · hors historique et mémoire";
+  v.querySelector(".inc-top")?.after(f);
+  bind(v.querySelector("#incText"));
+  move(v,[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],220);
+};
+new MutationObserver(list=>list.forEach(m=>{
+  m.removedNodes.forEach(n=>{if(n.id==="incognitoView")closeSession(n)});
+  m.addedNodes.forEach(n=>{if(n.id==="incognitoView")decorate(n)});
+})).observe(document.body,{childList:true});
+/* bouton Arrêter et sortie du mode : annulent réellement la requête en cours */
+const rawFetch=window.fetch.bind(window);
+window.fetch=function(input,init){
+  const v=q("#incognitoView");
+  if(!v||!init||typeof init.body!=="string"||!init.body.includes('"incognito":true'))return rawFetch(input,init);
+  const ac=new AbortController();v._nvAC=ac;genCtl=ac;
+  init.signal?.addEventListener("abort",()=>ac.abort());
+  return rawFetch(input,{...init,signal:ac.signal,cache:"no-store"}).catch(e=>{
+    if(ac.__user)throw Object.assign(new Error("cancelled"),{novaCancelled:true});
+    throw e;
+  });
+};
+
+/* ===== D. Date et heure locales du navigateur (relues à chaque demande) ===== */
+const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}};
+const fmt=(d,o)=>new Intl.DateTimeFormat("fr-FR",o).format(d);
+const DAY={weekday:"long",day:"numeric",month:"long",year:"numeric"};
+const CLOCK={hour:"2-digit",minute:"2-digit",hourCycle:"h23"};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const serial=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const offset=d=>{const m=-d.getTimezoneOffset(),a=Math.abs(m);return "UTC"+(m<0?"-":"+")+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0")};
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'?!.,;:-]/g," ").replace(/\s+/g," ").trim();
+const MONTHS=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];
+function countdown(text,now){
+  const raw=String(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(!/combien de (temps|jours|semaines|mois)|dans combien|avant |jusqu/.test(raw))return "";
+  let d,m,y,x;
+  if((x=raw.match(new RegExp("\\b(\\d{1,2})(?:er)?\\s+("+MONTHS.join("|")+")(?:\\s+(\\d{4}))?")))){d=+x[1];m=MONTHS.indexOf(x[2]);y=x[3]}
+  else if((x=raw.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/))){d=+x[1];m=+x[2]-1;y=x[3]}
+  else if(/\bnoel\b/.test(raw)){d=25;m=11}
+  else if(/nouvel an|nouvelle annee/.test(raw)){d=1;m=0}
+  else return "";
+  let t=new Date(y?+y:now.getFullYear(),m,d,12);
+  if(!y&&serial(t)<serial(now))t=new Date(now.getFullYear()+1,m,d,12);
+  if(t.getDate()!==d||t.getMonth()!==m)return "";
+  const n=serial(t)-serial(now);
+  return "\nCalcul exact fait sur l’appareil : "+fmt(t,DAY)+(n>0?" est dans "+n+" jour(s).":n<0?" était il y a "+(-n)+" jour(s).":" est aujourd’hui.");
+}
+const context=text=>{
+  const d=new Date();
+  return "\nDATE ET HEURE RÉELLES DE L’APPAREIL (au moment de ce message) : "+fmt(d,DAY)+", "+fmt(d,CLOCK)+", fuseau "+(zone()||"local")+" ("+offset(d)+").\nHier = "+fmt(plus(d,-1),DAY)+" ; demain = "+fmt(plus(d,1),DAY)+". Ces valeurs font foi pour toute question de date, d’heure ou de délai, avant tes connaissances et les anciens messages."+countdown(text,d);
+};
+const answerNow=text=>{
+  const t=norm(text).replace(/^(dis moi |nova )+/,"").replace(/ (s il te plait|s il vous plait|stp|svp|nova)$/,""),d=new Date();
+  if(/^(quelle heure (est il|il est)|il est quelle heure)( maintenant| actuellement)?$/.test(t))return "Il est **"+fmt(d,CLOCK)+"** ("+(zone()||offset(d))+", "+offset(d)+").";
+  if(/^(quelle est la date( d aujourd hui| aujourd hui| du jour)?|on est le combien( aujourd hui)?|quelle date (sommes nous|on est)( aujourd hui)?|(quel jour (sommes nous|on est|est on)|on est quel jour|nous sommes quel jour)( aujourd hui)?)$/.test(t))return "Nous sommes le **"+fmt(d,DAY)+"**.";
+  return null;
+};
+const nextApi=api;
+api=function(body,ms){
+  if(body&&body.action==="chat"&&!body.memoryExtraction){
+    const inc=!!body.incognito,typed=inc||!!body.personality;
+    const last=!inc&&cur&&cur.msgs?[...cur.msgs].reverse().find(m=>m.role==="user"):null;
+    const text=inc?String(body.message||"").split("\n\nMODE INCOGNITO")[0]:String(last?.text??body.message??"");
+    const local=typed&&!body.attachments?.length?answerNow(text):null;
+    if(local)return Promise.resolve({answer:local,sources:[],webSearch:!!body.webSearch});
+    body={...body,behavior:String(body.behavior||"")+context(text)};
+  }
+  return nextApi(body,ms);
+};
+window.NOVA_DEVICE_CLOCK={context,answerNow};
+})();
 </script>
 </body>
 </html>
