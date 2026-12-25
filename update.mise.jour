@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Publier une mise à jour Nova</title>
+<style>body{background:#000;color:#e8eaed;font:16px system-ui;max-width:560px;margin:auto;padding:16px}input,textarea,button{box-sizing:border-box;width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #2a2c31;background:#17181b;color:inherit;font:inherit}#go{background:#22c55e;color:#000;font-weight:600}li{margin:8px 0}li button{width:auto;margin-left:8px;padding:4px 10px}</style>
+<h1>Publier une mise à jour</h1>
+<details id="cfg"><summary>Connexion (une seule fois)</summary><input id="repo" placeholder="proprietaire/depot"><input id="tok" type="password" placeholder="Jeton GitHub (Contents : lecture et écriture)"></details>
+<input id="title" placeholder="Titre"><textarea id="text" rows="5" placeholder="Texte"></textarea><input id="link" type="url" placeholder="Lien (https://…)">
+<label>Image<input id="image" type="file" accept="image/*"></label><label>Vidéo (20 Mo max)<input id="video" type="file" accept="video/*"></label>
+<button id="go">Publier</button><p id="st" role="status"></p><h2>Publications</h2><ul id="ul"></ul>
+<script>
+const $=i=>document.getElementById(i),say=t=>$("st").textContent=t;
+$("repo").value=localStorage.majRepo||(location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]+"/"+location.pathname.split("/")[1]:"");
+$("tok").value=localStorage.majTok||"";$("cfg").open=!$("tok").value;
+async function api(path,opt={}){
+ localStorage.majRepo=$("repo").value.trim();localStorage.majTok=$("tok").value.trim();
+ const r=await fetch("https://api.github.com/repos/"+localStorage.majRepo+"/contents/"+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+localStorage.majTok,Accept:"application/vnd.github+json"}});
+ if(r.status===404&&!opt.method)return null;
+ if(!r.ok)throw Error("GitHub a refusé ("+r.status+"). Vérifie le dépôt et le jeton.");
+ return r.json();
+}
+const put=(path,content,sha)=>api(path,{method:"PUT",body:JSON.stringify({message:"Mise à jour Nova",content,sha})});
+const b64=blob=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.readAsDataURL(blob)});
+async function read(){const f=await api("maj.json");return{sha:f?.sha,list:f?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,"")),c=>c.charCodeAt(0)))):[]}}
+const write=(list,sha)=>b64(new Blob([JSON.stringify(list,null,1)])).then(c=>put("maj.json",c,sha));
+function show(list){$("ul").textContent="";list.forEach(m=>{const li=document.createElement("li"),x=document.createElement("button");li.textContent=new Date(m.date).toLocaleString("fr-FR")+" : "+(m.title||m.text||"média").slice(0,40);x.textContent="Supprimer";
+ x.onclick=async()=>{if(x.textContent!=="Confirmer")return x.textContent="Confirmer";try{const d=await read(),l=d.list.filter(n=>n.id!==m.id);await write(l,d.sha);show(l);say("Supprimée.")}catch(e){say(e.message)}};li.append(x);$("ul").append(li)})}
+$("go").onclick=async()=>{
+ const m={id:"m"+Date.now(),date:new Date().toISOString(),title:$("title").value.trim(),text:$("text").value.trim(),link:$("link").value.trim()};
+ const files=["image","video"].filter(k=>$(k).files[0]);
+ if(!(m.title||m.text||m.link||files.length))return say("Ajoute au moins un contenu.");
+ if(files.some(k=>$(k).files[0].size>20e6))return say("Fichier trop lourd : 20 Mo maximum.");
+ $("go").disabled=true;say("Publication en cours…");
+ try{
+  for(const k of files){const f=$(k).files[0];m[k]="media/"+m.id+"-"+k+"."+f.name.split(".").pop().toLowerCase();await put(m[k],await b64(f))}
+  const d=await read(),l=[m,...d.list];await write(l,d.sha);show(l);
+  ["title","text","link","image","video"].forEach(k=>$(k).value="");say("Publiée. Visible dans Nova dans 1 à 2 minutes.");
+ }catch(e){say(e.message)}
+ $("go").disabled=false;
+};
+if($("tok").value)read().then(d=>show(d.list)).catch(e=>say(e.message));
+</script></html>
