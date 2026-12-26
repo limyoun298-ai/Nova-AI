@@ -1,5 +1,13 @@
 [
   {
+    "id": "nova-annonce-20261226-analyse-images-fichiers",
+    "date": "2026-12-26T16:05:00+02:00",
+    "title": "Nouvelle fonctionnalité : analyse des images et fichiers",
+    "text": "Désormais, votre Nova AI peut analyser les images et les fichiers envoyés directement depuis l’interface. N’hésitez pas à essayer cette nouvelle fonctionnalité !",
+    "link": "",
+    "image": "media/nova-analyse-images-fichiers.gif"
+  },
+  {
     "id": "nova-annonce-20261226",
     "date": "2026-12-26T00:02:00+02:00",
     "title": "Bienvenue dans les nouveautés Nova",
