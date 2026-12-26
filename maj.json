@@ -14,4 +14,12 @@
     "text": "Cet espace est dédié aux annonces de Nova AI. Tu y retrouveras les prochaines améliorations, nouvelles fonctionnalités et corrections. Cette première publication sert d’annonce de bienvenue.",
     "link": ""
   }
+{
+    "id" :"nova-annonce-20261226", 
+    "date" :"2026-12-26T00:00+02:05", 
+    "title" :"nouvelle fonctionnalité de recherche en temps réel essayé maintenant ", 
+    " texte":"posé votre question d'actualité et Nova effectuera une recherche dans le seconde", 
+    "image" :"media/nova-analyse-image-fichiers.gif", 
+    "link" :""
+  }
 ]
