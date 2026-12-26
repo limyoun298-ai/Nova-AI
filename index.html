@@ -912,7 +912,7 @@ function novaIntent(raw){
 const IMGRX={test(t){return novaIntent(t)==="image"},strip(t){return String(t||"").replace(/^\s*\/image\s*/i,"").replace(/^\s*(?:g[ée]n[èe]re\w*|cr[ée]+\w*|fais|dessine\w*|produis|r[ée]alise)(?:[- ]moi)?\s+(?:(?:une?|des)\s+)?/i,"").trim()}};
 // Demandes qui déclenchent la recherche (texte comparé sans accents ni majuscules)
 const WEBRX={test(text){
- if(window.NOVA_WEB_ON&&String(text||"").trim())return true;
+ // Le réglage Recherche web autorise les recherches pertinentes sans forcer chaque message.
  const t=String(text||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/’/g,"'").toLowerCase().trim();
  if(!t)return false;
  // refus explicite
@@ -10668,6 +10668,30 @@ html body #nmaj .bas .re.act button{display:grid;place-items:center;width:38px!i
 #nplay video{width:100%;max-height:70vh}#nplay button{font:inherit;color:#fff;background:#ffffff22;border:0;border-radius:22px;padding:10px 20px}
 #nplay .rt{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px}
 #nplay .ctl{display:flex;justify-content:space-between;align-items:center}#nplay input{width:100%;accent-color:#a78bfa}
+</style>
+
+<style id="nova-send-arrow-white">
+/* Icône d’envoi du chat normal : bouton circulaire sombre et flèche blanche. */
+html body #app #bar .box #send{
+  background:#303030!important;
+  color:#fff!important;
+  border:1px solid #484848!important;
+  border-radius:50%!important;
+}
+html body #app #bar .box #send svg,
+html body #app #bar .box #send svg *{
+  stroke:#fff!important;
+  fill:none!important;
+  stroke-width:2.2!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+html body.theme-light #app #bar .box #send{
+  background:#303030!important;
+  color:#fff!important;
+}
+html body.theme-light #app #bar .box #send svg,
+html body.theme-light #app #bar .box #send svg *{stroke:#fff!important}
 </style>
 </body>
 </html>
